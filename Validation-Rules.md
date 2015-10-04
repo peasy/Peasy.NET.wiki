@@ -29,8 +29,6 @@ Peasy offers the PeasyRequiredAttribute which when applied to string, DateTime, 
 Here's an example:
 
 ```c#
-    using System.ComponentModel.DataAnnotations;
-   
     public class Customer : Peasy.Core.IDomainObject<int>
     {
         public int ID { get; set; }
