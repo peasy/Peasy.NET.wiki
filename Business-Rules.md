@@ -100,10 +100,30 @@ Let's consume our CustomerAgeVerificationRule, here's how that looks:
 
 In the following example, we simply override the GetBusinessRulesForInsert() and GetBusinessRulesForUpdate() methods and provide the rule(s) that we want to be successfully invoked before marshaling the call to the data proxy (link).  What we've essentially done is inject business rules into the service command (link) execution pipeline that is thread-safe (link), providing clarity as to what business rules are executed for each type of CRUD operation. Yep, it's that easy!
 
+# Wiring up multiple business rules
+
+There's really not much difference between returning one or multiple business rules.  Because the GetBusinessRulesForCRUD methods return IEnumerable<IRule>, simply return rules sequentially via yield return, or construct an enumerable source of IRule and return them all at once.
+
+Here's how that looks:
+
+```c#
+    public class CustomerService : ServiceBase<Customer, int>
+    {
+        public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
+        {
+        }
+
+        protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+        {
+            yield return new CustomerAgeVerificationRule(entity.BirthDate);
+            yield return new CustomerNameRule(entity.Name);
+        }
+    }
+```
+
 # Chaining business rules
 
 # Executing code on the success of a business rule
 
 # Executing code on the failure of a business rule
-
 
