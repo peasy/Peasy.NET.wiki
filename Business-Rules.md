@@ -37,3 +37,14 @@ Here is how we can easily test the rule:
    rule.Validate().IsValid.ShouldBe(false);
    rule.Validate().ErrorMessage.ShouldBe("New users must be at least 18 years of age");
 ```
+
+# Wiring up business rules
+
+Peasy.Core.ServiceBase (link) and Peasy.BusinessServiceBase (link) out of the box expose commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected data proxies (link).  As mentioned earlier, these operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
+
+Consuming our CustomerAgeVerificationRule, we may want to ensure that new customers and existing customers are subjected to an age verification before successfully persisting it into our data store entity.
+
+Here's how that looks:
+
+
+
