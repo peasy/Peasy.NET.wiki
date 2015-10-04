@@ -2,7 +2,7 @@ When a service command (link here) that accepts parameters (IDs or DTOs) is invo
 
 Business rules can cover a wide array of use cases.  For example, you may want a business rule that states that new customers have to be at least 18 years old, or you may want to ensure that an item can't be deleted from a data store entity if it has been shipped.  You may also want authorization rules to prohibit or allow access to particular service commands (link here); administrators are the only users that can insert or update product information.
 
-The Peasy Business Rules (PBR) engine is at the heart of the Peasy framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily testable.
+The Peasy Business Rules (PBR) engine is at the heart of the Peasy framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily maintainable and testable.
 
 # Creating a business rule
 
