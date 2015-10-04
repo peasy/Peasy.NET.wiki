@@ -38,6 +38,35 @@ Here is how we can easily test the rule:
    rule.Validate().ErrorMessage.ShouldBe("New users must be at least 18 years of age");
 ```
 
+# Passing lookup data to a business rule
+
+Rules can be passed any form of data from any data source imaginable.  Often times, you'll want the rule itself to be responsible for obtaining data that it will use to determine validity.
+
+Here's an example:
+
+```c#
+    public class CanDeleteOrderItemRule : RuleBase
+    {
+        private int _itemID;
+        private IOrderItemDataProxy _orderDataProxy;
+
+        public CanDeleteOrderItemRule(int itemID, IOrderItemDataProxy orderItemDataProxy)
+        {
+            _itemID = itemID;
+            _orderDataProxy = orderDataProxy;
+        }
+
+        protected override void OnValidate()
+        {
+            var hasBeenShipped = _orderDataProxy.GetByIDCommand(_itemID).Execute().Value.Status == STATUS.Shipped;
+            if (hasBeenShipped)
+            {
+                Invalidate("This item has been shipped and cannot be deleted");
+            }
+        }
+    }
+```
+
 # Wiring up business rules
 
 Peasy.Core.ServiceBase (link) and Peasy.BusinessServiceBase (link) out of the box expose commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected data proxies (link).  As mentioned earlier, these operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
