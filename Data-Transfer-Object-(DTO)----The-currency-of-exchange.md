@@ -16,7 +16,7 @@ Notice that the Person DTO implements IDomainObject.  IDomainObject exposes an I
 
 DTOs should also map directly to a data store entity (database table, document, etc.).  While a DTO can map across multiple data store entities, it is encouraged to keep a 1-1 mapping between DTO and data store entity for clarity purposes.
 
-# What if my DTO doesn't have an ID property that maps to a data store entity ID?
+# What if my DTO ID property isn't named "ID"?
 
 In this scenario, all that needs to be done is to create an ID property on your DTO with a name of your choosing and marshal that call to IDomainObject.ID.
 
