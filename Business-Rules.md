@@ -33,7 +33,7 @@ The CustomerAgeVerificationRule simply checks that the supplied birth date is at
 Here is how we can easily test the rule:
 
 ```c#
-   var rule = new NewCustomerAgeVerificationRule(DateTime.Now.AddYears(-19));
-   if (!rule.Validate().IsValid)
-      Debug.WriteLine(rule.ErrorMessage);
+   var rule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-19));
+   rule.Validate().IsValid.ShouldBe(false);
+   rule.Validate().ErrorMessage.ShouldBe("New users must be at least 18 years of age");
 ```
