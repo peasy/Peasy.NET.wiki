@@ -6,7 +6,7 @@ Here's a sample DTO with validation attributes applied:
 ```c#
     using System.ComponentModel.DataAnnotations;
    
-    public class Person : Peasy.Core.IDomainObject<int>
+    public class Customer : Peasy.Core.IDomainObject<int>
     {
         public int ID { get; set; }
         [Required]
@@ -18,7 +18,7 @@ Here's a sample DTO with validation attributes applied:
     }
 ```
 
-In this example, any Person DTO passed to an InsertCommand (link) or UpdateCommand (link) via a service (link) will pass validation only if the value for Person.Name is supplied and the length is less than or equal to 20 characters.  
+In this example, any Customer DTO passed to an InsertCommand (link) or UpdateCommand (link) via a service (link) will pass validation only if the value for Customer.Name is supplied and the length is less than or equal to 20 characters.  
 
 Unfortunately in the above example, not supplying Name with a value will still allow validation to pass, even though it is applied with the Required attribute.  This is due to a limitation of the Required Attribute itself.  Validation will also pass when the Required attribute is applied to non-generic numeric properties (Int, Decimal, etc.) and DateTime properties whose values are not set.  To address this limitation, Peasy offers the PeasyRequiredAttribute.
 
@@ -31,7 +31,7 @@ Here's an example:
 ```c#
     using System.ComponentModel.DataAnnotations;
    
-    public class Person : Peasy.Core.IDomainObject<int>
+    public class Customer : Peasy.Core.IDomainObject<int>
     {
         public int ID { get; set; }
         [PeasyRequired]
@@ -43,4 +43,4 @@ Here's an example:
     }
 ```
 
-In this example, any Person DTO passed to an InsertCommand (link) or UpdateCommand (link) via a service (link) will pass validation only if the values are set for Person.Name and Person.Age and Person.BirthDate are set with non-empty string, non-zero, and non-default date values, respectively.
+In this example, any Customer DTO passed to an InsertCommand (link) or UpdateCommand (link) via a service (link) will pass validation only if the values are set for Customer.Name and Customer.Age and Customer.BirthDate are set with non-empty string, non-zero, and non-default date values, respectively.
