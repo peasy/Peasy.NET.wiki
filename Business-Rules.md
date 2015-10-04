@@ -1,1 +1,39 @@
-Business Rules
+When a service command (link here) that accepts parameters (IDs or DTOs) is invoked, those parameters are subjected to business rules. Business rules are generally considered to be rules that govern changing state of data, or DTOs within the context of the Peasy framework.
+
+Business rules can cover a wide array of use cases.  For example, you may want a business rule that states that new customers have to be at least 18 years old, or you may want to ensure that an item can't be deleted from a data store entity if it has been shipped.  You may also want authorization rules to prohibit or allow access to particular service commands (link here); administrators are the only users that can insert or update product information.
+
+The Peasy Business Rules (PBR) engine is at the heart of the Peasy framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily testable.
+
+# Creating a business rule
+
+To create a business rule, simply create a class that inherits from Peasy.Core.RuleBase, override OnValidate, and invoke Invalidate (and pass an error message) if the rule does not pass:
+
+```c#
+    public class CustomerAgeVerificationRule : RuleBase
+    {
+        private DateTime _birthDate;
+
+        CustomerAgeVerificationRule(DateTime birthDate)
+        {
+            _birthDate = birthDate;
+        }
+
+        protected override void OnValidate()
+        {
+            if ((DateTime.Now.Year - _birthDate.Year) >= 18)
+            {
+                Invalidate("New users must be at least 18 years of age");
+            }
+        }
+    }
+```
+
+The CustomerAgeVerificationRule simply checks that the supplied birth date is at least 18 years of age.
+
+Here is how we can easily test the rule:
+
+```c#
+   var rule = new NewCustomerAgeVerificationRule(DateTime.Now.AddYears(-19));
+   if (!rule.Validate().IsValid)
+      Debug.WriteLine(rule.ErrorMessage);
+```
