@@ -9,9 +9,9 @@ The Peasy Business Rules (PBR) engine is at the heart of the Peasy framework, an
 # Creating a business rule
 
 To create a business rule, simply:
-* create a class that inherits from Peasy.Core.RuleBase
-* override OnValidate
-* invoke Invalidate (and pass an error message) if the rule does not pass
+* Create a class that inherits from Peasy.Core.RuleBase
+* Override OnValidate
+* Invoke Invalidate() (and pass an error message) if the rule does not pass
 
 ```c#
     public class CustomerAgeVerificationRule : RuleBase
@@ -53,17 +53,17 @@ Here's an example:
     public class CanDeleteOrderItemRule : RuleBase
     {
         private int _itemID;
-        private IOrderItemDataProxy _orderDataProxy;
+        private IOrderItemDataProxy _orderItemDataProxy;
 
         public CanDeleteOrderItemRule(int itemID, IOrderItemDataProxy orderItemDataProxy)
         {
             _itemID = itemID;
-            _orderDataProxy = orderDataProxy;
+            _orderItemDataProxy = orderItemDataProxy;
         }
 
         protected override void OnValidate()
         {
-            var hasBeenShipped = _orderDataProxy.GetByIDCommand(_itemID).Execute().Value.Status == STATUS.Shipped;
+            var hasBeenShipped = _orderItemDataProxy.GetByIDCommand(_itemID).Execute().Value.Status == STATUS.Shipped;
             if (hasBeenShipped)
             {
                 Invalidate("This item has been shipped and cannot be deleted");
@@ -76,9 +76,9 @@ Here's an example:
 
 Peasy.Core.ServiceBase (link) and Peasy.BusinessServiceBase (link) out of the box expose commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected data proxies (link).  As mentioned earlier, these operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
 
-Consuming our CustomerAgeVerificationRule, we may want to ensure that new customers and existing customers are subjected to an age verification before successfully persisting it into our data store entity.
+For example, we may want to ensure that new customers and existing customers are subjected to an age verification check before successfully persisting it into our data store entity.  
 
-Here's how that looks:
+Let's consume our CustomerAgeVerificationRule, here's how that looks:
 ```c#
     public class CustomerService : ServiceBase<Customer, int>
     {
