@@ -6,7 +6,10 @@ The Peasy Business Rules (PBR) engine is at the heart of the Peasy framework, an
 
 # Creating a business rule
 
-To create a business rule, simply create a class that inherits from Peasy.Core.RuleBase, override OnValidate, and invoke Invalidate (and pass an error message) if the rule does not pass:
+To create a business rule, simply:
+* create a class that inherits from Peasy.Core.RuleBase
+* override OnValidate
+* invoke Invalidate (and pass an error message) if the rule does not pass
 
 ```c#
     public class CustomerAgeVerificationRule : RuleBase
