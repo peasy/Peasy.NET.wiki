@@ -98,7 +98,7 @@ Let's consume our CustomerAgeVerificationRule, here's how that looks:
     }
 ```
 
-In the following example, we simply override the GetBusinessRulesForInsert and GetBusinessRulesForUpdate methods and provide the rule(s) that we want to be successfully invoked before marshaling the call to the data proxy (link).  Yep, it's that easy!
+In the following example, we simply override the GetBusinessRulesForInsert() and GetBusinessRulesForUpdate() methods and provide the rule(s) that we want to be successfully invoked before marshaling the call to the data proxy (link).  What we've essentially done is inject business rules into the service command (link) execution pipeline that is thread-safe (link), providing clarity as to what business rules are executed for each type of CRUD operation. Yep, it's that easy!
 
 # Chaining business rules
 
