@@ -20,7 +20,7 @@ Here's a sample DTO with validation attributes applied:
 
 In this example, any Person DTO passed to an InsertCommand (link) or UpdateCommand (link) via a service (link) will pass validation only if the value for Person.Name is supplied and the length is less than or equal to 20 characters.  
 
-Unfortunately in the above example, not supplying Name with a value will still allow validation to pass, even though it is applied with the Required attribute.  This is due to a limitation of the Required Attribute itself, and will also pass when applied to non-generic numeric properties (Int, Decimal, etc.) and DateTime properties whose values are not set.  To address this limitation, Peasy offers the PeasyRequiredAttribute.
+Unfortunately in the above example, not supplying Name with a value will still allow validation to pass, even though it is applied with the Required attribute.  This is due to a limitation of the Required Attribute itself.  Validation will also pass when the Required attribute is applied to non-generic numeric properties (Int, Decimal, etc.) and DateTime properties whose values are not set.  To address this limitation, Peasy offers the PeasyRequiredAttribute.
 
 # Peasy Validation Attributes
 
