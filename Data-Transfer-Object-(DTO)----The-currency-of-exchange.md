@@ -28,10 +28,10 @@ Here's an example:
         public int ID { get; set; }
         public string Name { get; set; }
         public string City { get; set; }
-        public int PersonID 
+        public int PersonID
         {
-           get { return ID; }
-           set { ID = value; }
+            get { return ID; }
+            set { ID = value; }
         }
     }
 ```
