@@ -4,7 +4,7 @@ Business rules can cover a wide array of use cases.  For example, you may want a
 
 You may also want authorization rules to prohibit or allow access to particular service commands (link here); administrators are the only users that can insert or update product information.
 
-The Peasy Business Rules (PBR) engine is at the heart of the Peasy framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily maintainable and testable.
+The Peasy Business Rules (PBR) engine is at the heart of the Peasy framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily maintainable and testable.  Rules themselves are extremely easy to create and consume, and are flexible in order to cover many common day use cases.
 
 # Creating a business rule
 
