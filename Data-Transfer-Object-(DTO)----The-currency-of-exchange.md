@@ -4,7 +4,7 @@ DTOs should be simple property bags and should not contain any business logic di
 
 Here is a sample DTO:
 ```c#
-    public class Person : Peasy.Core.IDomainObject<int>
+    public class Customer: Peasy.Core.IDomainObject<int>
     {
         public int ID { get; set; }
         public string Name { get; set; }
@@ -12,7 +12,7 @@ Here is a sample DTO:
     }
 ```
 
-Notice that the Person DTO implements IDomainObject.  IDomainObject exposes an ID field which Peasy relies on.
+Notice that the Customer DTO implements IDomainObject.  IDomainObject exposes an ID field which Peasy relies on.
 
 DTOs should also map directly to a data store entity (database table, document, etc.).  While a DTO can map across multiple data store entities, it is encouraged to keep a 1-1 mapping between DTO and data store entity for clarity purposes.
 
@@ -23,12 +23,12 @@ In this scenario, all that needs to be done is to create an ID property on your 
 Here's an example: 
 
 ```c#
-    public class Person : Peasy.Core.IDomainObject<int>
+    public class Customer: Peasy.Core.IDomainObject<int>
     {
         public int ID { get; set; }
         public string Name { get; set; }
         public string City { get; set; }
-        public int PersonID
+        public int CustomerID
         {
             get { return ID; }
             set { ID = value; }
