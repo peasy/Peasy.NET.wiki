@@ -45,6 +45,31 @@ Peasy.Core.ServiceBase (link) and Peasy.BusinessServiceBase (link) out of the bo
 Consuming our CustomerAgeVerificationRule, we may want to ensure that new customers and existing customers are subjected to an age verification before successfully persisting it into our data store entity.
 
 Here's how that looks:
+```c#
+    public class CustomerService : ServiceBase<Customer, int>
+    {
+        public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
+        {
+        }
 
+        protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+        {
+            yield return new CustomerAgeVerificationRule(entity.BirthDate);
+        }
+
+        protected override IEnumerable<IRule> GetBusinessRulesForUpdate(Customer entity, ExecutionContext<Customer> context)
+        {
+            yield return new CustomerAgeVerificationRule(entity.BirthDate);
+        }
+    }
+```
+
+In the following example, we simply override the GetBusinessRulesForInsert and GetBusinessRulesForUpdate methods and provide the rule(s) that we want to be successfully invoked before marshaling the call to the data proxy (link).  Yep, it's that easy!
+
+# Chaining business rules
+
+# Executing code on the success of a business rule
+
+# Executing code on the failure of a business rule
 
 
