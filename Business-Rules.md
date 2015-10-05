@@ -102,7 +102,7 @@ In the following example, we simply override the GetBusinessRulesForInsert() and
 
 # Wiring up multiple business rules
 
-There's really not much difference between returning one or multiple business rules.  Because the GetBusinessRulesForCRUD methods return ```IEnumerable<IRule>```, simply return rules sequentially via yield return, or construct an enumerable source of IRule and return them all at once.
+There's really not much difference between returning one or multiple business rules.  Because the GetBusinessRulesForCRUD methods return ```c#IEnumerable<IRule>```, simply return rules sequentially via yield return, or construct an enumerable source of IRule and return them all at once.
 
 Here's how that looks:
 
