@@ -2,9 +2,9 @@ When a service command (link here) that accepts parameters (IDs or DTOs) is invo
 
 Business rules can cover a wide array of use cases.  For example, you may want a business rule that states that new customers have to be at least 18 years old, or you may want to ensure that an item can't be deleted from a data store entity if it has been shipped.  
 
-You may also want authorization rules to prohibit or allow access to particular service commands (link here); administrators are the only users that can insert or update product information.
+You may also want authorization rules to allow or prohibit access to particular service commands (link here).  For example, administrators are the only users that can insert or update product information.
 
-The Peasy Business Rules (PBR) engine is at the heart of the Peasy framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily maintainable and testable.  Rules themselves are extremely easy to create and consume, and are flexible in that they cover many common day use cases.
+The Peasy Business Rules Engine is at the heart of the Peasy framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily maintainable and testable.  Rules themselves are extremely easy to create and consume, and are flexible in that they cover many common use cases.
 
 # Creating a business rule
 
@@ -74,7 +74,7 @@ public class CanDeleteOrderItemRule : RuleBase
 
 # Wiring up business rules
 
-Peasy.Core.ServiceBase (link) and Peasy.BusinessServiceBase (link) out of the box expose commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected data proxies (link).  As mentioned earlier, these operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
+Peasy.Core.ServiceBase (link) and Peasy.BusinessServiceBase (link) expose commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected data proxies (link).  As mentioned earlier, these operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
 
 For example, we may want to ensure that new customers and existing customers are subjected to an age verification check before successfully persisting it into our data store entity.  
 
@@ -98,11 +98,11 @@ public class CustomerService : ServiceBase<Customer, int>
 }
 ```
 
-In the following example, we simply override the GetBusinessRulesForInsert() and GetBusinessRulesForUpdate() methods and provide the rule(s) that we want to be successfully invoked before marshaling the call to the data proxy (link).  What we've essentially done is inject business rules into the service command (link) execution pipeline that is thread-safe (link), providing clarity as to what business rules are executed for each type of CRUD operation. Yep, it's that easy!
+In the following example, we simply override the GetBusinessRulesForInsert() and GetBusinessRulesForUpdate() methods and provide the rule(s) that we want to be pass validation before marshaling the call to the data proxy (link).  What we've essentially done is inject business rules into the service command (link) execution pipeline that is thread-safe (link), providing clarity as to what business rules are executed for each type of CRUD operation. Yep, it's that easy!
 
 # Wiring up multiple business rules
 
-There's really not much difference between returning one or multiple business rules.  Because the GetBusinessRulesForCRUD methods return ```IEnumerable<IRule>```, simply return rules sequentially via yield return, or construct an enumerable source of IRule and return them all at once.
+There's really not much difference between returning one or multiple business rules.  Because the GetBusinessRulesForCRUD methods return ```IEnumerable<IRule>```, simply return rules sequentially via yield return, or construct an enumerable source of IRule (note that RuleBase implements IRule) and return them all at once.
 
 Here's how that looks:
 
@@ -137,7 +137,7 @@ protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity,
 }
 ```
 
-In this example, we create a parent rule ```SomeRule``` and specify that upon successful validation, it should validate ```ExpensiveRule```, who requires a data proxy and will most likely invoke a method invocation to retrieve data for validation.  It's important to note that the error message of a parent rule will be set to it's child rule should it's child fail validation.
+In this example, we create a parent rule ```SomeRule``` and specify that upon successful validation, it should validate ```ExpensiveRule```, who requires a data proxy and will most likely perform a method invocation to retrieve data for validation.  It's important to note that the error message of a parent rule will be set to it's child rule should it's child fail validation.
 
 Let's look at another example and introduce another rule that's really expensive to validate, as it requires getting data from two services.
 
@@ -178,7 +178,7 @@ Here's how that might look:
 ```c#
 protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
 {
-    yield return new SomeRule().IfInvalidThenExecute((rule) => ILogger.LogError(rule.ErrorMessage));
+    yield return new SomeRule().IfInvalidThenExecute((rule) => _logger.LogError(rule.ErrorMessage));
 }
 ````
 
@@ -191,6 +191,6 @@ Here's how that might look:
 ```c#
 protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
 {
-    yield return new SomeRule().IfInvalidThenExecute((rule) => ILogger.LogSuccess(rule.ErrorMessage));
+    yield return new SomeRule().IfInvalidThenExecute((rule) => _logger.LogSuccess(rule.ErrorMessage));
 }
 ````
