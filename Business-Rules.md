@@ -177,7 +177,7 @@ protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity,
 }
 ```
 
-# Executing code on the failure of a business rule
+# Executing code on the failed validation of a business rule
 
 Sometimes you might want to execute some logic based on the failed validation of a business rule.
 
@@ -190,7 +190,7 @@ protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity,
 }
 ````
 
-# Executing code on the success of a business rule
+# Executing code on successful validation of a business rule
 
 Sometimes you might want to execute some logic based on the successful validation of a business rule.
 
