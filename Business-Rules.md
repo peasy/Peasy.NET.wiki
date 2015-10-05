@@ -11,8 +11,8 @@ The Peasy Business Rules Engine is at the heart of the Peasy framework, and offe
 * [Wiring up business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules)
 * [Wiring up multiple business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-multiple-business-rules)
 * [Chaining business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#chaining-business-rules)
-* [Executing code on the failure of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-the-failure-of-a-business-rule)
-* [Executing code on the success of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-the-success-of-a-business-rule)
+[Executing code on the failed validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-the-failed-validation-of-a-business-rule)
+[Executing code on successful validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-successful-validation-of-a-business-rule)
 
 # Creating a business rule
 
