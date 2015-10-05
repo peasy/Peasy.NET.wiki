@@ -169,6 +169,28 @@ Here's how that would look:
         }
 ```
 
+# Executing code on the failure of a business rule
+
+Sometimes you might want to execute some logic based on the failed validation of a business rule.
+
+Here's how that might look:
+
+```c#
+        protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+        {
+            yield return new SomeRule().IfInvalidThenExecute((rule) => ILogger.LogError(rule.ErrorMessage));
+        }
+````
+
 # Executing code on the success of a business rule
 
-# Executing code on the failure of a business rule
+Sometimes you might want to execute some logic based on the successful validation of a business rule.
+
+Here's how that might look:
+
+```c#
+        protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+        {
+            yield return new SomeRule().IfInvalidThenExecute((rule) => ILogger.LogSuccess(rule.ErrorMessage));
+        }
+````
