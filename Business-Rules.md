@@ -153,7 +153,7 @@ Let's look at another example and introduce another rule that's really expensive
         }
 ```
 
-In this example, both ExpensiveRule and TerriblyExpensiveRule will only be validated upon successful validation of SomeRule.  But what if we only wanted each rule to be validate upon successful validation of its predecessor?
+In this example, both ExpensiveRule and TerriblyExpensiveRule will only be validated upon successful validation of SomeRule.  But what if we only wanted each rule to be validated upon successful validation of its predecessor?
 
 Here's how that would look:
 ```c#
