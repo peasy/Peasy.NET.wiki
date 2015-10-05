@@ -14,23 +14,23 @@ To create a business rule, simply:
 * Invoke Invalidate() (and pass an error message) if the rule does not pass
 
 ```c#
-    public class CustomerAgeVerificationRule : RuleBase
+public class CustomerAgeVerificationRule : RuleBase
+{
+    private DateTime _birthDate;
+
+    CustomerAgeVerificationRule(DateTime birthDate)
     {
-        private DateTime _birthDate;
+        _birthDate = birthDate;
+    }
 
-        CustomerAgeVerificationRule(DateTime birthDate)
+    protected override void OnValidate()
+    {
+        if ((DateTime.Now.Year - _birthDate.Year) >= 18)
         {
-            _birthDate = birthDate;
-        }
-
-        protected override void OnValidate()
-        {
-            if ((DateTime.Now.Year - _birthDate.Year) >= 18)
-            {
-                Invalidate("New users must be at least 18 years of age");
-            }
+            Invalidate("New users must be at least 18 years of age");
         }
     }
+}
 ```
 
 The CustomerAgeVerificationRule simply checks that the supplied birth date is at least 18 years of age.
