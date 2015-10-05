@@ -38,9 +38,9 @@ The CustomerAgeVerificationRule simply checks that the supplied birth date is at
 Here is how we can easily test the rule:
 
 ```c#
-   var rule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-19));
-   rule.Validate().IsValid.ShouldBe(false);
-   rule.Validate().ErrorMessage.ShouldBe("New users must be at least 18 years of age");
+var rule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-19));
+rule.Validate().IsValid.ShouldBe(false);
+rule.Validate().ErrorMessage.ShouldBe("New users must be at least 18 years of age");
 ```
 
 # Passing lookup data to a business rule
@@ -50,26 +50,26 @@ Rules can be passed any form of data from any data source imaginable.  Often tim
 Here's an example:
 
 ```c#
-    public class CanDeleteOrderItemRule : RuleBase
+public class CanDeleteOrderItemRule : RuleBase
+{
+    private int _itemID;
+    private IOrderItemDataProxy _orderItemDataProxy;
+
+    public CanDeleteOrderItemRule(int itemID, IOrderItemDataProxy orderItemDataProxy)
     {
-        private int _itemID;
-        private IOrderItemDataProxy _orderItemDataProxy;
+        _itemID = itemID;
+        _orderItemDataProxy = orderItemDataProxy;
+    }
 
-        public CanDeleteOrderItemRule(int itemID, IOrderItemDataProxy orderItemDataProxy)
+    protected override void OnValidate()
+    {
+        var hasBeenShipped = _orderItemDataProxy.GetByIDCommand(_itemID).Execute().Value.Status == STATUS.Shipped;
+        if (hasBeenShipped)
         {
-            _itemID = itemID;
-            _orderItemDataProxy = orderItemDataProxy;
-        }
-
-        protected override void OnValidate()
-        {
-            var hasBeenShipped = _orderItemDataProxy.GetByIDCommand(_itemID).Execute().Value.Status == STATUS.Shipped;
-            if (hasBeenShipped)
-            {
-                Invalidate("This item has been shipped and cannot be deleted");
-            }
+            Invalidate("This item has been shipped and cannot be deleted");
         }
     }
+}
 ```
 
 # Wiring up business rules
@@ -80,22 +80,22 @@ For example, we may want to ensure that new customers and existing customers are
 
 Let's consume our CustomerAgeVerificationRule, here's how that looks:
 ```c#
-    public class CustomerService : ServiceBase<Customer, int>
+public class CustomerService : ServiceBase<Customer, int>
+{
+    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
     {
-        public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
-        {
-        }
-
-        protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-        {
-            yield return new CustomerAgeVerificationRule(entity.BirthDate);
-        }
-
-        protected override IEnumerable<IRule> GetBusinessRulesForUpdate(Customer entity, ExecutionContext<Customer> context)
-        {
-            yield return new CustomerAgeVerificationRule(entity.BirthDate);
-        }
     }
+
+    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+    {
+        yield return new CustomerAgeVerificationRule(entity.BirthDate);
+    }
+
+    protected override IEnumerable<IRule> GetBusinessRulesForUpdate(Customer entity, ExecutionContext<Customer> context)
+    {
+        yield return new CustomerAgeVerificationRule(entity.BirthDate);
+    }
+}
 ```
 
 In the following example, we simply override the GetBusinessRulesForInsert() and GetBusinessRulesForUpdate() methods and provide the rule(s) that we want to be successfully invoked before marshaling the call to the data proxy (link).  What we've essentially done is inject business rules into the service command (link) execution pipeline that is thread-safe (link), providing clarity as to what business rules are executed for each type of CRUD operation. Yep, it's that easy!
@@ -107,18 +107,18 @@ There's really not much difference between returning one or multiple business ru
 Here's how that looks:
 
 ```c#
-    public class CustomerService : ServiceBase<Customer, int>
+public class CustomerService : ServiceBase<Customer, int>
+{
+    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
     {
-        public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
-        {
-        }
-
-        protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-        {
-            yield return new CustomerAgeVerificationRule(entity.BirthDate);
-            yield return new CustomerNameRule(entity.Name);
-        }
     }
+
+    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+    {
+        yield return new CustomerAgeVerificationRule(entity.BirthDate);
+        yield return new CustomerNameRule(entity.Name);
+    }
+}
 ```
 
 # Chaining business rules
@@ -128,13 +128,13 @@ Business rule execution can be expensive, especially if a rule requires data fro
 Let's take a look at an example:
 
 ```c#
-        protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-        {
-            yield return new SomeRule().IfValidThenValidate
-                                        (
-                                            new ExpensiveRule(_someDataProxy)
-                                        );
-        }
+protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+{
+    yield return new SomeRule().IfValidThenValidate
+                                (
+                                    new ExpensiveRule(_someDataProxy)
+                                );
+}
 ```
 
 In this example, we create a parent rule ```SomeRule``` and specify that upon successful validation, it should validate ```ExpensiveRule```, who requires a data proxy and will most likely invoke a method invocation to retrieve data for validation.  It's important to note that the error message of a parent rule will be set to it's child rule should it's child fail validation.
@@ -143,30 +143,30 @@ Let's look at another example and introduce another rule that's really expensive
 
 ```c#
 
-        protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-        {
-            yield return new SomeRule().IfValidThenValidate
-                                        (
-                                            new ExpensiveRule(_someDataProxy),
-                                            new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)
-                                        );
-        }
+protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+{
+    yield return new SomeRule().IfValidThenValidate
+                                (
+                                    new ExpensiveRule(_someDataProxy),
+                                    new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)
+                                );
+}
 ```
 
 In this example, both ExpensiveRule and TerriblyExpensiveRule will only be validated upon successful validation of SomeRule.  But what if we only wanted each rule to be validated upon successful validation of its predecessor?
 
 Here's how that would look:
 ```c#
-        protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-        {
-            yield return new SomeRule().IfValidThenValidate
-                                        (
-                                            new ExpensiveRule(_someDataProxy).IfValidThenValidate
-                                            (
-                                                new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)
-                                            )
-                                        );
-        }
+protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+{
+    yield return new SomeRule().IfValidThenValidate
+                                (
+                                    new ExpensiveRule(_someDataProxy).IfValidThenValidate
+                                    (
+                                        new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)
+                                    )
+                                );
+}
 ```
 
 # Executing code on the failure of a business rule
@@ -176,10 +176,10 @@ Sometimes you might want to execute some logic based on the failed validation of
 Here's how that might look:
 
 ```c#
-        protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-        {
-            yield return new SomeRule().IfInvalidThenExecute((rule) => ILogger.LogError(rule.ErrorMessage));
-        }
+protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+{
+    yield return new SomeRule().IfInvalidThenExecute((rule) => ILogger.LogError(rule.ErrorMessage));
+}
 ````
 
 # Executing code on the success of a business rule
@@ -189,8 +189,8 @@ Sometimes you might want to execute some logic based on the successful validatio
 Here's how that might look:
 
 ```c#
-        protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-        {
-            yield return new SomeRule().IfInvalidThenExecute((rule) => ILogger.LogSuccess(rule.ErrorMessage));
-        }
+protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+{
+    yield return new SomeRule().IfInvalidThenExecute((rule) => ILogger.LogSuccess(rule.ErrorMessage));
+}
 ````
