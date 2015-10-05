@@ -6,6 +6,14 @@ You may also want authorization rules to allow or prohibit access to particular 
 
 The Peasy Business Rules Engine is at the heart of the Peasy framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily maintainable and testable.  Rules themselves are extremely easy to create and consume, and are flexible in that they cover many common use cases.
 
+* [Creating a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule)
+* [Passing lookup data to a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule)
+* [Wiring up business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules)
+* [Wiring up multiple business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-multiple-business-rules)
+* [Chaining business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#chaining-business-rules)
+* [Executing code on the failure of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-the-failure-of-a-business-rule)
+* [Executing code on the success of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-the-success-of-a-business-rule)
+
 # Creating a business rule
 
 To create a business rule, simply:
