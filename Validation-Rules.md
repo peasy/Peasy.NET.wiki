@@ -41,4 +41,4 @@ Here's an example:
     }
 ```
 
-In this example, any Customer DTO passed to an InsertCommand (link) or UpdateCommand (link) via a service (link) will pass validation only if the values are set for Customer.Name and Customer.Age and Customer.BirthDate are set with non-empty string, non-zero, and non-default date values, respectively.
+In this example, any Customer DTO passed to an InsertCommand (link) or UpdateCommand (link) via a service (link) will pass validation only if Customer.Name and Customer.Age and Customer.BirthDate are set with non-empty string, non-zero, and non-default date values, respectively.
