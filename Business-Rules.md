@@ -128,6 +128,39 @@ public class CustomerService : ServiceBase<Customer, int>
     }
 }
 ```
+## Wiring up business rules that require data from the data proxy
+
+Sometimes business rules require data from data proxy for validation.
+
+Here's how that might look:
+
+```c#
+public class CustomerService : ServiceBase<Customer, int>
+{
+    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
+    {
+    }
+
+    // Synchronous Support
+    protected override IEnumerable<IRule> GetBusinessRulesForUpdate(Customer entity, ExecutionContext<Customer> context)
+    {
+        var existingCustomer = base.DataProxy.GetByID(entity.ID);
+        yield return new SomeCustomerRule(existingCustomer);
+        yield return new AnotherCustomerRule(existingCustomer);
+    }
+
+    // Asynchronous Support
+    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForUpdateAsync(Customer entity, ExecutionContext<Customer> context)
+    {
+        var existingCustomer = await base.DataProxy.GetByIDAsync(entity.ID);
+        return new []
+        {
+            new SomeCustomerRule(existingCustomer),
+            new AnotherCustomerRule(existingCustomer)
+        };
+    }
+}
+```
 
 ## Chaining business rules
 
