@@ -62,11 +62,15 @@ As mentioned earlier, commands invoke any business rules that have been wired up
 
 Below are the service commands and the business rule methods that they map to:
 
-[GetAllCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#getallcommand) —> GetBusinessRulesForGetAll, GetBusinessRulesForGetAllAsync
-[GetByIDCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#getbyidcommand) —> GetBusinessRulesForGetByID, GetBusinessRulesForGetByIDAsync
-[InsertCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#insertcommand) —> GetBusinessRulesForInsert, GetBusinessRulesForInsertAsync
-[UpdateCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand) —> GetBusinessRulesForUpdate, GetBusinessRulesForUpdateAsync
-[DeleteCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#deletecommand) —> GetBusinessRulesForDelete, GetBusinessRulesForDeleteAsync
+[GetAllCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#getallcommand) —> [GetBusinessRulesForGetAll](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L30), [GetBusinessRulesForGetAllAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L38)
+
+[GetByIDCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#getbyidcommand) —> [GetBusinessRulesForGetByID](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L46), [GetBusinessRulesForGetByIDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L54)
+
+[InsertCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#insertcommand) —> [GetBusinessRulesForInsert](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L62), [GetBusinessRulesForInsertAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L70)
+
+[UpdateCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand) —> [GetBusinessRulesForUpdate](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L78), [GetBusinessRulesForUpdateAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L86)
+
+[DeleteCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#deletecommand) —> [GetBusinessRulesForDelete](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L94), [GetBusinessRulesForDeleteAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L102)
 
 Each command exposes an Execute() and ExecuteAsync() method, each one invoking the GetBusinessRulesForXYZ() and GetBusinessRulesForXYZAsync(), respectively.
 
@@ -78,42 +82,3 @@ Synchronous
 
 Asynchronous
 
-# Adding new commands
-
-There are cases when you would want to create new commands in addition to the default commands.  For example, you might want your Orders service to return all orders placed on a specific date.  In this case, you could provide a GetOrdersPlacedOnCommand(DateTime date).  
-
-There will also be times when you want to disallow updates to certain fields on a DTO in the UpdateCommand, however, you need to provide a way to update the field in a different context.  An example of this (link to OrderItem) github file or CODE? would be when your DTO has a status or state property that your application needs to change.  This scenario is a good candidate for command.
-
-There are 2 ways to add a command.  You can create a new method that returns ICommand by leveraging ServiceCommand.
-
-Here’s a sample of a command that changes an OrderItem status
-
-
-
-— CODE
-
-The other way to expose a command is to create a new class that implements ICommand.  Here (link) is a sample of what that looks like.  When the command is complete, you can simply return that command from your new service command method, like so:
-
-— CODE
-
-
-
-# ExecutionContext
-
-# Manipulating validation and business rule execution
-
-# Supporting both synchronous and asynchronous methods
-
-Should I support both sync and async methods?  This question really depends on two things.  First, will you have a client who can make use of async support?  For example, will you be consuming your services from a WPF or Windows Forms app or similar?  
-
-Lastly, will your [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) be able to support async CRUD operations?  For example, if you have created Entity Framework v. ?? data proxies, you can enjoy the benefits of invoking operations against DataObject?? asynchronously.  In this case, it absolutely makes sense to support async operations.  A restful service data proxy is also a good candidate.
-
-However, if you are using a data provider that does not support async operations, it is wise not to provide any async support.  You might be tempted to support async by having your data proxy wrap your synchronous methods in tasks, like so:
-
-—CODE
-
-This is a bad practice…  SHORT DISCUSSION WITH LINKS HERE
-
-# Invoking code before command execution
-
-OnBefore methods
