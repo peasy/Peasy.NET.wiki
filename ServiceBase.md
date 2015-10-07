@@ -21,7 +21,7 @@ else
 
 ServiceBase exposes five public methods:
 
-# Public methods
+## Public methods
 ### [GetByIDCommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L238)
 Accepts the id of the entity that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to IDataProxy.GetByID() (link).  ```GetByIDCommand``` invokes [GetBusinessRulesForGetByID](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L46) and [GetBusinessRulesForGetByIDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L54) for business rule retrieval.
 
@@ -37,7 +37,7 @@ Accepts a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(
 ### [DeleteCommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L319)
 Accepts the id of the entity that you want to delete from the data store and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to IDataProxy.Delete() (link).  ```DeleteCommand``` invokes [GetBusinessRulesForDelete](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L94) and [GetBusinessRulesForDeleteAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L102) for business rule retrieval.
 
-# Creating a business service
+## Creating a business service
 
 To create a business service, you must inherit from the abstract classes [Peasy.Core.ServiceBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs) or [Peasy.BusinessServiceBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs).  There are 3 contractual obligations to fulfill when inheriting from one of these classes:
 
@@ -56,7 +56,7 @@ public class CustomerService : Peasy.Core.ServiceBase<Customer, int>
 ```
 The CustomerService class inherits from [Peasy.Core.ServiceBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs), specifying the ```Customer``` DTO as the ```T ``` argument and an ```int``` for the ```TKey``` argument.  Specifying these values creates strongly typed command method signatures.  In addition, a required constructor argument of ```IDataProxy<Customer, int>``` must be passed to the constructor of ServiceBase.
 
-# Associating commands with business rules
+## Associating commands with business rules
 
 The ServiceBase [command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods) invoke any business rules that have been wired up.  Each command is configured to obtain business rules from its respective GetBusinessRulesForXYZ  [template methods](https://en.wikipedia.org/wiki/Template_method_pattern) (one synchronous and one asynchronous).
 
