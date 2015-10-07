@@ -23,19 +23,19 @@ ServiceBase exposes five public methods:
 
 # Public methods
 ### [GetByIDCommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L238)
-Accepts the id of the entity that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to IDataProxy.GetByID() (link).
+Accepts the id of the entity that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to IDataProxy.GetByID() (link).  ```GetByIDCommand``` invokes [GetBusinessRulesForGetByID](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L46) and [GetBusinessRulesForGetByIDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L54) for business rule retrieval.
 
 ### [GetAllCommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L258)
-Returns a command that delivers all values from a data source and is especially useful for lookup data. The command executes business rules (if any) before marshaling the call to IDataProxy.GetAll() (link).
+Returns a command that delivers all values from a data source and is especially useful for lookup data. The command executes business rules (if any) before marshaling the call to IDataProxy.GetAll() (link).  ```GetAllCommand``` invokes [GetBusinessRulesForGetAll](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L30) and  [GetBusinessRulesForGetAllAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L38) for business rule retrieval. 
 
 ### [InsertCommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L278)
-Accepts a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)----The-currency-of-exchange) that you want inserted into a data store and returns a constructed command.  The command subjects the DTO (link) to validation and business rules (if any) before marshaling the call to IDataProxy.Insert() (link).
+Accepts a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)----The-currency-of-exchange) that you want inserted into a data store and returns a constructed command.  The command subjects the DTO (link) to validation and business rules (if any) before marshaling the call to IDataProxy.Insert() (link).  ```InsertCommand``` invokes [GetBusinessRulesForInsert](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L62) and [GetBusinessRulesForInsertAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L70) for business rule retrieval.
 
 ### [UpdateCommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L299)
-Accepts a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)----The-currency-of-exchange) that you want updated in a data store and returns a constructed command.  The command subjects the DTO (link) to validation and business rules (if any) before marshaling the call to IDataProxy.Update() (link).
+Accepts a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)----The-currency-of-exchange) that you want updated in a data store and returns a constructed command.  The command subjects the DTO (link) to validation and business rules (if any) before marshaling the call to IDataProxy.Update() (link).  ```UpdateCommand``` invokes [GetBusinessRulesForUpdate](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L78) and [GetBusinessRulesForUpdateAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L86) for business rule retrieval.
 
 ### [DeleteCommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L319)
-This command accepts the id of the entity that you want to delete from the data store and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to IDataProxy.Delete() (link).
+Accepts the id of the entity that you want to delete from the data store and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to IDataProxy.Delete() (link).  ```DeleteCommand``` invokes [GetBusinessRulesForDelete](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L94) and [GetBusinessRulesForDeleteAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L102) for business rule retrieval.
 
 # Creating a business service
 
@@ -60,21 +60,9 @@ The CustomerService class inherits from [Peasy.Core.ServiceBase](https://github.
 
 As mentioned earlier, commands invoke any business rules that have been wired up.  Each command is configured to obtain business rules from its respective GetBusinessRulesForXYZ  [template methods](https://en.wikipedia.org/wiki/Template_method_pattern) (one synchronous and one asynchronous).
 
-Below are the service commands and the business rule methods that they map to:
-
-[GetAllCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#getallcommand) —> [GetBusinessRulesForGetAll](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L30), [GetBusinessRulesForGetAllAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L38)
-
-[GetByIDCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#getbyidcommand) —> [GetBusinessRulesForGetByID](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L46), [GetBusinessRulesForGetByIDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L54)
-
-[InsertCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#insertcommand) —> [GetBusinessRulesForInsert](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L62), [GetBusinessRulesForInsertAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L70)
-
-[UpdateCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand) —> [GetBusinessRulesForUpdate](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L78), [GetBusinessRulesForUpdateAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L86)
-
-[DeleteCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#deletecommand) —> [GetBusinessRulesForDelete](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L94), [GetBusinessRulesForDeleteAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L102)
-
 Each command exposes an Execute() and ExecuteAsync() method, each one invoking the GetBusinessRulesForXYZ() and GetBusinessRulesForXYZAsync(), respectively.
 
-Let’s wire a few up:
+Here are examples on how to attach business rules:
 
 — CODE
 
