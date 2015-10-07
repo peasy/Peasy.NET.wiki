@@ -62,11 +62,11 @@ As mentioned earlier, commands invoke any business rules that have been wired up
 
 Below are the service commands and the business rule methods that they map to:
 
-GetAllCommand —> GetBusinessRulesForGetAll, GetBusinessRulesForGetAllAsync
-GetByIDCommand —> GetBusinessRulesForGetByID, GetBusinessRulesForGetByIDAsync
-InsertCommand —> GetBusinessRulesForInsert, GetBusinessRulesForInsertAsync
-UpdateCommand —> GetBusinessRulesForUpdate, GetBusinessRulesForUpdateAsync
-DeleteCommand —> GetBusinessRulesForDelete, GetBusinessRulesForDeleteAsync
+[GetAllCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#getallcommand) —> GetBusinessRulesForGetAll, GetBusinessRulesForGetAllAsync
+[GetByIDCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#getbyidcommand) —> GetBusinessRulesForGetByID, GetBusinessRulesForGetByIDAsync
+[InsertCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#insertcommand) —> GetBusinessRulesForInsert, GetBusinessRulesForInsertAsync
+[UpdateCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand) —> GetBusinessRulesForUpdate, GetBusinessRulesForUpdateAsync
+[DeleteCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#deletecommand) —> GetBusinessRulesForDelete, GetBusinessRulesForDeleteAsync
 
 Each command exposes an Execute() and ExecuteAsync() method, each one invoking the GetBusinessRulesForXYZ() and GetBusinessRulesForXYZAsync(), respectively.
 
