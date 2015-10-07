@@ -17,9 +17,9 @@ The Peasy Business Rules Engine is at the heart of the Peasy framework, and offe
 ## Creating a business rule
 
 To create a business rule, simply:
-* Create a class that inherits from Peasy.Core.RuleBase
-* Override OnValidate
-* Invoke Invalidate() (and pass an error message) if the rule does not pass
+* Create a class that inherits from [Peasy.Core.RuleBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs)
+* Override [```OnValidate()```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L130)
+* Invoke [```Invalidate()```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L141) if the rule does not pass
 
 ```c#
 public class CustomerAgeVerificationRule : RuleBase
