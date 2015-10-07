@@ -56,17 +56,11 @@ public class CustomerService : Peasy.Core.ServiceBase<Customer, int>
 ```
 The CustomerService class inherits from [Peasy.Core.ServiceBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs), specifying the ```Customer``` DTO as the ```T ``` argument and an ```int``` for the ```TKey``` argument.  Specifying these values creates strongly typed command method signatures.  In addition, a required constructor argument of ```IDataProxy<Customer, int>``` must be passed to the constructor of ServiceBase.
 
-# Attaching business rules
+# Associating commands with business rules
 
 The ServiceBase [command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods) invoke any business rules that have been wired up.  Each command is configured to obtain business rules from its respective GetBusinessRulesForXYZ  [template methods](https://en.wikipedia.org/wiki/Template_method_pattern) (one synchronous and one asynchronous).
 
 Each command exposes an Execute() and ExecuteAsync() method, each one invoking the GetBusinessRulesForXYZ() and GetBusinessRulesForXYZAsync(), respectively.
 
-Here are examples on how to attach business rules:
-
-— CODE
-
-Synchronous
-
-Asynchronous
+[Here](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules) are examples on how to attach business rules.
 
