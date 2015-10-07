@@ -1,4 +1,4 @@
-When a service command (link here) that accepts parameters (IDs or DTOs) is invoked, those parameters are subjected to business rules. Business rules are generally considered to be rules that govern changing state of data, or DTOs within the context of the Peasy framework.
+When a [service command](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) that accepts parameters (IDs or DTOs) is invoked, those parameters are subjected to business rules. Business rules are generally considered to be rules that govern changing state of data, or DTOs within the context of the Peasy framework.
 
 Business rules can cover a wide array of use cases.  For example, you may want a business rule that states that new customers have to be at least 18 years old, or you may want to ensure that an item can't be deleted from a data store entity if it has been shipped.  
 
@@ -11,10 +11,10 @@ The Peasy Business Rules Engine is at the heart of the Peasy framework, and offe
 * [Wiring up business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules)
 * [Wiring up multiple business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-multiple-business-rules)
 * [Chaining business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#chaining-business-rules)
-* [Executing code on the failed validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-the-failed-validation-of-a-business-rule)
+* [Executing code on the failed validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-failed-validation-of-a-business-rule)
 * [Executing code on successful validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-successful-validation-of-a-business-rule)
 
-# Creating a business rule
+## Creating a business rule
 
 To create a business rule, simply:
 * Create a class that inherits from Peasy.Core.RuleBase
@@ -51,7 +51,7 @@ rule.Validate().IsValid.ShouldBe(false);
 rule.Validate().ErrorMessage.ShouldBe("New users must be at least 18 years of age");
 ```
 
-# Passing lookup data to a business rule
+## Passing lookup data to a business rule
 
 Rules can be passed any form of data from any data source imaginable.  Often times, you'll want the rule itself to be responsible for obtaining data that it will use to determine validity.
 
@@ -80,7 +80,7 @@ public class CanDeleteOrderItemRule : RuleBase
 }
 ```
 
-# Wiring up business rules
+## Wiring up business rules
 
 Peasy.Core.ServiceBase (link) and Peasy.BusinessServiceBase (link) expose commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected data proxies (link).  As mentioned earlier, these operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
 
@@ -108,7 +108,7 @@ public class CustomerService : ServiceBase<Customer, int>
 
 In the following example, we simply override the GetBusinessRulesForInsert() and GetBusinessRulesForUpdate() methods and provide the rule(s) that we want to be pass validation before marshaling the call to the data proxy (link).  What we've essentially done is inject business rules into the service command (link) execution pipeline that is thread-safe (link), providing clarity as to what business rules are executed for each type of CRUD operation. Yep, it's that easy!
 
-# Wiring up multiple business rules
+## Wiring up multiple business rules
 
 There's really not much difference between returning one or multiple business rules.  Because the GetBusinessRulesForCRUD methods return ```IEnumerable<IRule>```, simply return rules sequentially via yield return, or construct an enumerable source of IRule (note that RuleBase implements IRule) and return them all at once.
 
@@ -129,7 +129,7 @@ public class CustomerService : ServiceBase<Customer, int>
 }
 ```
 
-# Chaining business rules
+## Chaining business rules
 
 Business rule execution can be expensive, especially if a rule requires data from a data source which could result in a hit to a database or a call to a an external service, such as an HTTP or SOAP service.  To help circumvent potentially expensive data retrievals, ```Peasy.Core.RuleBase``` exposes ```IfValidThenValidate()```, which accepts a ```params``` list of ```Phoeb.Core.IRule```, and will only be validated in the event that the parent rule's validation is successful.  
 
@@ -177,7 +177,7 @@ protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity,
 }
 ```
 
-# Executing code on the failed validation of a business rule
+## Executing code on failed validation of a business rule
 
 Sometimes you might want to execute some logic based on the failed validation of a business rule.
 
@@ -190,7 +190,7 @@ protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity,
 }
 ````
 
-# Executing code on successful validation of a business rule
+## Executing code on successful validation of a business rule
 
 Sometimes you might want to execute some logic based on the successful validation of a business rule.
 
