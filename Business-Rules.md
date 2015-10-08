@@ -134,7 +134,7 @@ public class CustomerService : ServiceBase<Customer, int>
 
 In the following example, we simply override the GetBusinessRulesForInsert() and GetBusinessRulesForUpdate() methods and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy).  What we've essentially done is inject business rules into the [service command] (https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand) execution pipeline that is [thread-safe](https://github.com/ahanusa/Peasy.NET/wiki/Thread-Safety), providing clarity as to what business rules are executed for each type of CRUD operation. Yep, it's that easy!
 
-Also note that we have overridden GetBusinessRulesForInsertAsync() and GetBusinessRulesForUpdateAsync().  In this example, these async methods don't acquire any data asynchronously to pass to the rules as they do [here](), however, it is important that these be wired up when you want your service to support asynchronous operations.
+Also note that we have overridden GetBusinessRulesForInsertAsync() and GetBusinessRulesForUpdateAsync().  In this example, these async methods don't acquire any data asynchronously to pass to the rules as they do [here](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules-that-consume-data-proxy-data), however, it is important that these be wired up when you want your service to support asynchronous operations.
 
 ### Wiring up multiple business rules
 
