@@ -70,9 +70,20 @@ public class CanDeleteOrderItemRule : RuleBase
         _orderItemDataProxy = orderItemDataProxy;
     }
 
+    // Synchronous support
     protected override void OnValidate()
     {
         var hasBeenShipped = _orderItemDataProxy.GetByIDCommand(_itemID).Execute().Value.Status == STATUS.Shipped;
+        if (hasBeenShipped)
+        {
+            Invalidate("This item has been shipped and cannot be deleted");
+        }
+    }
+
+    // Aynchronous support
+    protected override async Task OnValidateAsync()
+    {
+        var hasBeenShipped = await _orderItemDataProxy.GetByIDCommandAsync(_itemID).Execute().Value.Status == STATUS.Shipped;
         if (hasBeenShipped)
         {
             Invalidate("This item has been shipped and cannot be deleted");
