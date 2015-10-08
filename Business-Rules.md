@@ -128,9 +128,9 @@ public class CustomerService : ServiceBase<Customer, int>
     }
 }
 ```
-## Wiring up business rules that require data from the data proxy
+## Wiring up business rules that consume data proxy data
 
-Sometimes business rules require data from data proxy for validation.
+Sometimes business rules require data from data proxies for validation.
 
 Here's how that might look:
 
