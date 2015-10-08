@@ -1,8 +1,8 @@
-When a [service command](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) that accepts parameters (IDs or DTOs) is invoked, those parameters are subjected to business rules. Business rules are generally considered to be rules that govern changing state of data, or DTOs within the context of the Peasy framework.
+When a [service command method](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods) is invoked, its parameters are subjected to business rules. Business rules are generally considered to be rules that govern changing the state of data, or [DTOs](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)----The-currency-of-exchange) within the context of the Peasy framework.
 
-Business rules can cover a wide array of use cases.  For example, you may want a business rule that states that new customers have to be at least 18 years old, or you may want to ensure that an item can't be deleted from a data store entity if it has been shipped.  
+Business rules cover a wide array of use cases.  For example, you may want a business rule that states that new customers have to be at least 18 years old, or you may want to ensure that an item can't be deleted from a data store if it has been shipped.  
 
-You may also want authorization rules to allow or prohibit access to particular service commands (link here).  For example, administrators are the only users that can insert or update product information.
+You may also want authorization rules to allow or prohibit access to particular [service commands](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand).  For example, administrators are the only users that can insert or update product information.
 
 The Peasy Business Rules Engine is at the heart of the Peasy framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily maintainable and testable.  Rules themselves are extremely easy to create and consume, offer synchronous and asynchronous support, and are flexible in that they cover many common use cases.
 
@@ -10,6 +10,7 @@ The Peasy Business Rules Engine is at the heart of the Peasy framework, and offe
 * [Passing lookup data to a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule)
 * [Wiring up business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules)
 * [Wiring up multiple business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-multiple-business-rules)
+* [Wiring up rules that consume data proxy data](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules-that-consume-data-proxy-data)
 * [Chaining business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#chaining-business-rules)
 * [Executing code on failed validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-failed-validation-of-a-business-rule)
 * [Executing code on successful validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-successful-validation-of-a-business-rule)
