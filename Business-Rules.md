@@ -15,7 +15,7 @@ The Peasy Business Rules Engine is at the heart of the Peasy framework, and offe
 * [Executing code on failed validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-failed-validation-of-a-business-rule)
 * [Executing code on successful validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-successful-validation-of-a-business-rule)
 
-## Creating a business rule
+### Creating a business rule
 
 To create a business rule, simply:
 * Create a class that inherits from [Peasy.Core.RuleBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs)
@@ -52,7 +52,7 @@ rule.Validate().IsValid.ShouldBe(false);
 rule.Validate().ErrorMessage.ShouldBe("New users must be at least 18 years of age");
 ```
 
-## Passing lookup data to a business rule
+### Passing lookup data to a business rule
 
 Rules can be passed any form of data from any data source imaginable.  Often times, you'll want the rule itself to be responsible for obtaining data that it will use to determine validity.
 
@@ -81,7 +81,7 @@ public class CanDeleteOrderItemRule : RuleBase
 }
 ```
 
-## Wiring up business rules
+### Wiring up business rules
 
 [Peasy.Core.ServiceBase](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) and Peasy.BusinessServiceBase (link) expose commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected data proxies (link).  As mentioned earlier, these operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
 
@@ -125,7 +125,7 @@ In the following example, we simply override the GetBusinessRulesForInsert() and
 
 Also note that we have overridden GetBusinessRulesForInsertAsync() and GetBusinessRulesForUpdateAsync().  In this example, these async methods don't acquire any data asynchronously to pass to the rules as they do [here](), however, it is important that these be wired up when you want your service to support asynchronous operations.
 
-## Wiring up multiple business rules
+### Wiring up multiple business rules
 
 There's really not much difference between returning one or multiple business rules.  Because the GetBusinessRulesForCRUD methods return ```IEnumerable<IRule>```, simply return rules sequentially via yield return, or construct an enumerable source of IRule (note that RuleBase implements IRule) and return them all at once.
 
@@ -156,7 +156,7 @@ public class CustomerService : ServiceBase<Customer, int>
     }
 }
 ```
-## Wiring up business rules that consume data proxy data
+### Wiring up business rules that consume data proxy data
 
 Sometimes business rules require data from data proxies for validation.
 
@@ -190,7 +190,7 @@ public class CustomerService : ServiceBase<Customer, int>
 }
 ```
 
-## Chaining business rules
+### Chaining business rules
 
 Business rule execution can be expensive, especially if a rule requires data from a data source which could result in a hit to a database or a call to a an external service, such as an HTTP or SOAP service.  To help circumvent potentially expensive data retrievals, ```Peasy.Core.RuleBase``` exposes ```IfValidThenValidate()```, which accepts a ```params``` list of ```Phoeb.Core.IRule```, and will only be validated in the event that the parent rule's validation is successful.  
 
@@ -208,7 +208,7 @@ protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity,
 
 In this example, we create a parent rule ```SomeRule``` and specify that upon successful validation, it should validate ```ExpensiveRule```, who requires a data proxy and will most likely perform a method invocation to retrieve data for validation.  It's important to note that the error message of a parent rule will be set to it's child rule should it's child fail validation.
 
-Let's look at another example and introduce another rule that's really expensive to validate, as it requires getting data from two services.
+Let's look at another example and introduce another rule that's really expensive to validate, as it requires getting data from two data proxies.
 
 ```c#
 
@@ -238,7 +238,7 @@ protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity,
 }
 ```
 
-## Executing code on failed validation of a business rule
+### Executing code on failed validation of a business rule
 
 Sometimes you might want to execute some logic based on the failed validation of a business rule.
 
@@ -251,7 +251,7 @@ protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity,
 }
 ````
 
-## Executing code on successful validation of a business rule
+### Executing code on successful validation of a business rule
 
 Sometimes you might want to execute some logic based on the successful validation of a business rule.
 
@@ -260,6 +260,6 @@ Here's how that might look:
 ```c#
 protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
 {
-    yield return new SomeRule().IfInvalidThenExecute((rule) => _logger.LogSuccess(rule.ErrorMessage));
+    yield return new SomeRule().IfInvalidThenExecute((rule) => _logger.LogSuccess("Your success details"));
 }
 ````
