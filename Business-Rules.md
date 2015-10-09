@@ -19,7 +19,7 @@ The Peasy Business Rules Engine is at the heart of the Peasy framework, and offe
 
 To create a business rule, simply:
 * Create a class that inherits from [Peasy.Core.RuleBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs)
-* Override [```OnValidate()```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L130)
+* Override [```OnValidate()```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L130) and/or [```OnValidateAsync()```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L132). [Should I implement both?](https://github.com/ahanusa/Peasy.NET/wiki/Sync-or-Async%3F) 
 * Invoke [```Invalidate()```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L141) if the rule does not pass
 
 ```c#
@@ -32,12 +32,19 @@ public class CustomerAgeVerificationRule : RuleBase
         _birthDate = birthDate;
     }
 
+    // Synchronous support
     protected override void OnValidate()
     {
         if ((DateTime.Now.Year - _birthDate.Year) >= 18)
         {
             Invalidate("New users must be at least 18 years of age");
         }
+    }
+
+    // Asynchronous support
+    protected override async Task OnValidateAsync()
+    {
+        OnValidate();
     }
 }
 ```
