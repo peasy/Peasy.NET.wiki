@@ -173,3 +173,27 @@ The ServiceBase [command methods](https://github.com/ahanusa/Peasy.NET/wiki/Serv
 Each command exposes an Execute() and ExecuteAsync() method, each one invoking the GetBusinessRulesForXYZ() and GetBusinessRulesForXYZAsync(), respectively.
 
 [Here](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules) are examples on how to attach business rules.
+
+# Adding new commands
+
+There are cases when you would want to create new commands in addition to the default commands.  For example, you might want your Orders service to return all orders placed on a specific date.  In this case, you could provide a GetOrdersPlacedOnCommand(DateTime date).  
+
+There will also be times when you want to disallow updates to certain fields on a DTO in the UpdateCommand, however, you need to provide a way to update the field in a different context.  An example of this (link to OrderItem) github file or CODE? would be when your DTO has a status or state property that your application needs to change.  This scenario is a good candidate for command.
+
+There are 2 ways to add a command.  You can create a new method that returns ICommand by leveraging ServiceCommand.
+
+Here’s a sample of a command that changes an OrderItem status
+
+
+
+— CODE
+
+The other way to expose a command is to create a new class that implements ICommand.  Here (link) is a sample of what that looks like.  When the command is complete, you can simply return that command from your new service command method, like so:
+
+— CODE
+
+
+
+# ExecutionContext
+
+# Manipulating validation and business rule execution
