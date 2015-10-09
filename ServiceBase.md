@@ -18,10 +18,10 @@ else
    Debug.WriteLine(String.Join(",", executionResult.Errors.Select(e => e.ErrorMessage)));
 ```
 
+## Public methods
 
 ServiceBase exposes five public methods:
 
-## Public methods
 ### [GetByIDCommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L238)
 Accepts the id of the entity that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to IDataProxy.GetByID() (link).  ```GetByIDCommand``` invokes [GetBusinessRulesForGetByID](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L46) and [GetBusinessRulesForGetByIDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L54) for business rule retrieval.
 
