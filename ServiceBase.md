@@ -166,19 +166,13 @@ public class CustomerService : ServiceBase<Customer, int>
     }
 }
 ```
-### Exposing new commands
+### Exposing new command methods
 
-The ServiceBase [command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods) invoke any business rules that have been wired up.  Each command is configured to obtain business rules from its respective GetBusinessRulesForXYZ  [template methods](https://en.wikipedia.org/wiki/Template_method_pattern) (one synchronous and one asynchronous).
+There will be cases when you will want to create new command methods in addition to the [default command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a GetOrdersPlacedOnCommand(DateTime date) method.  
 
-Each command exposes an Execute() and ExecuteAsync() method, each one invoking the GetBusinessRulesForXYZ() and GetBusinessRulesForXYZAsync(), respectively.
+There will also be times when you want to disallow updates to certain fields on a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)----The-currency-of-exchange) in [UpdateCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand).  However, you need to provide a way to update the field within a different context.  
 
-[Here](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules) are examples on how to attach business rules.
 
-# Adding new commands
-
-There are cases when you would want to create new commands in addition to the default commands.  For example, you might want your Orders service to return all orders placed on a specific date.  In this case, you could provide a GetOrdersPlacedOnCommand(DateTime date).  
-
-There will also be times when you want to disallow updates to certain fields on a DTO in the UpdateCommand, however, you need to provide a way to update the field in a different context.  An example of this (link to OrderItem) github file or CODE? would be when your DTO has a status or state property that your application needs to change.  This scenario is a good candidate for command.
 
 There are 2 ways to add a command.  You can create a new method that returns ICommand by leveraging ServiceCommand.
 
@@ -192,8 +186,6 @@ The other way to expose a command is to create a new class that implements IComm
 
 — CODE
 
+### ExecutionContext
 
-
-# ExecutionContext
-
-# Manipulating validation and business rule execution
+### Manipulating validation and business rule execution
