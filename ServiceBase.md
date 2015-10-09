@@ -56,6 +56,116 @@ public class CustomerService : Peasy.Core.ServiceBase<Customer, int>
 ```
 The CustomerService class inherits from [Peasy.Core.ServiceBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs), specifying the ```Customer``` DTO as the ```T ``` argument and an ```int``` for the ```TKey``` argument.  Specifying these values creates strongly typed command method signatures.  In addition, a required constructor argument of ```IDataProxy<Customer, int>``` must be passed to the constructor of ServiceBase.
 
+### Wiring up business rules
+
+[Peasy.Core.ServiceBase](link) and Peasy.BusinessServiceBase (link) expose commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected data proxies (link).  These operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
+
+For example, we may want to ensure that new customers and existing customers are subjected to an age verification check before successfully persisting it into our data store entity.  
+
+Let's consume the [CustomerAgeVerificationRule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#creating-a-business-rule), here's how that looks:
+```c#
+public class CustomerService : ServiceBase<Customer, int>
+{
+    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
+    {
+    }
+
+    // Synchronous support
+    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+    {
+        yield return new CustomerAgeVerificationRule(entity.BirthDate);
+    }
+
+    // Synchronous support
+    protected override IEnumerable<IRule> GetBusinessRulesForUpdate(Customer entity, ExecutionContext<Customer> context)
+    {
+        yield return new CustomerAgeVerificationRule(entity.BirthDate);
+    }
+
+    // Asynchronous support
+    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForInsertAsync(Customer entity, ExecutionContext<Customer> context)
+    {
+        return new CustomerAgeVerificationRule(entity.BirthDate).ToArray();
+    }
+
+    // Asynchronous support
+    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForUpdateAsync(Customer entity, ExecutionContext<Customer> context)
+    {
+        return new CustomerAgeVerificationRule(entity.BirthDate).ToArray();
+    }
+}
+```
+
+In the following example, we simply override the [```GetBusinessRulesForInsert```](LINK) and [```GetBusinessRulesForUpdate```](LINK) methods and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy).  
+
+What we've essentially done is inject business rules into the [thread-safe](https://github.com/ahanusa/Peasy.NET/wiki/Thread-Safety) [service command] (https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand) execution pipeline, providing clarity as to what business rules are executed for each type of CRUD operation.
+
+Also note that we have overridden [```GetBusinessRulesForInsertAsync```](LINK) and [```GetBusinessRulesForUpdateAsync```](LINK).  In this example, these async methods don't acquire any data asynchronously to pass to the rules as they do [here](https://github.com/ahanusa/Peasy.NET/wiki/servicebase#wiring-up-business-rules-that-consume-data-proxy-data), however, it is important that these be wired up when you want your to be subjected to the asynchronous pipeline.
+
+### Wiring up multiple business rules
+
+There's really not much difference between returning one or multiple business rules.  Because the GetBusinessRulesForCRUD methods return ```IEnumerable<IRule>```, simply return rules sequentially via yield return, or construct an enumerable source of [```IRule```](LINK) (note that [```RuleBase```](LINK) implements ```IRule```) and return them all at once.
+
+Here's how that looks:
+
+```c#
+public class CustomerService : ServiceBase<Customer, int>
+{
+    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
+    {
+    }
+
+    // Synchronous support
+    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+    {
+        yield return new CustomerAgeVerificationRule(entity.BirthDate);
+        yield return new CustomerNameRule(entity.Name);
+    }
+
+    // Asynchronous support
+    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForInsertAsync(Customer entity, ExecutionContext<Customer> context)
+    {
+        return new []
+        {
+            new CustomerAgeVerificationRule(entity.BirthDate),
+            new CustomerNameRule(entity.Name)
+        };
+    }
+}
+```
+### Wiring up business rules that consume data proxy data
+
+Sometimes business rules require data from data proxies for validation.
+
+Here's how that might look:
+
+```c#
+public class CustomerService : ServiceBase<Customer, int>
+{
+    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
+    {
+    }
+
+    // Synchronous Support
+    protected override IEnumerable<IRule> GetBusinessRulesForUpdate(Customer entity, ExecutionContext<Customer> context)
+    {
+        var existingCustomer = base.DataProxy.GetByID(entity.ID);
+        yield return new SomeCustomerRule(existingCustomer);
+        yield return new AnotherCustomerRule(existingCustomer);
+    }
+
+    // Asynchronous Support
+    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForUpdateAsync(Customer entity, ExecutionContext<Customer> context)
+    {
+        var existingCustomer = await base.DataProxy.GetByIDAsync(entity.ID);
+        return new []
+        {
+            new SomeCustomerRule(existingCustomer),
+            new AnotherCustomerRule(existingCustomer)
+        };
+    }
+}
+```
 ## Associating commands with business rules
 
 The ServiceBase [command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods) invoke any business rules that have been wired up.  Each command is configured to obtain business rules from its respective GetBusinessRulesForXYZ  [template methods](https://en.wikipedia.org/wiki/Template_method_pattern) (one synchronous and one asynchronous).
