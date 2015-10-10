@@ -245,4 +245,31 @@ In this example, we are simply returning [```ShipOrderItemCommand```]() from the
 
 ### ExecutionContext
 
+Often times you will need to obtain data that a [rules]() rely on for validation.  This same data is often needed for service command methods that require for various reasons.  ExecutionContext is an actor who is passed through the command execution pipeline, and can carry with it data to be shared between functions over the course of an execution workflow.
+
+Here's what this might look like in an OrderItemService:
+
+```c#
+protected override IEnumerable<IRule> GetBusinessRulesForUpdate(OrderItem entity, ExecutionContext<OrderItem> context)
+{
+    var item = base.DataProxy.GetByID(entity.ID);
+    context.CurrentEntity = item;
+    yield return new ValidOrderItemStatusForUpdateRule(item);
+}
+
+protected override OrderItem Update(OrderItem entity, ExecutionContext<OrderItem> context)
+{
+    T current = context.CurrentEntity;
+    if (current == null) current = base.DataProxy.GetByID(entity.ID);
+    entity.RevertNonEditableValues(current);
+    return base.DataProxy.Update(entity);
+}
+```
+
+In this example, we have overridden [```ServiceBase.GetBusinessRulesForUpdate```]() to subject a rule to our synchronous command execution pipeline.  We can see that the rule requires the current state of the requested order item.  We also have overridden the [```ServiceBase.Update```]() method to supply additional functionality that occurs on update.  
+
+There are two things to notice here.  First, in our rule method, we assign the retrieved order item to ```ExecutionContext.CurrentEntity```.  In addition, we attempt to retrieve the order item from the execution context in our overridden ```ServiceBase.Update``` method.  Had we not done that, we would have executed 2 queries for the same data.  The execution context allowed us to minimize our hits to the data store by sharing state between methods in the command execution pipeline.
+
+In addition to ExecutionContext.CurrentEntity, the execution context exposes a ```Data``` property of type ```IDictionary<string, object>``` which allows the sharing of any kind of data between methods in the [command execution pipeline]().
+
 ### Manipulating validation and business rule execution
