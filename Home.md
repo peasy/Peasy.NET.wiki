@@ -6,6 +6,17 @@ There are few middle tier .NET frameworks in existence, and the ones that exist 
 
 [Peasy.Core](https://github.com/ahanusa/Peasy.NET/tree/master/Peasy.Core) is the core framework that offers a minimalist set of base class functionality.  You can use this framework to develop your own opinionated functionality.
 
+Here are the concerns that Peasy was designed to address:
+
+- Easy to use [validation](https://github.com/ahanusa/Peasy.NET/wiki/Validation-Rules)/[business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) engine
+- Thread safety
+- Scalability
+- Concurrency
+- Swappable data proxies
+- Async support
+- Multiple client support
+- Fault tolerance
+
 ### The simplest possible example
 
 First create a [domain object (DTO)](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)----The-currency-of-exchange) that implements [```IDomainObject<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs):
