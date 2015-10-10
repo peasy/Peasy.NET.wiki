@@ -114,7 +114,7 @@ if (insertResult.Success)
     Debug.WriteLine(insertResult.Value.ID.ToString()); // prints the id value assigned via PersonMockDataProxy.Insert
 }
 ```
-Let's add a [business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) whose execution must be successful before the call to IDataProxy.Insert is invoked
+Let's create a [business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) whose execution must be successful before the call to IDataProxy.Insert is invoked
 ```c#
 public class PersonNameRule : Peasy.Core.RuleBase
 {
@@ -134,7 +134,7 @@ public class PersonNameRule : Peasy.Core.RuleBase
     }
 }
 ``` 
-And hook it up in our PersonService and ensure it gets fired before inserts:
+And wire it up in our PersonService to ensure that it gets fired before inserts:
 ```c#
 using Peasy.Core;
 
@@ -166,7 +166,7 @@ else
     Debug.WriteLine(insertResult.Errors.First()); 
 }
 ```
-Let's add one more [rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules), just for fun:
+Let's create one more [rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules), just for fun:
 ```c#
 public class ValidCityRule : Peasy.Core.RuleBase
 {
@@ -235,7 +235,7 @@ else
 ```
 # Where's the async support??
 
-Note that we *cheated* in PersonMockDataProxy.GetAllAsync by simply marking the method async and marshalling the call to GetAll.  Normally, you would invoke an EntityFramework async call or make an out-of-band async call to an http service, etc.
+Note that we *cheated* in ```PersonMockDataProxy.GetAllAsync``` by simply marking the method ```async``` and marshalling the call to ```GetAll```.  Normally, you would invoke an [EntityFramework](https://msdn.microsoft.com/en-us/data/ef.aspx), [RavenDB](http://ravendb.net), etc. async call or make an out-of-band async call to an http service, etc.
 ```c#
 public async Task GetMyDataAsync()
 {
