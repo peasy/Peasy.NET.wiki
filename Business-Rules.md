@@ -7,6 +7,7 @@ You may also want authorization rules to allow or prohibit access to particular 
 The Peasy Business Rules Engine is at the heart of the Peasy framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily maintainable and testable.  Rules themselves are extremely easy to create and consume, offer synchronous and asynchronous support, and are flexible in that they cover many common use cases.
 
 * [Creating a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule)
+* [Testing a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#testing-a-business-rule)
 * [Passing lookup data to a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule)
 * [Chaining business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#chaining-business-rules)
 * [Executing code on failed validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-failed-validation-of-a-business-rule)
@@ -50,7 +51,7 @@ The CustomerAgeVerificationRule simply checks that the supplied birth date is at
 
 ### Testing a business rule
 
-Here is how we can easily test the [CustomerAgeVerificationRule]():
+Here is how we can easily test the [CustomerAgeVerificationRule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule):
 
 ```c#
 var rule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-19));
