@@ -276,7 +276,7 @@ In addition to ```ExecutionContext.CurrentEntity```, the execution context expos
 
 ### Manipulating validation and business rule execution
 
-[Business rule]() execution can be expensive, especially when rules rely on querying [data proxies] for validation.  Within the ServiceBase command method configurations, both validation and business rules are executed before the request is marshaled to their respective data proxy method.  However, you might want skip validation of business rules altogether in the event that one or more validation rules fails.
+[Business rule]() execution can be expensive, especially when rules rely on querying [data proxies]() for validation.  Within the ServiceBase command methods are configured to execute validation and business rules before the request is marshaled to their respective data proxy methods.  However, you might want skip validation of business rules altogether in the event that one or more validation rules fails.
 
 Here's how you might do that in a CustomersService:
 
