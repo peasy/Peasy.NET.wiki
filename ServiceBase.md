@@ -275,3 +275,20 @@ The execution context allowed us to minimize our hits to the data store by shari
 In addition to ```ExecutionContext.CurrentEntity```, the execution context exposes a [```Data```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ExecutionContext.cs#L7) property of type ```IDictionary<string, object>``` which allows the sharing of any kind of data between methods in the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand#command-execution-pipeline).
 
 ### Manipulating validation and business rule execution
+
+[Business rule]() execution can be expensive, especially when rules rely on querying [data proxies] for validation.  Within the ServiceBase command method configurations, both validation and business rules are executed before the request is marshaled to their respective data proxy method.  However, you might want skip validation of business rules altogether in the event that one or more validation rules fails.
+
+Here's how you might do that in a CustomersService:
+
+protected override IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> GetAllErrorsForInsert(Customer entity, ExecutionContext<Customer> context)
+{
+    var validationErrors = GetValidationResultsForInsert(entity, context);
+    if (!validationErrors.Any())
+    {
+        var businessRuleErrors = GetBusinessRulesForInsert(entity, context).GetBusinessRulesResults();
+        validationErrors.Concat(businessRuleErrors);
+    }
+    return validationErrors;
+}
+
+In this example, we have overridden [```ServiceBase.GetAllErrorsForInsert```](), which is the method that returns both validation and business rule results.  But instead of always invoking all rules, we first invoke the validation rules, and if any of them fail validation, we simply return them without invoking the potentially expensive business rules.
