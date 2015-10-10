@@ -248,7 +248,7 @@ public async Task GetMyDataAsync()
     }
 }
 ```
-Almost done -  Peasy supports "async all the way", which means that we need inject our business rules for our insert command into the async pipeline:
+Almost done -  Peasy supports "async all the way", which means that we need to inject our business rules for our insert command into the async pipeline:
 ```c#
 public class PersonService : Peasy.Core.ServiceBase<Person, int>
 {
