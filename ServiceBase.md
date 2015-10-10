@@ -2,7 +2,7 @@ ServiceBase is the main actor within the Peasy Framework.  A concrete implementa
 
 ServiceBase is responsible for exposing [commands] (https://github.com/ahanusa/Peasy.NET/wiki/ICommand) that subject [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) operations to [validation](https://github.com/ahanusa/Peasy.NET/wiki/Validation-Rules) and [business](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) rules before execution.  You can think of a an implementation of ServiceBase as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.  A command can be executed, which returns an [ExecutionResult](https://github.com/ahanusa/Peasy.NET/wiki/ExecutionResult).  The ExecutionResult simply contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.  
 
-Here's a sample usage scenario:
+### Sample consumption scenario
 
 ```c#
 var service = new CustomerService(new CustomerEFDataProxy());
@@ -176,7 +176,7 @@ For example, let's suppose your ```OrderItem``` DTO exposes a ```Status``` field
 
 Below is how you might expose a new service command method to expose this functionality:
 
-### Exposing a service method returns a ServiceCommand instance
+### Exposing a service method that returns a ServiceCommand instance
 
 ```c#
 public ICommand<OrderItem> SubmitCommand(long orderItemID)
