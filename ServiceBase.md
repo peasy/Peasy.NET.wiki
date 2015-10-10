@@ -170,9 +170,46 @@ public class CustomerService : ServiceBase<Customer, int>
 
 There will be cases when you will want to create new command methods in addition to the [default command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a GetOrdersPlacedOnCommand(DateTime date) method.  
 
-There will also be times when you want to disallow updates to certain fields on a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)----The-currency-of-exchange) in [UpdateCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand).  However, you need to provide a way to update the field within a different context.  
+There will also be times when you want to disallow updates to certain fields on a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)----The-currency-of-exchange) in [UpdateCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand), however, you still need to provide a way to update the field within a different context.  
 
+For example, let's suppose your ```OrderItem``` DTO exposes a ```Status``` field that you don't want updated via [```UpdateCommand```]() for security or special auditing purposes, but you still need to allow Order Items to progress through states (Pending, Submitted, Shipped, etc.)
 
+Here is how you might expose a new service command method to expose this functionality:
+
+```c#
+public ICommand<OrderItem> SubmitCommand(long orderItemID)
+{
+    var proxy = DataProxy as IOrderItemDataProxy;
+    return new ServiceCommand<OrderItem>
+    (
+        executeMethod: () => proxy.Submit(orderItemID, DateTime.Now),
+        executeAsyncMethod: () => proxy.SubmitAsync(orderItemID, DateTime.Now),
+        getBusinessRulesMethod: () => GetBusinessRulesForSubmit(orderItemID),
+        getBusinessRulesAsyncMethod: () => GetBusinessRulesForSubmitAsync(orderItemID)
+    );
+}
+
+private IEnumerable<IRule> GetBusinessRulesForSubmit(long orderItemID)
+{
+    var orderItem = DataProxy.GetByID(orderItemID);
+    yield return new CanSubmitOrderItemRule(orderItem);
+}
+
+private async Task<IEnumerable<IRule>> GetBusinessRulesForSubmitAsync(long orderItemID)
+{
+    var orderItem = await DataProxy.GetByIDAsync(orderItemID);
+    return new CanSubmitOrderItemRule(orderItem).ToArray();
+}
+
+```
+
+Here we publicly expose a SubmitCommand method from our OrderItemService.  Within the method implementation, we create an instance of [ServiceCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand), which is a reusable command that accepts functions as parameters.  
+
+In this scenario, we use a particular ```ServiceCommand``` constructor overload that requires pointers to methods that will execute upon synchronous and asynchronous execution of the returned command.  These methods are ```proxy.Submit``` and ```proxy.SubmitAsync```, respectively.
+
+For brevity, the proxy.Submit methods have been left out, however you can imagine that the proxy will update the status for the supplied orderItemID in the backing data store. 
+
+One final note is that we have wired up business rule methods for the submit command.  This means that the call to ``proxy.Submit/Async``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
 
 There are 2 ways to add a command.  You can create a new method that returns ICommand by leveraging ServiceCommand.
 
