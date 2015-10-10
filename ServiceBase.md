@@ -2,6 +2,18 @@ ServiceBase is the main actor within the Peasy Framework.  A concrete implementa
 
 ServiceBase is responsible for exposing [commands] (https://github.com/ahanusa/Peasy.NET/wiki/ICommand) that subject [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) operations to [validation](https://github.com/ahanusa/Peasy.NET/wiki/Validation-Rules) and [business](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) rules before execution.  You can think of a an implementation of ServiceBase as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.  A command can be executed, which returns an [ExecutionResult](https://github.com/ahanusa/Peasy.NET/wiki/ExecutionResult).  The ExecutionResult simply contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.  
 
+* [Sample consumption scenario](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#sample-consumption-scenario)
+* [Public methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods)
+* [Creating a business service](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#creating-a-business-service)
+* [Wiring up business rules](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules)
+* [Wiring up multiple business rules](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#wiring-up-multiple-business-rules)
+* [Wiring up business rules that consume data proxy data](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data)
+* [Exposing new  service command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods)
+* [Exposing a service command method that returns a ServiceCommand instance](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#exposing-a-service-command-method-that-returns-a-servicecommand-instance)
+* [Exposing a service command method that returns a custom ICommand implementation](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#exposing-a-service-command-method-that-returns-a-custom-icommand-implementation)
+* [ExecutionContext](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#executioncontext)
+* [Manipulating validation and business rule execution](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#manipulating-validation-and-business-rule-execution)
+
 ### Sample consumption scenario
 
 ```c#
@@ -166,7 +178,7 @@ public class CustomerService : ServiceBase<Customer, int>
     }
 }
 ```
-### Exposing new command methods
+### Exposing new service command methods
 
 There will be cases when you will want to create new command methods in addition to the [default command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a GetOrdersPlacedOnCommand(DateTime date) method.  
 
@@ -176,7 +188,7 @@ For example, let's suppose your ```OrderItem``` DTO exposes a ```Status``` field
 
 Below is how you might expose a new service command method to expose this functionality:
 
-### Exposing a service method that returns a ServiceCommand instance
+### Exposing a service command method that returns a ServiceCommand instance
 
 ```c#
 public ICommand<OrderItem> SubmitCommand(long orderItemID)
@@ -213,7 +225,7 @@ For brevity, the proxy.Submit methods have been left out, however you can imagin
 
 One final note is that we have wired up business rule methods for the submit command.  This means that the call to ```proxy.Submit``` and ```proxy.SubmitAsync``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
 
-### Exposing a command method that returns a custom ICommand implementation
+### Exposing a service command method that returns a custom ICommand implementation
 
 Another way to expose a command via a service command method is to create a new class that implements ```ICommand```.  When the command is complete, you can simply return that command from your new service command method.
 
