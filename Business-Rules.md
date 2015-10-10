@@ -8,9 +8,6 @@ The Peasy Business Rules Engine is at the heart of the Peasy framework, and offe
 
 * [Creating a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule)
 * [Passing lookup data to a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule)
-* [Wiring up business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules)
-* [Wiring up multiple business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-multiple-business-rules)
-* [Wiring up rules that consume data proxy data](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules-that-consume-data-proxy-data)
 * [Chaining business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#chaining-business-rules)
 * [Executing code on failed validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-failed-validation-of-a-business-rule)
 * [Executing code on successful validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-successful-validation-of-a-business-rule)
@@ -95,115 +92,6 @@ public class CanDeleteOrderItemRule : RuleBase
         {
             Invalidate("This item has been shipped and cannot be deleted");
         }
-    }
-}
-```
-
-### Wiring up business rules
-
-[Peasy.Core.ServiceBase](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) and Peasy.BusinessServiceBase (link) expose commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected data proxies (link).  As mentioned earlier, these operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
-
-For example, we may want to ensure that new customers and existing customers are subjected to an age verification check before successfully persisting it into our data store entity.  
-
-Let's consume our CustomerAgeVerificationRule, here's how that looks:
-```c#
-public class CustomerService : ServiceBase<Customer, int>
-{
-    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
-    {
-    }
-
-    // Synchronous support
-    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-    {
-        yield return new CustomerAgeVerificationRule(entity.BirthDate);
-    }
-
-    // Synchronous support
-    protected override IEnumerable<IRule> GetBusinessRulesForUpdate(Customer entity, ExecutionContext<Customer> context)
-    {
-        yield return new CustomerAgeVerificationRule(entity.BirthDate);
-    }
-
-    // Asynchronous support
-    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForInsertAsync(Customer entity, ExecutionContext<Customer> context)
-    {
-        return new CustomerAgeVerificationRule(entity.BirthDate).ToArray();
-    }
-
-    // Asynchronous support
-    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForUpdateAsync(Customer entity, ExecutionContext<Customer> context)
-    {
-        return new CustomerAgeVerificationRule(entity.BirthDate).ToArray();
-    }
-}
-```
-
-In the following example, we simply override the GetBusinessRulesForInsert() and GetBusinessRulesForUpdate() methods and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy).  What we've essentially done is inject business rules into the [service command] (https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand) execution pipeline that is [thread-safe](https://github.com/ahanusa/Peasy.NET/wiki/Thread-Safety), providing clarity as to what business rules are executed for each type of CRUD operation. Yep, it's that easy!
-
-Also note that we have overridden GetBusinessRulesForInsertAsync() and GetBusinessRulesForUpdateAsync().  In this example, these async methods don't acquire any data asynchronously to pass to the rules as they do [here](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules-that-consume-data-proxy-data), however, it is important that these be wired up when you want your to be subjected to the asynchronous pipeline.
-
-### Wiring up multiple business rules
-
-There's really not much difference between returning one or multiple business rules.  Because the GetBusinessRulesForCRUD methods return ```IEnumerable<IRule>```, simply return rules sequentially via yield return, or construct an enumerable source of IRule (note that RuleBase implements IRule) and return them all at once.
-
-Here's how that looks:
-
-```c#
-public class CustomerService : ServiceBase<Customer, int>
-{
-    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
-    {
-    }
-
-    // Synchronous support
-    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
-    {
-        yield return new CustomerAgeVerificationRule(entity.BirthDate);
-        yield return new CustomerNameRule(entity.Name);
-    }
-
-    // Asynchronous support
-    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForInsertAsync(Customer entity, ExecutionContext<Customer> context)
-    {
-        return new []
-        {
-            new CustomerAgeVerificationRule(entity.BirthDate),
-            new CustomerNameRule(entity.Name)
-        };
-    }
-}
-```
-### Wiring up business rules that consume data proxy data
-
-Sometimes business rules require data from data proxies for validation.
-
-Here's how that might look:
-
-```c#
-public class CustomerService : ServiceBase<Customer, int>
-{
-    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
-    {
-    }
-
-    // Synchronous Support
-    protected override IEnumerable<IRule> GetBusinessRulesForUpdate(Customer entity, ExecutionContext<Customer> context)
-    {
-        var existingCustomer = base.DataProxy.GetByID(entity.ID);
-        yield return new SomeCustomerRule(existingCustomer);
-        yield return new AnotherCustomerRule(existingCustomer);
-    }
-
-    // Asynchronous Support
-    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForUpdateAsync(Customer entity, ExecutionContext<Customer> context)
-    {
-        var existingCustomer = await base.DataProxy.GetByIDAsync(entity.ID);
-        return new []
-        {
-            new SomeCustomerRule(existingCustomer),
-            new AnotherCustomerRule(existingCustomer)
-        };
     }
 }
 ```
