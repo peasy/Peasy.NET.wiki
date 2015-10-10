@@ -48,7 +48,9 @@ public class CustomerAgeVerificationRule : RuleBase
 
 The CustomerAgeVerificationRule simply checks that the supplied birth date is at least 18 years of age.
 
-Here is how we can easily test the rule:
+### Testing a business rule
+
+Here is how we can easily test the [CustomerAgeVerificationRule]():
 
 ```c#
 var rule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-19));
