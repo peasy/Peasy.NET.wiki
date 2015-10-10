@@ -174,7 +174,9 @@ There will also be times when you want to disallow updates to certain fields on 
 
 For example, let's suppose your ```OrderItem``` DTO exposes a ```Status``` field that you don't want updated via [```UpdateCommand```]() for security or special auditing purposes, but you still need to allow Order Items to progress through states (Pending, Submitted, Shipped, etc.)
 
-Here is how you might expose a new service command method to expose this functionality:
+Below is how you might expose a new service command method to expose this functionality:
+
+### Exposing a service method returns a ServiceCommand instance
 
 ```c#
 public ICommand<OrderItem> SubmitCommand(long orderItemID)
@@ -209,19 +211,25 @@ In this scenario, we use a particular ```ServiceCommand``` constructor overload 
 
 For brevity, the proxy.Submit methods have been left out, however you can imagine that the proxy will update the status for the supplied orderItemID in the backing data store. 
 
-One final note is that we have wired up business rule methods for the submit command.  This means that the call to ``proxy.Submit/Async``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
+One final note is that we have wired up business rule methods for the submit command.  This means that the call to ```proxy.Submit``` and ```proxy.SubmitAsync``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
 
-There are 2 ways to add a command.  You can create a new method that returns ICommand by leveraging ServiceCommand.
+### Exposing a command method that returns a custom ICommand implementation
 
-Here’s a sample of a command that changes an OrderItem status
+Another way to expose a command via a service command method is to create a new class that implements ```ICommand```.  When the command is complete, you can simply return that command from your new service command method.
 
+While you can always use [```ServiceCommand```](), sometimes you might want a command class that encapsulates orchestration between objects, that use [cross-cutting concerns](), such as logging and transactional support.  In a case such as this, you can create a new [service command]() that implements [```Peasy.Core.ICommand```]().
 
+Here’s an example:
 
-— CODE
+```c#
+public ICommand<OrderItem> ShipCommand(long orderItemID)
+{
+    var proxy = DataProxy as IOrderItemDataProxy;
+    return new ShipOrderItemCommand(orderItemID, proxy, _inventoryService, _transactionContext);
+}
+```
 
-The other way to expose a command is to create a new class that implements ICommand.  Here (link) is a sample of what that looks like.  When the command is complete, you can simply return that command from your new service command method, like so:
-
-— CODE
+In this example, we are simply returning [```ShipOrderItemCommand```]() from the method.  A full implementation for this command can be found [here](), but it should be understood that ```ShipOrderItemCommand``` implements ```ICommand```.
 
 ### ExecutionContext
 
