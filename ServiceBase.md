@@ -280,6 +280,7 @@ In addition to ```ExecutionContext.CurrentEntity```, the execution context expos
 
 Here's how you might do that in a CustomersService:
 
+```c#
 protected override IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> GetAllErrorsForInsert(Customer entity, ExecutionContext<Customer> context)
 {
     var validationErrors = GetValidationResultsForInsert(entity, context);
@@ -290,5 +291,6 @@ protected override IEnumerable<System.ComponentModel.DataAnnotations.ValidationR
     }
     return validationErrors;
 }
+```
 
 In this example, we have overridden [```ServiceBase.GetAllErrorsForInsert```](), which is the method that returns both validation and business rule results.  But instead of always invoking all rules, we first invoke the validation rules, and if any of them fail validation, we simply return them without invoking the potentially expensive business rules.
