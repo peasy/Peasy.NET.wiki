@@ -229,9 +229,7 @@ One final note is that we have wired up business rule methods for the submit com
 
 ### Exposing a service command method that returns a custom ICommand implementation
 
-Another way to expose a command via a service command method is to create a new class that implements ```ICommand```.  When the command is complete, you can simply return that command from your new service command method.
-
-While you can always use [```ServiceCommand```](), sometimes you might want a command class that encapsulates orchestration between objects, that use [cross-cutting concerns](), such as logging and transactional support.  In a case such as this, you can create a new [service command]() that implements [```Peasy.Core.ICommand```]().
+While you can always use [```ServiceCommand```]() to return from your service command methods, sometimes you might want a command class that encapsulates orchestration between objects, that are subjected to [cross-cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern), such as logging, caching, and transactional support.  In this case, you can [create a custom command](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand#creating-your-own-command) and return it from your new service command method.
 
 Here’s an example:
 
