@@ -241,7 +241,7 @@ public ICommand<OrderItem> ShipCommand(long orderItemID)
 }
 ```
 
-In this example, we are simply returning [```ShipOrderItemCommand```]() from the method.  A full implementation for this command can be found [here](), but it should be understood that ```ShipOrderItemCommand``` implements ```ICommand```.
+In this example, we are simply returning [```ShipOrderItemCommand```]() from the method.  A full implementation for this command can be found [here](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand#creating-your-own-command), but it should be understood that ```ShipOrderItemCommand``` implements ```ICommand```.
 
 ### ExecutionContext
 
