@@ -12,6 +12,8 @@ Executes initialization logic, validation and business rules, and the data proxy
 
 ### Command execution pipeline
 
-During command execution, initialization, validation and business rules, and data proxies are executing in a specific order (and sometimes not at all).  Through protected members of [ServiceBase](), you have the opportunity to manipulate the execution pipeline by adding initialization logic and wiring up business rules.  This execution can occur synchronously or asynchronously.  Viewing the sequences for the [synchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-synchronous-pipeline) and [asynchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-asynchronous-pipeline) might help to visualize all of this.
+During command execution, initialization, validation and business rules, and data proxies are executed in a specific order (or sometimes not at all).  Through protected members of [ServiceBase](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase), you have the opportunity to manipulate the execution pipeline by adding initialization logic and wiring up business rules.  
+
+This execution can occur synchronously or asynchronously.  Viewing the sequences for the [synchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-synchronous-pipeline) and [asynchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-asynchronous-pipeline) might help to visualize all of this.
 
 ### Creating your own command
