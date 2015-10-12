@@ -16,6 +16,7 @@ Here are the concerns that Peasy was designed to address:
 - Async support
 - Multiple client support
 - Fault tolerance
+- Easy testability
 
 ### The simplest possible example
 
