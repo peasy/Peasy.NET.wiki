@@ -18,17 +18,17 @@ This execution can occur synchronously or asynchronously.  Viewing the sequences
 
 ### Creating a command derived from Command
 
-The easiest way to create a custom command is to inherit from [Peasy.Core.Command](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L11) or [Peasy.Core.Command<T>](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L82).   Inheriting from ```Peasy.Core.Command``` returns void on synchronous execution and Task on asynchronous execution.  Inheriting from ```Peasy.Core.Command<T>``` returns the object specified by ```T``` on synchronous execution and the object wrapped in a ```Task``` on asynchronous execution.
+The easiest way to create a custom command is to inherit from [```Peasy.Core.Command```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L11) or [```Peasy.Core.Command<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L82).   Inheriting from ```Peasy.Core.Command``` returns void on synchronous execution and Task on asynchronous execution.  Inheriting from ```Peasy.Core.Command<T>``` returns the object specified by ```T``` on synchronous execution and the object wrapped in a ```Task``` on asynchronous execution.
 
-Next decide whether you want to support synchronous and/or asynchronous behavior.  Should I support [both]()?  There are 2 contractual obligations that must be made when inheriting from Command:
+Next decide whether you want to support synchronous and/or asynchronous behavior.  Should I support [both]()?  There is 1 contractual and 1 optional obligation that must be made when inheriting from Command:
 
 * Synchronous Support:
-  1. Override [```OnExecute```]()
-  2. Override [```GetErrors```]()
+  1. Override [```OnExecute```]() - this method is invoked synchronously via ```Command.Execute``` and conditionally invoked based on the presence of any errors returned from ```GetErrors```.
+  2. Override [```GetErrors```]()(optional) - this method can be overridden to execute custom business rules before ```OnExecute``` is invoked.
 
 * Asynchronous Support:
-  1. Override [```OnExecuteAsync```]()
-  2. Override [```GetErrorsAsync```]()
+  1. Override [```OnExecuteAsync```]() - this method is invoked asynchronously via ```Command.ExecuteAsync``` and conditionally invoked based on the presence of any errors returned from ```GetErrorsAsync```.
+  2. Override [```GetErrorsAsync```]()(optional) - this method can be overridden to execute custom business rules before ```OnExecuteAsync``` is invoked.
 
 Here is a custom command that orchestrates the shipping of an order item:
 
