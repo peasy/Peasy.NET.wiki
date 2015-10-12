@@ -22,13 +22,13 @@ The easiest way to create a custom command is to inherit from [```Peasy.Core.Com
 
 Next decide whether you want to support synchronous and/or asynchronous behavior.  Should I support [both]()?  There is 1 contractual and 1 optional obligation that must be made when inheriting from Command:
 
-* Synchronous Support:
-  1. Override [```OnExecute```]() - this method is invoked synchronously via [```Command.Execute```](https://github.com/ahanusa/Peasy.NET/wiki/Command#execute) and conditionally invoked based on the presence of any errors returned from ```GetErrors```.
-  2. Override [```GetErrors```]()(optional) - this method can be overridden to execute custom business rules before ```OnExecute``` is invoked.
+#### Synchronous Support:
+1. Override [```OnExecute```]() - this method is invoked synchronously via [```Command.Execute```](https://github.com/ahanusa/Peasy.NET/wiki/Command#execute) and conditionally invoked based on the absence of any errors returned from ```GetErrors```.
+2. Override [```GetErrors```]()(optional) - this method can be overridden to execute custom business rules before ```OnExecute``` is invoked.
 
-* Asynchronous Support:
-  1. Override [```OnExecuteAsync```]() - this method is invoked asynchronously via [```Command.ExecuteAsync```](https://github.com/ahanusa/Peasy.NET/wiki/Command#executeasync) and conditionally invoked based on the presence of any errors returned from ```GetErrorsAsync```.
-  2. Override [```GetErrorsAsync```]()(optional) - this method can be overridden to execute custom business rules before ```OnExecuteAsync``` is invoked.
+#### Asynchronous Support:
+1. Override [```OnExecuteAsync```]() - this method is invoked asynchronously via [```Command.ExecuteAsync```](https://github.com/ahanusa/Peasy.NET/wiki/Command#executeasync) and conditionally invoked based on the absence of any errors returned from ```GetErrorsAsync```.
+2. Override [```GetErrorsAsync```]()(optional) - this method can be overridden to execute custom business rules before ```OnExecuteAsync``` is invoked.
 
 Here is a custom command that orchestrates the shipping of an order item:
 
@@ -95,6 +95,6 @@ We also override the ```GetErrors``` method, and return a combined list of error
 
 Note: For brevity, the ShipOrderItemCommand supports the synchronous pipeline only.  You can see a full synchronous and asynchronous implementation of ShipOrderItemCommand [here](https://github.com/ahanusa/Peasy.NET/blob/master/Orders.com.BLL/Commands/ShipOrderItemCommand.cs).
 
-While this example is a bit "busy", hopefully it provides a good use case scenario in which you'd want to create your own custom command instead of using [ServiceCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand)
+While this example is a bit _busy_, hopefully it provides a better picture of when you'd want to create your own custom command over using the more convenient [ServiceCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand).
 
-As stated previously, Command has a very specific orchestration with hooks that give you opportunities to inject logic and or business rules before actual command logic execution.  However, sometimes you may want to define your own execution workflow that perhaps provides more granular orchestration steps.  In this case, you can create a custom command that implements [Peasy.Core.ICommand]() directly.
+As stated previously, Command has a very specific orchestration workflow with hooks that give you opportunities to inject logic and or business rules before actual command logic execution.  However, sometimes you may want to define your own execution workflow that provides more granular orchestration steps.  In this case, you can create a custom command that implements [Peasy.Core.ICommand]() directly.
