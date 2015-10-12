@@ -1,3 +1,5 @@
+The Command is the actor responsible for orchestrating [initialization logic](), [validation]()/[business]() rule execution, and [data proxy]() invocation.  Command implements [ICommand], and can custom implementations can be used directly or exposed via [custom service command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods) of [service base]().  
+
 ### Public methods
 
 #### [Execute](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L16)
@@ -14,14 +16,14 @@ During command execution, initialization, validation and business rules, and dat
 
 This execution can occur synchronously or asynchronously.  Viewing the sequences for the [synchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-synchronous-pipeline) and [asynchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-asynchronous-pipeline) might help to visualize all of this.
 
-### Creating your own command
+### Creating a command derived from Peasy.Core.Command
 
-To create a business service, you must inherit from the abstract classes Peasy.Core.ServiceBase or Peasy.BusinessServiceBase. There are 3 contractual obligations to fulfill when inheriting from one of these classes:
+However, you may want to define your own execution workflow, in which case you can implement [Peasy.Core.ICommand]() directly.
+The easiest way to create a custom command is to inherit from [Peasy.Core.Command]().  Then you should decide whether you want to support synchronous and/or asynchronous behavior.  Should I support [both]()?
 
-Create a DTO - your DTO will define an ID property which will need to be specified as the TKey generic parameter.
-Create a data proxy that implements IDataProxy<T, TKey>.
-Specify the DTO (T) and ID (TKey) as the generic type arguments, respectively, and require the data proxy as a constructor argument, passing it to the base class constructor.
 
+
+```c#
    public class ShipOrderItemCommand : Command<OrderItem>
     {
         private IOrderItemDataProxy _orderItemDataProxy;
@@ -55,24 +57,7 @@ Specify the DTO (T) and ID (TKey) as the generic type arguments, respectively, a
                 return _orderItemDataProxy.Ship(_orderItemID, DateTime.Now);
             });
         }
-
-        protected override async Task<OrderItem> OnExecuteAsync()
-        {
-            return await _transactionContext.ExecuteAsync(async () =>
-            {
-                try
-                {
-                    await _inventoryService.DecrementQuantityOnHandCommand(CurrentOrderItem.ProductID, CurrentOrderItem.Quantity).ExecuteAsync();
-                }
-                catch (InsufficientStockAmountException)
-                {
-                    return await _orderItemDataProxy.BackOrderAsync(_orderItemID, DateTime.Now);
-                }
-
-                return await _orderItemDataProxy.ShipAsync(_orderItemID, DateTime.Now);
-            });
-        }
-
+      
         public IEnumerable<IRule> GetRules()
         {
             yield return new CanShipOrderItemRule(CurrentOrderItem);
@@ -88,14 +73,5 @@ Specify the DTO (T) and ID (TKey) as the generic type arguments, respectively, a
             foreach (var error in _inventoryService.DecrementQuantityOnHandCommand(CurrentOrderItem.ProductID, CurrentOrderItem.Quantity).GetErrors())
                 yield return error;
         }
-
-        public override async Task<IEnumerable<ValidationResult>> GetErrorsAsync()
-        {
-            CurrentOrderItem = await _orderItemDataProxy.GetByIDAsync(_orderItemID);
-            
-            var rules = await GetRules().GetBusinessRulesResultsAsync();
-            var inventoryRules = await _inventoryService.DecrementQuantityOnHandCommand(CurrentOrderItem.ProductID, CurrentOrderItem.Quantity).GetErrorsAsync();
-
-            return rules.Concat(inventoryRules);
-        }
-    }
+}
+```
