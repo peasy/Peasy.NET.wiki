@@ -180,6 +180,9 @@ public class CustomerService : ServiceBase<Customer, int>
     }
 }
 ```
+
+### Providing initialization logic
+
 ### Exposing new service command methods
 
 There will be cases when you will want to create new command methods in addition to the [default command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a GetOrdersPlacedOnCommand(DateTime date) method.  
