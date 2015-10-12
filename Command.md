@@ -23,11 +23,11 @@ The easiest way to create a custom command is to inherit from [```Peasy.Core.Com
 Next decide whether you want to support synchronous and/or asynchronous behavior.  Should I support [both]()?  There is 1 contractual and 1 optional obligation that must be made when inheriting from Command:
 
 * Synchronous Support:
-  1. Override [```OnExecute```]() - this method is invoked synchronously via ```Command.Execute``` and conditionally invoked based on the presence of any errors returned from ```GetErrors```.
+  1. Override [```OnExecute```]() - this method is invoked synchronously via [```Command.Execute```](https://github.com/ahanusa/Peasy.NET/wiki/Command#execute) and conditionally invoked based on the presence of any errors returned from ```GetErrors```.
   2. Override [```GetErrors```]()(optional) - this method can be overridden to execute custom business rules before ```OnExecute``` is invoked.
 
 * Asynchronous Support:
-  1. Override [```OnExecuteAsync```]() - this method is invoked asynchronously via ```Command.ExecuteAsync``` and conditionally invoked based on the presence of any errors returned from ```GetErrorsAsync```.
+  1. Override [```OnExecuteAsync```]() - this method is invoked asynchronously via [```Command.ExecuteAsync```](https://github.com/ahanusa/Peasy.NET/wiki/Command#executeasync) and conditionally invoked based on the presence of any errors returned from ```GetErrorsAsync```.
   2. Override [```GetErrorsAsync```]()(optional) - this method can be overridden to execute custom business rules before ```OnExecuteAsync``` is invoked.
 
 Here is a custom command that orchestrates the shipping of an order item:
@@ -87,12 +87,14 @@ Here is a custom command that orchestrates the shipping of an order item:
 
 In this example, the ShipOrderItemCommand is responsible for a few things.  
 
-As part of our contractual agreement, we override the ```OnExecute``` method.  Within this method, we orchestrate decrementing inventory via the inventory service, and updating the status of the order item.  In the event that there is insufficient inventory, we set the state of the order item to 'BackOrder', otherwise we set it to 'Shipped'.  Lastly, to support [fault tolerance], we subject the orchestration of this logic within the [ITransactionContext.Execute]() method. 
+As part of our contractual agreement, we override the ```OnExecute``` method.  Within this method, we orchestrate decrementing inventory via the inventory service, and updating the status of the order item.  In the event that there is insufficient inventory, we set the state of the order item to 'BackOrder', otherwise we set it to 'Shipped'.  Lastly, to provide some [fault tolerance]() around this orchestration, we subject the code to the [ITransactionContext.Execute]() method. 
 
-Notice that we invoke ```orderItemDataProxy.Backorder``` or ```orderItemDataProxy.Ship```.  This behavior is completely optional, as we could have directly manipulated the state of the back order item.  However sometimes you may want to [prevent the updating of certain DTO]() properties, so we've circumvented this behavior by updating the state via the order item data proxy.
+Notice that we invoke either the ```orderItemDataProxy.Backorder``` or ```orderItemDataProxy.Ship``` method.  This behavior is completely optional, as we could have directly manipulated the state of the back order item, and then invoking ```orderItemDataProxy.Update```.  However sometimes you may want to [prevent the updating of certain DTO]() properties, so we've circumvented this behavior by updating the status via specialized methods of the order item data proxy.
 
-Also per contractual agreement, we override the ```GetErrors``` method, and return from it a combined list of errors specific to the order item as well as the inventory service.
+We also override the ```GetErrors``` method, and return a combined list of errors specific to the order item as well as the inventory service.
 
-Note: For the sake of brevity, the ShipOrderItemCommand supports the synchronous pipeline only.  You can see a full synchronous and asynchronous implementation of this class [here](https://github.com/ahanusa/Peasy.NET/blob/master/Orders.com.BLL/Commands/ShipOrderItemCommand.cs).
+Note: For brevity, the ShipOrderItemCommand supports the synchronous pipeline only.  You can see a full synchronous and asynchronous implementation of ShipOrderItemCommand [here](https://github.com/ahanusa/Peasy.NET/blob/master/Orders.com.BLL/Commands/ShipOrderItemCommand.cs).
 
-Sometimes you may want to define your own execution workflow, in which case you can implement [Peasy.Core.ICommand]() directly.
+While this example is a bit "busy", hopefully it provides a good use case scenario in which you'd want to create your own custom command instead of using [ServiceCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand)
+
+As stated previously, Command has a very specific orchestration with hooks that give you opportunities to inject logic and or business rules before actual command logic execution.  However, sometimes you may want to define your own execution workflow that perhaps provides more granular orchestration steps.  In this case, you can create a custom command that implements [Peasy.Core.ICommand]() directly.
