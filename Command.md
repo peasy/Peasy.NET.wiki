@@ -1,24 +1,24 @@
-The Command is the actor responsible for orchestrating [initialization logic](), [validation]()/[business]() rule execution, and [data proxy]() invocation.  Command implements [ICommand], and can custom implementations can be used directly or exposed via [custom service command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods) of [service base]().  
+The Command is the actor responsible for orchestrating [initialization logic](), [validation]()/[business]() rule execution, and [data proxy]() invocation (or other logic as you see fit).  Command implements [Peasy.Core.ICommand](), and custom implementations can be used directly or exposed via [custom service command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods) of [service base]().  
 
 ### Public methods
 
 #### [Execute](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L16)
 
-Executes initialization logic, validation and business rules, and the data proxy synchronously.
+Synchronously executes initialization logic, validation and business rules, and the data proxy, along with any other required logic.
 
 #### [ExecuteAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L32)
 
-Executes initialization logic, validation and business rules, and the data proxy asynchronously.
+Asynchronously executes initialization logic, validation and business rules, and the data proxy, along with any other required logic.
 
 ### Command execution pipeline
 
-During command execution, initialization, validation and business rules, and data proxies are executed in a specific order (or sometimes not at all).  Through protected members of [ServiceBase](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase), you have the opportunity to manipulate the execution pipeline by adding initialization logic and wiring up business rules.  
+During command execution, initialization, validation and business rules, and data proxies are executed in a specific order (or sometimes not at all).  Through protected members of [ServiceBase](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase), you have the opportunity to manipulate the execution pipeline by adding [initialization logic](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#providing-initialization-logic) and [wiring up business rules](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules).  
 
-This execution can occur synchronously or asynchronously.  Viewing the sequences for the [synchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-synchronous-pipeline) and [asynchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-asynchronous-pipeline) might help to visualize all of this.
+This execution can occur synchronously or asynchronously.  Viewing the sequences for the [synchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-synchronous-pipeline) and [asynchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-asynchronous-pipeline) can help to visualize all of this.
 
 ### Creating a command derived from Command
 
-The easiest way to create a custom command is to inherit from [```Peasy.Core.Command```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L11) or [```Peasy.Core.Command<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L82).   Inheriting from ```Peasy.Core.Command``` returns void on synchronous execution and Task on asynchronous execution.  Inheriting from ```Peasy.Core.Command<T>``` returns the object specified by ```T``` on synchronous execution and the object wrapped in a ```Task``` on asynchronous execution.
+The easiest way to create a custom command is to inherit from [```Peasy.Core.Command```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L11) or [```Peasy.Core.Command<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L82).   Inheriting from ```Peasy.Core.Command``` returns ```void``` on synchronous execution and ```Task``` on asynchronous execution.  Inheriting from ```Peasy.Core.Command<T>``` returns the object specified by ```T``` on synchronous execution and the object wrapped in a ```Task``` on asynchronous execution.
 
 Next decide whether you want to support synchronous and/or asynchronous behavior.  Should I support [both]()?  There is 1 contractual and 1 optional obligation that must be made when inheriting from Command:
 
