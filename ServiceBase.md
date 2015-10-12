@@ -10,6 +10,7 @@ A command can be executed, which returns an [ExecutionResult](https://github.com
 * [Wiring up business rules](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules)
 * [Wiring up multiple business rules](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#wiring-up-multiple-business-rules)
 * [Wiring up business rules that consume data proxy data](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data)
+* [Providing initialization logic](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#providing-initialization-logic)
 * [Exposing new  service command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods)
 * [Exposing a service command method that returns a ServiceCommand instance](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#exposing-a-service-command-method-that-returns-a-servicecommand-instance)
 * [Exposing a service command method that returns a custom ICommand implementation](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#exposing-a-service-command-method-that-returns-a-custom-icommand-implementation)
