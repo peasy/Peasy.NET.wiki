@@ -40,7 +40,7 @@ ServiceBase exposes five public methods:
 #### [GetByIDCommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L345)
 Accepts the id of the entity that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to [IDataProxy.GetByID](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#getbyid) or [IDataProxy.GetByIDAsync](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#getbyidasync).  ```GetByIDCommand``` invokes [GetBusinessRulesForGetByID](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L139) or [GetBusinessRulesForGetByIDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L147) for business rule retrieval.
 
-#### [GetAllCommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L212)
+#### [GetAllCommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L362)
 Returns a command that delivers all values from a data source and is especially useful for lookup data. The command executes business rules (if any) before marshaling the call to [IDataProxy.GetAll](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#getall) or [IDataProxy.GetAllAsync](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#getallasync).  ```GetAllCommand``` invokes [GetBusinessRulesForGetAll](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L123) or [GetBusinessRulesForGetAllAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L131) for business rule retrieval. 
 
 #### [InsertCommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L379)
