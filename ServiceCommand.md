@@ -25,7 +25,7 @@ In this example, we expose the ```GetByProductCommand``` method that returns ```
 Note that in this example, we chose the constructor overload that only accepts our execution methods, as we don't require any initialization logic or validation of any [validation]()/[business]() rules in our execution pipeline.
 
 ### A busy example
-
+```c#
 public ICommand<OrderItem> SubmitCommand(long orderItemID)
 {
     var proxy = DataProxy as IOrderItemDataProxy;
