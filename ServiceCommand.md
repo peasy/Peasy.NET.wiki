@@ -8,5 +8,18 @@ For example, many times you will not need initialization logic or business rules
 
 Here's an example:
 
+```c#
+public ICommand<InventoryItem> GetByProductCommand(long productID)
+{
+    var proxy = DataProxy as IInventoryItemDataProxy;
+    return new ServiceCommand<InventoryItem>
+    (
+        executeMethod: () => proxy.GetByProduct(productID),
+        executeAsyncMethod: () => proxy.GetByProductAsync(productID)
+    );
+}
+```
 
+In this example, we expose the ```GetByProductCommand``` method that returns ```ICommand<InventoryItem>```.  Within this method, we instantiate a new ServiceCommand (```ServiceCommand<InventoryItem>```) which states that the result from both a synchronous and asynchronous execution will return an instance of an inventory item.
 
+Note that in this example, we chose the constructor overload that only accepts our execution methods, as we don't require any initialization logic or validation of any [validation]()/[business]() rules in our execution pipeline.
