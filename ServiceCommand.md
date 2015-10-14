@@ -20,9 +20,9 @@ public ICommand<InventoryItem> GetByProductCommand(long productID)
 }
 ```
 
-In this example, we expose the ```GetByProductCommand``` method that returns ```ICommand<InventoryItem>```.  Within this method, we instantiate a new ServiceCommand (```ServiceCommand<InventoryItem>```) passing in functions for the command execution methods.  These functions simply interact with the [data proxy] to retrieve an inventory item.
+In this example, we expose the ```GetByProductCommand``` method that returns ```ICommand<InventoryItem>```.  Within this method, we instantiate a new ServiceCommand (```ServiceCommand<InventoryItem>```) passing in functions for the command execution methods.  These functions simply interact with its [data proxy]() to retrieve an inventory item.
 
-Note that in this example, we chose the constructor overload that only accepts our execution methods, as we don't require any initialization logic or validation of any [validation]()/[business]() rules in our execution pipeline.  Also note that we include the parameter names with the constructor args for better readability and that this practice is completely optional.
+Note that in this example, we chose the constructor overload that only accepts execution methods, as we don't require any initialization logic or validation of any [validation]()/[business]() rules in our execution pipeline.  Also note that we include the parameter names with the constructor args for better readability and that this practice is optional.
 
 ### A busier example
 
@@ -54,34 +54,6 @@ private async Task<IEnumerable<IRule>> GetBusinessRulesForSubmitAsync(long order
 }
 ```
 
-In this example, we create an instance of ServiceCommand, but this time we specify business rule methods in addition to our execution methods.  Here we have written business methods and pass them in to the constructor of ServiceBase.
-
-### A really busy example
-
-Here is an example of a service command method that performs initialization logic and performs logging along the way.
-
-```c#
-public ICommand<OrderItem> ShipCommand(long orderItemID)
-{
-    var proxy = DataProxy as IOrderItemDataProxy;
-    return new ServiceCommand<OrderItem>
-    (
-        executeMethod: () => proxy.Submit(orderItemID, DateTime.Now),
-        executeAsyncMethod: () => proxy.SubmitAsync(orderItemID, DateTime.Now)
-    );
-}
-
-private IEnumerable<IRule> GetBusinessRulesForSubmit(long orderItemID)
-{
-    var orderItem = DataProxy.GetByID(orderItemID);
-    yield return new CanSubmitOrderItemRule(orderItem);
-}
-
-private async Task<IEnumerable<IRule>> GetBusinessRulesForSubmitAsync(long orderItemID)
-{
-    var orderItem = await DataProxy.GetByIDAsync(orderItemID);
-    return new[] { new CanSubmitOrderItemRule(orderItem) };
-}
-```
+In this example, we create an instance of ServiceCommand, but this time we specify business rule methods in addition to our execution methods.
 
 ### How do I test these methods?
