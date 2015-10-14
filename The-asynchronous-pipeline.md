@@ -13,13 +13,13 @@ This sequence diagram models the asynchronous [command execution pipeline](https
 7. ServiceCommand invokes ```ServiceBase.GetBusinessRulesForInsertAsync```, passing in the execution context created in step 2.
 8. If any rules are returned from step 7, each one is validated, by invoking ```RuleBase.ValidateAsync```.
 9. If all rules are validated successfully:
-    a. ServiceCommand invokes ```ServiceBase.InsertAsync```, passing in the DTO originally specified in step 1.
-    b. ServiceBase invokes ```IDataProxy.InsertAsync```, passing in the DTO received from step a.
-    c. ServiceBase receives a new instance of a DTO created by ```IDataProxy.InsertAsync```.
-    d. ServiceBase returns the new instance of the DTO to ServiceCommand.
-    e. ServiceCommand instantiates an instance of [ExecutionResult](), passing in the new instance of the DTO, and returns it to the client application.
-    If validation of any of the rules fail:
-    a. ServiceCommand instantiates an instance of [ExecutionResult](), passing in errors from all failed rules, and returns it to the client application. 
+   1. ServiceCommand invokes ```ServiceBase.InsertAsync```, passing in the DTO originally specified in step 1.
+   2. ServiceBase invokes ```IDataProxy.InsertAsync```, passing in the DTO received from step i.
+   3. ServiceBase receives a new instance of a DTO created by ```IDataProxy.InsertAsync```.
+   4. ServiceBase returns the new instance of the DTO to ServiceCommand.
+   5. ServiceCommand instantiates an instance of [ExecutionResult](), passing in the new instance of the DTO, and returns it to the client application.
+10. If validation of any of the rules fail:
+   1. ServiceCommand instantiates an instance of [ExecutionResult](), passing in errors from all failed rules, and returns it to the client application. 
 
 By overriding methods of [ServiceBase](), namely [OnInsertCommandInitializationAsync](), [GetBusinessRulesForInsertAsync](), and [InsertAsync](), you have the opportunity to inject initialization logic, business rules, and command logic into the command execution pipeline, respectively.  
 
