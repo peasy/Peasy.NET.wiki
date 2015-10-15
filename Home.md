@@ -12,7 +12,7 @@ Here are the concerns that Peasy was designed to address:
 - Thread safety
 - Scalability
 - [Concurrency](https://github.com/ahanusa/Peasy.NET/wiki/Concurrency)
-- Swappable [data proxies]()
+- Swappable [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy)
 - Async support
 - Multiple client support
 - Fault tolerance
