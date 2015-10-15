@@ -4,7 +4,7 @@ This sequence diagram models the asynchronous [command execution pipeline](https
 
 ### What's going on here?
 
-1. A client application invokes ```ServiceBase.InsertCommand```, supplying a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)----The-currency-of-exchange).
+1. A client application invokes [```ServiceBase.InsertCommand```](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#insertcommand), supplying a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)).
 2. ServiceBase creates an instance of [ExecutionContext](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#executioncontext).
 3. ServiceBase creates an instance of [ServiceCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand). Note that there are many constructor arguments left out for the sake of brevity.  You can learn more [here](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand).
 4. The client is returned an instance of the service command created in step 3.
