@@ -252,7 +252,7 @@ In this example, we are simply returning [```ShipOrderItemCommand```]() from the
 
 ### ExecutionContext
 
-Often times you will need to obtain data that [rules]() rely on for validation.  This same data is often needed for service command methods that require it for various reasons.  [ExecutionContext](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ExecutionContext.cs) is an actor who is passed through the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand#command-execution-pipeline), and can carry with it data to be shared between functions throughout the command execution workflow.
+Often times you will need to obtain data that [rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) rely on for validation.  This same data is often needed for service command methods that require it for various reasons.  [ExecutionContext](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ExecutionContext.cs) is an actor who is passed through the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline), and can carry with it data to be shared between functions throughout the command execution workflow.
 
 Here's what this might look like in an OrderItemService:
 
