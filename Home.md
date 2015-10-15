@@ -1,6 +1,6 @@
 ![peasy](https://www.dropbox.com/s/2yajr2x9yevvzbm/peasy3.png?dl=0&raw=1)
 
-There are few middle tier .NET frameworks in existence, and the ones that exist cost money and/or come with a HUGE learning curve.  Peasy is a middle tier framework that offers an extremely easy to use and flexible rules engine and was designed to address common challenges such as threading, concurrency, scalability, fault tolerance, async and multiple client support, all without the huge learning curve!  
+There are few middle tier .NET frameworks in existence, and the ones that exist cost money and/or come with a HUGE learning curve.  Peasy is a middle tier framework that offers an extremely easy to use and flexible rules engine and was designed to address common challenges such as threading, [concurrency](https://github.com/ahanusa/Peasy.NET/wiki/Concurrency), scalability, fault tolerance, async and multiple client support, all without the huge learning curve!  
 
 [Peasy](https://github.com/ahanusa/Peasy.NET/tree/master/Peasy) extends [Peasy.Core](https://github.com/ahanusa/Peasy.NET/tree/master/Peasy.Core) and offers additional opinionated functionality, such as [concurrency handling](), [fault tolerance](), and [optional updating support]().  It was designed to save you from countless hours of design and development time.  
 
@@ -11,8 +11,8 @@ Here are the concerns that Peasy was designed to address:
 - Easy to use [validation](https://github.com/ahanusa/Peasy.NET/wiki/Validation-Rules)/[business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) engine
 - Thread safety
 - Scalability
-- Concurrency
-- Swappable data proxies
+- [Concurrency](https://github.com/ahanusa/Peasy.NET/wiki/Concurrency)
+- Swappable [data proxies]()
 - Async support
 - Multiple client support
 - Fault tolerance
