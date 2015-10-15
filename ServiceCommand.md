@@ -1,10 +1,10 @@
-The ServiceCommand is the actor responsible for orchestrating [initialization logic](), [validation]()/[business]() rule execution, and [data proxy]() invocation.  ServiceCommand inherits from [Command](https://github.com/ahanusa/Peasy.NET/wiki/Command) and implements [ICommand](), and instances of it are returned from the [public methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods) of [ServiceBase](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase).  
+The ServiceCommand is the actor responsible for orchestrating [initialization logic](), [validation]()/[business]() rule execution, and [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) invocation.  ServiceCommand inherits from [Command](https://github.com/ahanusa/Peasy.NET/wiki/Command) and implements [ICommand](), and instances of it are returned from the [public methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods) of [ServiceBase](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase).  
 
 ServiceCommand is meant to serve as an easy way to deliver custom command functionality from your service implementations without the hassle of having to create your own command implementations.  However, if you don't find ServiceCommand to be flexible enough, you can also [create your own commands](https://github.com/ahanusa/Peasy.NET/wiki/Command#creating-a-command-derived-from-command) that inherit from [Peasy.Core.Command](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs) or alternatively, implement [Peasy.Core.ICommand]().
 
 ServiceCommand uses a functional design pattern that wraps functions ([```Func```]()) and actions ([```Action```]()) that participate in the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline).  This pattern was used to offer a quick and easy way to expose command methods from your service classes.  
 
-ServiceCommand exposes many contructor overloads, each requiring different variations of arguments of type ```Func``` and ```Action``` covering different use cases.  For example, many times you will not need initialization logic or business rules to execute before executing command logic and interacting with [data proxies]().  Other times, you may want to inject initialization logic into the command execution pipeline, but forego business rule validation.  Below are a couple of examples:
+ServiceCommand exposes many contructor overloads, each requiring different variations of arguments of type ```Func``` and ```Action``` covering different use cases.  For example, many times you will not need initialization logic or business rules to execute before executing command logic and interacting with [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy).  Other times, you may want to inject initialization logic into the command execution pipeline, but forego business rule validation.  Below are a couple of examples:
 
 ### A simple example:
 
@@ -20,7 +20,7 @@ public ICommand<InventoryItem> GetByProductCommand(long productID)
 }
 ```
 
-In this example, we expose the ```GetByProductCommand``` method that returns ```ICommand<InventoryItem>```.  Within this method, we instantiate a new ServiceCommand (```ServiceCommand<InventoryItem>```) passing in functions for the command execution methods.  These functions simply interact with its [data proxy]() to retrieve an inventory item.
+In this example, we expose the ```GetByProductCommand``` method that returns ```ICommand<InventoryItem>```.  Within this method, we instantiate a new ServiceCommand (```ServiceCommand<InventoryItem>```) passing in functions for the command execution methods.  These functions simply interact with its [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) to retrieve an inventory item.
 
 Note that in this example, we chose the constructor overload that only accepts execution methods, as we don't require any initialization logic or validation of any [validation]()/[business]() rules in our execution pipeline.  Also note that we include the parameter names with the constructor args for better readability and that this practice is optional.
 
