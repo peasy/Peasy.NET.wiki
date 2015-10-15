@@ -2,7 +2,7 @@ The ServiceCommand is the actor responsible for orchestrating [initialization lo
 
 ServiceCommand is meant to serve as an easy way to deliver custom command functionality from your service implementations without the hassle of having to create your own command implementations.  However, if you don't find ServiceCommand to be flexible enough, you can also [create your own commands](https://github.com/ahanusa/Peasy.NET/wiki/Command#creating-a-command-derived-from-command) that inherit from [Peasy.Core.Command](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs) or alternatively, implement [Peasy.Core.ICommand]().
 
-ServiceCommand uses a functional design pattern that wraps functions [```Func```]() and actions [```Action```]() that participate in the [command execution pipeline]().  This pattern was used to offer a quick and easy way to expose command methods from your service classes.  
+ServiceCommand uses a functional design pattern that wraps functions ([```Func```]()) and actions ([```Action```]()) that participate in the [command execution pipeline]().  This pattern was used to offer a quick and easy way to expose command methods from your service classes.  
 
 ServiceCommand exposes many contructor overloads, each requiring different variations of arguments of type ```Func``` and ```Action``` covering different use cases.  For example, many times you will not need initialization logic or business rules to execute before executing command logic and interacting with [data proxies]().  Other times, you may want to inject initialization logic into the command execution pipeline, but forego business rule validation.  Below are a couple of examples:
 
