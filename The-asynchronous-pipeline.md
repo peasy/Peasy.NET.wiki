@@ -1,6 +1,6 @@
 ![peasy service async sequence](https://www.dropbox.com/s/53qqh7qxort0slc/peasyinsertasync.png?dl=0&raw=1)
 
-This sequence diagram models the asynchronous [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline) of [ServiceBase.InsertCommand]().  This particular diagrams models the flow of calls between classes when [ServiceBase.InsertCommand.ExecuteAsync]() is invoked.
+This sequence diagram models the asynchronous [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline) of [ServiceBase.InsertCommand]().  This particular diagram models the flow of calls between classes when [ServiceBase.InsertCommand.ExecuteAsync]() is invoked.
 
 ### What's going on here?
 
@@ -13,7 +13,7 @@ This sequence diagram models the asynchronous [command execution pipeline](https
 7. ServiceCommand invokes ```ServiceBase.GetBusinessRulesForInsertAsync```, passing in the execution context created in step 2.
 8. If any rules are returned from step 7, each one is validated, by invoking ```RuleBase.ValidateAsync```.
 9. If all rules are validated successfully:
-   1. ServiceCommand invokes ```ServiceBase.InsertAsync```, passing in the DTO originally specified in step 1.
+   1. ServiceCommand invokes ```ServiceBase.InsertAsync```, passing in the DTO supplied in step 1.
    2. ServiceBase invokes ```IDataProxy.InsertAsync```, passing in the DTO received from step i.
    3. ServiceBase receives a new instance of a DTO created by ```IDataProxy.InsertAsync```.
    4. ServiceBase returns the new instance of the DTO to ServiceCommand.
@@ -21,7 +21,7 @@ This sequence diagram models the asynchronous [command execution pipeline](https
 10. If validation of any of the rules fail:
    1. ServiceCommand instantiates an instance of [ExecutionResult](), passing in errors from all failed rules, and returns it to the client application. 
 
-By overriding methods of [ServiceBase](), namely [OnInsertCommandInitializationAsync](), [GetBusinessRulesForInsertAsync](), and [InsertAsync](), you have the opportunity to inject initialization logic, business rules, and command logic into the command execution pipeline, respectively.  
+By overriding methods of [ServiceBase](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase), namely [OnInsertCommandInitializationAsync](), [GetBusinessRulesForInsertAsync](), and [InsertAsync](), you have the opportunity to inject initialization logic, business rules, and command logic into the command execution pipeline, respectively.  
 
 With regard to business rule execution, notice that ```ValidateAsync``` is invoked.  When [creating business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#creating-a-business-rule) that you want subjected to the asynchronous pipeline, it is important to override ```OnValidateAsync``` as this method is invoked by ```ValidateAsync```.
 
