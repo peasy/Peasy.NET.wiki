@@ -1,6 +1,6 @@
 ![peasy service async sequence](https://www.dropbox.com/s/53qqh7qxort0slc/peasyinsertasync.png?dl=0&raw=1)
 
-This sequence diagram models the asynchronous [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline) detailing the flow of calls between classes when the [ServiceBase.InsertCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#insertcommand) method is invoked.
+This sequence diagram models the asynchronous [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline) detailing the flow of calls between objects when the [ServiceBase.InsertCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#insertcommand) method is invoked.
 
 ### What's going on here?
 
