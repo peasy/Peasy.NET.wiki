@@ -10,11 +10,11 @@
 
 Abstracting the data store layer allows you to _swap_ data proxy implementations within your [service classes]() to achieve scalability and testability, and to support a multitude of deployment scenarios, all while being able to have them subjected to the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline).
 
-IDataProxy implements [ISupportCRUD](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs) and [ISupportCRUDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs).  When implementing IDataProxy, by contractual agreement you must implement all of the methods exposed.  However, can choose to provide an actual any or all of the methods.  
+IDataProxy implements [ISupportCRUD](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs) and [ISupportCRUDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs).  When implementing IDataProxy, by contractual agreement you must implement all of the [methods](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#public-methods) defined by the interface.  However, you can choose to provide an actual implementation for any or all of the methods.  
 
 For example, you might only want to expose synchronous functionality that retrieves lookup values, but it may not make sense to provide insert, update, or delete functionality.  Further, you may want to only support synchronous behavior if your data store does not provide the means to communicate with it asynchronously.
 
-If this seems like a code smell to you, you are free to implement ISupportCRUD or ISupportCRUDAsync directly.  If that's still not granular enough, each of these interfaces is defined by other interfaces that provide CRUD functionality at the most granular level.  Note that if you decide to go this route that you will have to create your own [service base](), [service command](), and/or [command]() implementations.
+If this seems like a code smell, you are free to implement ISupportCRUD or ISupportCRUDAsync directly.  If that's not granular enough, each of these interfaces is defined by other interfaces that provide CRUD functionality at the most granular level.  Note that if you choose this route you will have to create your own [service base](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase), [service command](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand), and/or [command](https://github.com/ahanusa/Peasy.NET/wiki/Command) implementations.
 
 ### Public methods
 
