@@ -269,7 +269,7 @@ public class PersonService : Peasy.Core.ServiceBase<Person, int>
     }
 }
 ```
-Notice that we simply marked the [```GetBusinessRulesForInsertAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L163) override with the ```async``` keyword and simply marshalled the call to GetBusinessRulesForInsert.  Sometimes you might want to asynchronously [acquire data that can be shared among rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules-that-consume-data-proxy-data) and it is within the InsertAsync override where this can be done.
+Notice that we simply marked the [```GetBusinessRulesForInsertAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L163) override with the ```async``` keyword and simply marshalled the call to GetBusinessRulesForInsert.  Sometimes you might want to asynchronously [acquire data that can be shared among rules](https://github.com/ahanusa/Peasy.NET/wiki/servicebase#wiring-up-business-rules-that-consume-data-proxy-data) and it is within the InsertAsync override where this can be done.
 
 One final step - let's add async support to the PersonNameRule (skipping async support for the city rule for the sake of brevity):
 ```c#
@@ -296,7 +296,7 @@ public class PersonNameRule : Peasy.Core.RuleBase
     }
 }
 ```
-Again, we simply marked [```OnValidateAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L132) with the async keyword and marshalled the call to the synchronous OnValidate().  At times you will need to [pass a data proxy to a rule](https://github.com/ahanusa/Peasy.NET/wiki/servicebase#passing-lookup-data-to-a-business-rule) and execute it asynchronously for data validation.
+Again, we simply marked [```OnValidateAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L132) with the async keyword and marshalled the call to the synchronous OnValidate().  At times you will need to [pass a data proxy to a rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule) and execute it asynchronously for data validation.
 
 And a final test...
 
