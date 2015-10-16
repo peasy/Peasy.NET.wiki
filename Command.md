@@ -1,6 +1,6 @@
 The Command is the actor responsible for orchestrating [initialization logic](), [validation]()/[business]() rule execution, and [data proxy]() invocation (or other logic as you see fit).  Command implements [Peasy.Core.ICommand](), and custom implementations can be used directly or exposed via [custom service command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods) of [service base]().  
 
-A command can be executed [synchronously](https://github.com/ahanusa/Peasy.NET/wiki/Command#execute) or [asynchronously](https://github.com/ahanusa/Peasy.NET/wiki/Command#executeasync) and returns an [ExecutionResult](https://github.com/ahanusa/Peasy.NET/wiki/ExecutionResult).  The ExecutionResult simply contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.  
+A command can be executed [synchronously](https://github.com/ahanusa/Peasy.NET/wiki/Command#synchronous-support) or [asynchronously](https://github.com/ahanusa/Peasy.NET/wiki/Command#asynchronous-support) and returns an [ExecutionResult](https://github.com/ahanusa/Peasy.NET/wiki/ExecutionResult).  The ExecutionResult simply contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.  
 ### Public methods
 
 #### [Execute](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L16)
