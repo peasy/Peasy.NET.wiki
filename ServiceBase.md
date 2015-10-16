@@ -2,8 +2,6 @@ ServiceBase is the main actor within the Peasy Framework.  A concrete implementa
 
 ServiceBase is responsible for exposing [commands] (https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand) that subject [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) operations to [validation](https://github.com/ahanusa/Peasy.NET/wiki/Validation-Rules) and [business](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) rules before execution.  You can think of a an implementation of ServiceBase as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.  
 
-A command can be executed, which returns an [ExecutionResult](https://github.com/ahanusa/Peasy.NET/wiki/ExecutionResult).  The ExecutionResult simply contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.  
-
 * [Sample consumption scenario](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#sample-consumption-scenario)
 * [Public methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods)
 * [Creating a business service](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#creating-a-business-service)
