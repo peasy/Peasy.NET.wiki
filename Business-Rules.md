@@ -1,4 +1,4 @@
-When a [service command method](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods) is invoked, its parameters are subjected to business rules. Business rules are generally considered to be rules that govern changing the state of data, or [DTOs](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)----The-currency-of-exchange) within the context of the Peasy framework.
+When a [service command method](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods) is invoked, its parameters are subjected to business rules. Business rules are generally considered to be rules that govern changing the state of data, or [DTOs](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) within the context of the Peasy framework.
 
 Business rules cover a wide array of use cases.  For example, you may want a business rule that states that new customers have to be at least 18 years old, or you may want to ensure that an item can't be deleted from a data store if it has been shipped.  
 
