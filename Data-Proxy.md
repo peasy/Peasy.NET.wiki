@@ -10,24 +10,44 @@
 
 Abstracting the data store layer allows you to _swap_ data proxy implementations within your [service classes]() to achieve scalability and testability, and to support a multitude of deployment scenarios, all while being able to have them subjected to the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline).
 
-# Public methods
+### Public methods
 
 #### GetAll
 
+Synchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs), and is especially useful for lookup data.
+
 #### GetAllAsync
+
+Asynchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs), and is especially useful for lookup data.
 
 #### GetByID
 
+Accepts the id of the entity that you want to query and synchronously returns a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).
+
 #### GetByIDAsync
+
+Accepts the id of the entity that you want to query and asynchronously returns a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).
 
 #### Insert
 
+Accepts a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and synchronously inserts it into the data store.
+
 #### InsertAsync
+
+Accepts a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and asynchronously inserts it into the data store.
 
 #### Update
 
+Accepts a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and synchronously updates it in the data store.
+
 #### UpdateAsync
+
+Accepts a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and asynchronously updates it in the data store.
 
 #### Delete
 
+Accepts the id of the entity that you want deleted and synchronously deletes it from the data store.
+
 #### DeleteAsync
+
+Accepts the id of the entity that you want deleted and asynchronously deletes it from the data store.
