@@ -3,7 +3,7 @@
 * Relational Databases - SQL Server, MySQL, Oracle, etc.
 * Document (NoSQL) Databases - RavenDB, MongoDB, VelocityDB, etc.
 * Services - HTTP, SOAP, etc.
-* Cache - ASP.NET & Azure caching, Redis, etc.
+* Cache Stores - ASP.NET & Azure caching, Redis, etc.
 * Queues - MSMQ, RabbitMQ, etc.
 * File System
 * Mock data stores for testing
