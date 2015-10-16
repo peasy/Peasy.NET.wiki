@@ -54,6 +54,6 @@ Accepts a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(
 
 Accepts the id of the entity that you want deleted and synchronously deletes it from the data store.
 
-#### [DeleteAsync}(https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L37)
+#### [DeleteAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L37)
 
 Accepts the id of the entity that you want deleted and asynchronously deletes it from the data store.
