@@ -1,4 +1,4 @@
-[IDataProxy]() is the actor within the Peasy Framework that is responsible for data storage and retrieval.  An implementation of the [Repository Pattern](https://msdn.microsoft.com/en-us/library/ff649690.aspx), IDataProxy is designed to serve as an abstraction layer for data stores that embrace (but not limited to) the following:
+[IDataProxy]() is the actor within the Peasy Framework that is responsible for data storage and retrieval.  An implementation of the [Repository Pattern](https://msdn.microsoft.com/en-us/library/ff649690.aspx), IDataProxy serves as an abstraction layer for data stores that encompass (but not limited to) the following:
 
 * Relational Databases - SQL Server, MySQL, Oracle, etc.
 * Document (NoSQL) Databases - RavenDB, MongoDB, VelocityDB, etc.
