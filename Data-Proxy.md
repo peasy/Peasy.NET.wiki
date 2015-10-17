@@ -13,7 +13,7 @@ Abstracting the data store layer allows you to _swap_ data proxy implementations
 * [Public methods](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#public-methods)
 * [Implementing IDataProxy](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#implementing-idataproxy)
 * [Sample implementation using Entity Framework](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#sample-implementation-using-entity-framework)
-* [Swappable](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#swappable)
+* [Swappable data proxies](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#swappable-data-proxies)
 
 ### Public methods
 
