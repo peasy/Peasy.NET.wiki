@@ -65,12 +65,12 @@ For example, you might only want to expose synchronous functionality that retrie
 If this seems like a code smell, you are free to implement ISupportCRUD or ISupportCRUDAsync directly.  If that's not granular enough, each of these interfaces is defined by other interfaces that provide CRUD functionality at the most granular level.  Note that if you choose this route you will have to create your own [service base](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase), [service command](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand), and/or [command](https://github.com/ahanusa/Peasy.NET/wiki/Command) implementations.
 
 ### Sample implementation using Entity Framework
-```c#
 
 The following code sample shows what an implementation of a customer data store might look like using [Entity Framework]() 6.0 or higher.  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example usage scenario.
 
 Also note that because this example uses Entity Framework 6.0, we take advantage of the asynchronous support in the async methods.  Versions prior to 6.0 do not provide async support, therefore when using any prior version of Entity Framework, you should not provide async functionality. 
 
+```c#
 public class CustomerRepository : IDataProxy<Customer, int> 
 {
     public IEnumerable<Customer> GetAll()
