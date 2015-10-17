@@ -200,7 +200,7 @@ In this example we simply override [```ServiceBase.OnInsertCommandInitialization
 
 ### Overriding default command logic
 
-By default, all [service command]() methods of a default implementation of [ServiceBase]() are wired up to invoke [data proxy methods]().  There will be times when you need to perform extra command logic before and/or after execution occurs.  For example, you might want to perform logging before and after communication with a data proxy during the command's execution to obtain performance metrics for your application.
+By default, all [service command](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand) methods of a default implementation of ServiceBase are wired up to invoke [data proxy methods](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy).  There will be times when you need to perform extra command logic before and/or after execution occurs.  For example, you might want to perform logging before and after communication with a data proxy during the command's execution to obtain performance metrics for your application.
 
 Here is an example that allows you to achieve this behavior:
 
@@ -215,9 +215,9 @@ protected override OrderItem Insert(OrderItem entity, ExecutionContext<OrderItem
 
 protected async override Task<OrderItem> InsertAsync(OrderItem entity, ExecutionContext<OrderItem> context)
 {
-    await _logger.LogStartTime();
+    await _logger.LogStartTimeAsync();
     var orderItem = await base.InsertAsync(entity, context);
-    await _logger.LogEndTime();
+    await _logger.LogEndTimeAsync();
     return orderItem;
 }
 ```
