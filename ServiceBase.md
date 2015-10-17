@@ -187,7 +187,7 @@ Initialization logic can be helpful when you need to initialize a [DTO](https://
 
 Within the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline), you have the opportunity to inject initialization logic that occurs before [validation](https://github.com/ahanusa/Peasy.NET/wiki/Validation-Rules) and [business](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) rules are executed.  
 
-Here's an example that injects initialization behavior into the [synchronous command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Synchronous-Pipeline) of the command returned by [ServiceBase.InsertCommand(https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#insertcommand)].  This initialization logic executes before any validation and business rules that have been wired up.
+Here's an example that injects initialization behavior into the [synchronous command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Synchronous-Pipeline) of the command returned by [ServiceBase.InsertCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#insertcommand).  This initialization logic executes before any validation and business rules that have been wired up.
 
 ```c#
 protected override void OnInsertCommandInitialization(OrderItem entity, ExecutionContext<OrderItem> context)
