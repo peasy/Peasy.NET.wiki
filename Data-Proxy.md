@@ -215,4 +215,8 @@ Because data proxies are _swappable_, you are able to easily move data storage a
 
 After the web services are created, it is decided that the WPF application should be [_dogfooding_](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) these web services and no longer communicate directly with the database.  Consuming [service classes]() that abstract data stores via IDataProxy would easily allow swapping out the database implementation data proxies with proxies that communicate with the web services.
 
+#### Testability
+
+Unit testing should be fast.  Really fast.  Databases are slow and come with a slew of issues when testing your code via automated unit tests.  This is another scenario where ```swappable``` data proxies provide great benefit.  By creating mock data proxies, you can easily inject them into your [service classes]() and focus on testing [initialization]() logic, [validation]() and [business rule]() logic, and command logic.
+
 ### No IQueryable support?
