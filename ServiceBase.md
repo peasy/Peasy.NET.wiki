@@ -222,7 +222,7 @@ protected async override Task<OrderItem> InsertAsync(OrderItem entity, Execution
 }
 ```
 
-In this example we override [```ServiceBase.Insert```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L447) and [```ServiceBase.InsertAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L487) to subject logging functionality to the [synchronous](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline) and [asynchronous](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline) execution pipelines for [ServiceCommand.Insert].
+In this example we override [```ServiceBase.Insert```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L447) and [```ServiceBase.InsertAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L487) to subject logging functionality to the [synchronous](https://github.com/ahanusa/Peasy.NET/wiki/The-synchronous-Pipeline) and [asynchronous](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline) execution pipelines for [ServiceBase.InsertCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#insertcommand).
 
 ### Exposing new service command methods
 
