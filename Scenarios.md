@@ -5,3 +5,5 @@
 ### Concurrency support
 
 ### Caching
+
+### Applying different rules configurations in the same service 
