@@ -197,7 +197,7 @@ public class CustomerRepository : IDataProxy<Customer, int>
 
 ### Swappable Data Proxies
 
-Because [service classes]() have a dependency upon the IDataProxy abstraction, this means that data proxies can be swapped out and replaced with different implementations.  The ability to swap data proxies offers the following benefits:
+Because [service classes]() have a dependency upon the IDataProxy abstraction, this means that data proxies can be swapped out and replaced with different implementations.  The ability to swap data proxies provides the following benefits:
 
 #### [Scalability](https://en.wikipedia.org/wiki/Scalability)
 
