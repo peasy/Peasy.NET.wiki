@@ -201,16 +201,18 @@ Because [service classes]() have a dependency upon the IDataProxy abstraction, t
 
 #### [Scalability](https://en.wikipedia.org/wiki/Scalability)
 
-In many production systems, in process client applications (WPF, Windows Forms, etc.) are often configured to communicate with a data base directly.  This configuration can lead to bottlenecks and poor performance over time as more clients are added to the environment.  Peasy allows you to easily remedy this type of situation by replacing a database proxy with something that scales more easily.  
+In many production systems, in process client applications such as WPF and Windows Forms are often configured to communicate directly with a database.  This configuration can lead to bottlenecks and poor performance over time as more clients are added to the environment.  Peasy allows you to easily remedy this type of situation by replacing a database proxy with something that scales more easily.  
 
-For example, instead of injecting proxies that communicate with the database directly, you could inject proxies that communicate with a cache.  For retrieval, the cache might return cached data, and for storage, you might update the cache and have a [windows service]() monitoring the cache for changes and having it be responsible for data storage manipulation against a persistent data store (database, file system, etc).  
+For example, instead of injecting data proxies that communicate directly with the database, you could inject data proxies that communicate with a cache or queue.  For retrieval, the cache might return cached data, and for storage, you might update the cache or queue and have a [windows service](https://msdn.microsoft.com/en-us/library/d56de412(v=vs.110).aspx) monitoring it for changes.  The windows service would then be responsible for data storage manipulation against a persistent data store (database, file system, etc).  
 
 Another possible solution would be to expose CRUD operations via HTTP services, and injecting a data proxy into your [service class]() that is capable of performing CRUD actions against it.  A side benefit of having clients use HTTP services is that you could gain the benefits of [HTTP Caching](http://restcookbook.com/Basics/caching/), almost for free.
 
-While these examples help to achieve scalability gains, there a numerous other ways to achieve it, and IDataProxy can help you to achieve these gains.
+Because [service classes]() rely on IDataProxy for data store abstraction, introducing solutions that offer scalability gains becomes almost trivial.
 
 #### Multiple deployment scenarios 
 
-Because you can swap data proxies into your [service classes](), you are able to easily move data storage around without having to refactor your code.  Let's take a scenario where an organization has deployed a [WPF]() application that directly communicates with a database.  As time passes, the organization has outside pressure to expose that database via web services (HTTP, SOAP, etc.).  After the web services are created, it is decided that all applications (internal and external) should consume these web services and no longer communicate directly with the database.  For the WPF clients that have a middle tier built from [service classes](), you could easily swap out the database implementation data proxies with proxies that communicate with the web services.
+Because data proxies are _swappable_, you are able to easily move data storage around without having to refactor your code.  Let's take a scenario where an organization has deployed a [WPF]() application that directly communicates with a database.  As time passes, the organization receives third party pressure to expose the database to the outside world via web services (HTTP, SOAP, etc.).  
+
+After the web services are created, it is decided that the WPF application should be [_dog fooding_](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) these web services and no longer communicate directly with the database.  Consuming [service classes]() that abstract data stores via IDataProxy would easily allow swapping out the database implementation data proxies with proxies that communicate with the web services.
 
 ### No IQueryable support?
