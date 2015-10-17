@@ -58,5 +58,127 @@ Accepts the id of the entity that you want deleted and synchronously deletes it 
 
 Accepts the id of the entity that you want deleted and asynchronously deletes it from the data store.
 
+### Entity Framework Implementation
+```c#
+public class CustomerRepository : IDataProxy<Customer, int> 
+{
+    public IEnumerable<Customer> GetAll()
+    {
+        using (var context = new EFContextContext())
+        {
+            var data = context.tCustomers
+                              .Select(Mapper.Map<tCustomer, Customer>)
+                              .ToArray();
+            return data;
+        }
+    }
+
+    public Customer GetByID(int id)
+    {
+        using (var context = new EFContextContext())
+        {
+            var data = context.tCustomers
+                              .Where(b => b.CustomerID == id)
+                              .ToList()
+                              .Select(Mapper.Map<tCustomer, Customer>)
+                              .FirstOrDefault();
+            return data;
+        }
+    }
+
+    public Customer Insert(Customer entity)
+    {
+        using (var context = new EFContextContext())
+        {
+            var data = Mapper.Map(entity, new tCustomer());
+            context.Set<tCustomer>().Add(data);
+            context.SaveChanges();
+            entity.ID = data.CustomerID;
+            return entity;
+        }
+    }
+
+    public Customer Update(Customer entity)
+    {
+        using (var context = new EFContextContext())
+        {
+            var data = Mapper.Map(entity, new tCustomer());
+            context.Set<tCustomer>().Attach(data);
+            context.Entry<tCustomer>(data).State = EntityState.Modified;
+            context.SaveChanges();
+            entity = Mapper.Map(data, entity);
+            return entity;
+        }
+    }
+
+    public void Delete(int id)
+    {
+        using (var context = new EFContextContext())
+        {
+            var Customer = new tCustomer() { CustomerID = id };
+            context.Set<tCustomer>().Attach(Customer);
+            context.Set<tCustomer>().Remove(Customer);
+            context.SaveChanges();
+        }
+    }
+
+    public async Task<IEnumerable<Customer>> GetAllAsync()
+    {
+        using (var context = new EFContextContext())
+        {
+            var data = await context.tCustomers.ToListAsync();
+            return data.Select(Mapper.Map<tCustomer, Customer>).ToArray();
+        }
+    }
+
+    public async Task<Customer> GetByIDAsync(int id)
+    {
+        using (var context = new EFContextContext())
+        {
+            var data = await context.tCustomers
+                                    .Where(b => b.CustomerID == id)
+                                    .ToListAsync();
+
+            return data.Select(Mapper.Map<tCustomer, Customer>).FirstOrDefault();
+        }
+    }
+
+    public async Task<Customer> InsertAsync(Customer entity)
+    {
+        using (var context = new EFContextContext())
+        {
+            var data = Mapper.Map(entity, new tCustomer());
+            context.Set<tCustomer>().Add(data);
+            await context.SaveChangesAsync();
+            entity.ID = data.CustomerID;
+            return entity;
+        }
+    }
+
+    public async Task<Customer> UpdateAsync(Customer entity)
+    {
+        using (var context = new EFContextContext())
+        {
+            var data = Mapper.Map(entity, new tCustomer());
+            context.Set<tCustomer>().Attach(data);
+            context.Entry<tCustomer>(data).State = EntityState.Modified;
+            await context.SaveChangesAsync();
+            entity = Mapper.Map(data, entity);
+            return entity;
+        }
+    }
+
+    public async Task DeleteAsync(int id)
+    {
+        using (var context = new EFContextContext())
+        {
+            var Customer = new tCustomer() { CustomerID = id };
+            context.Set<tCustomer>().Attach(Customer);
+            context.Set<tCustomer>().Remove(Customer);
+            await context.SaveChangesAsync();
+        }
+    }
+}
+```
 
 ### No IQueryable support?
