@@ -1,9 +1,3 @@
-IServiceDataProxy
-
-BusinessServiceBase
-
-
-
 [IDataProxy](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDataProxy.cs) is the actor within the Peasy Framework that is responsible for data storage and retrieval.  An implementation of the [Repository Pattern](https://msdn.microsoft.com/en-us/library/ff649690.aspx), IDataProxy serves as an abstraction layer for data stores that encompass (but not limited to) the following:
 
 * Relational Databases - SQL Server, MySQL, Oracle, etc.
@@ -16,11 +10,9 @@ BusinessServiceBase
 
 Abstracting the data store layer allows you to _swap_ data proxy implementations within your [service classes](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) to achieve scalability and testability, and to support a multitude of deployment scenarios, all while being able to have them subjected to the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline).
 
-[IDataProxy](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDataProxy.cs) implements [ISupportCRUD](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs) and [ISupportCRUDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs).  When implementing IDataProxy, by contractual agreement you must provide all of the [methods](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#public-methods) defined by the interface.  However, you can choose to provide an actual implementation for any or all of these methods.  
-
-For example, you might only want to expose synchronous functionality that retrieves lookup values, but it may not make sense to provide insert, update, or delete functionality.  Further, you may want to only support synchronous behavior if your data store does not provide the means to communicate with it asynchronously.
-
-If this seems like a code smell, you are free to implement ISupportCRUD or ISupportCRUDAsync directly.  If that's not granular enough, each of these interfaces is defined by other interfaces that provide CRUD functionality at the most granular level.  Note that if you choose this route you will have to create your own [service base](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase), [service command](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand), and/or [command](https://github.com/ahanusa/Peasy.NET/wiki/Command) implementations.
+* [Public methods](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#public-methods)
+* [Implementing IDataProxy](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#implementing-idataproxy)
+* [Sample implementation using Entity Framework](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#sample-implementation-using-entity-framework)
 
 ### Public methods
 
@@ -64,7 +56,15 @@ Accepts the id of the entity that you want deleted and synchronously deletes it 
 
 Accepts the id of the entity that you want deleted and asynchronously deletes it from the data store.
 
-### Entity Framework Implementation
+### Implementing IDataProxy
+
+[IDataProxy](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDataProxy.cs) implements [ISupportCRUD](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs) and [ISupportCRUDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs).  When implementing IDataProxy, by contractual agreement you must provide all of the [methods](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#public-methods) defined by the interface.  However, you can choose to provide an actual implementation for any or all of these methods.  
+
+For example, you might only want to expose synchronous functionality that retrieves lookup values, but it may not make sense to provide insert, update, or delete functionality.  Further, you may want to only support synchronous behavior if your data store does not provide the means to communicate with it asynchronously.
+
+If this seems like a code smell, you are free to implement ISupportCRUD or ISupportCRUDAsync directly.  If that's not granular enough, each of these interfaces is defined by other interfaces that provide CRUD functionality at the most granular level.  Note that if you choose this route you will have to create your own [service base](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase), [service command](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand), and/or [command](https://github.com/ahanusa/Peasy.NET/wiki/Command) implementations.
+
+### Sample implementation using Entity Framework
 ```c#
 
 The following code sample shows what an implementation of a customer data store might look like using [Entity Framework]() 6.0 or higher.  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example usage scenario.
