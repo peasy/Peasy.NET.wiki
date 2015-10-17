@@ -21,7 +21,14 @@ ServiceBase is responsible for exposing [commands] (https://github.com/ahanusa/P
 ```c#
 var service = new CustomerService(new CustomerEFDataProxy());
 var customer = new Customer() { Name = "Frank Zappa" };
+
+// Synchronous Execution
 var executionResult = service.InsertCommand(customer).Execute();
+
+// OR
+
+// Asynchronous Execution
+var executionResult = await service.InsertCommand(customer).ExecuteAsync();
 
 if (executionResult.Success)
 {
