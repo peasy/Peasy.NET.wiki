@@ -57,3 +57,6 @@ Accepts the id of the entity that you want deleted and synchronously deletes it 
 #### [DeleteAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L37)
 
 Accepts the id of the entity that you want deleted and asynchronously deletes it from the data store.
+
+
+### No IQueryable support?
