@@ -1,3 +1,9 @@
+IServiceDataProxy
+
+BusinessServiceBase
+
+
+
 [IDataProxy](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDataProxy.cs) is the actor within the Peasy Framework that is responsible for data storage and retrieval.  An implementation of the [Repository Pattern](https://msdn.microsoft.com/en-us/library/ff649690.aspx), IDataProxy serves as an abstraction layer for data stores that encompass (but not limited to) the following:
 
 * Relational Databases - SQL Server, MySQL, Oracle, etc.
@@ -60,11 +66,16 @@ Accepts the id of the entity that you want deleted and asynchronously deletes it
 
 ### Entity Framework Implementation
 ```c#
+
+The following code sample shows what an implementation of a customer data store might look like using [Entity Framework]() 6.0 or higher.  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example usage scenario.
+
+Also note that because this example uses Entity Framework 6.0, we take advantage of the asynchronous support in the async methods.  Versions prior to 6.0 do not provide async support, therefore when using any prior version of Entity Framework, you should not provide async functionality. 
+
 public class CustomerRepository : IDataProxy<Customer, int> 
 {
     public IEnumerable<Customer> GetAll()
     {
-        using (var context = new EFContextContext())
+        using (var context = new EFContext())
         {
             var data = context.tCustomers
                               .Select(Mapper.Map<tCustomer, Customer>)
@@ -75,7 +86,7 @@ public class CustomerRepository : IDataProxy<Customer, int>
 
     public Customer GetByID(int id)
     {
-        using (var context = new EFContextContext())
+        using (var context = new EFContext())
         {
             var data = context.tCustomers
                               .Where(b => b.CustomerID == id)
@@ -88,7 +99,7 @@ public class CustomerRepository : IDataProxy<Customer, int>
 
     public Customer Insert(Customer entity)
     {
-        using (var context = new EFContextContext())
+        using (var context = new EFContext())
         {
             var data = Mapper.Map(entity, new tCustomer());
             context.Set<tCustomer>().Add(data);
@@ -100,7 +111,7 @@ public class CustomerRepository : IDataProxy<Customer, int>
 
     public Customer Update(Customer entity)
     {
-        using (var context = new EFContextContext())
+        using (var context = new EFContext())
         {
             var data = Mapper.Map(entity, new tCustomer());
             context.Set<tCustomer>().Attach(data);
@@ -113,7 +124,7 @@ public class CustomerRepository : IDataProxy<Customer, int>
 
     public void Delete(int id)
     {
-        using (var context = new EFContextContext())
+        using (var context = new EFContext())
         {
             var Customer = new tCustomer() { CustomerID = id };
             context.Set<tCustomer>().Attach(Customer);
@@ -124,7 +135,7 @@ public class CustomerRepository : IDataProxy<Customer, int>
 
     public async Task<IEnumerable<Customer>> GetAllAsync()
     {
-        using (var context = new EFContextContext())
+        using (var context = new EFContext())
         {
             var data = await context.tCustomers.ToListAsync();
             return data.Select(Mapper.Map<tCustomer, Customer>).ToArray();
@@ -133,7 +144,7 @@ public class CustomerRepository : IDataProxy<Customer, int>
 
     public async Task<Customer> GetByIDAsync(int id)
     {
-        using (var context = new EFContextContext())
+        using (var context = new EFContext())
         {
             var data = await context.tCustomers
                                     .Where(b => b.CustomerID == id)
@@ -145,7 +156,7 @@ public class CustomerRepository : IDataProxy<Customer, int>
 
     public async Task<Customer> InsertAsync(Customer entity)
     {
-        using (var context = new EFContextContext())
+        using (var context = new EFContext())
         {
             var data = Mapper.Map(entity, new tCustomer());
             context.Set<tCustomer>().Add(data);
@@ -157,7 +168,7 @@ public class CustomerRepository : IDataProxy<Customer, int>
 
     public async Task<Customer> UpdateAsync(Customer entity)
     {
-        using (var context = new EFContextContext())
+        using (var context = new EFContext())
         {
             var data = Mapper.Map(entity, new tCustomer());
             context.Set<tCustomer>().Attach(data);
@@ -170,7 +181,7 @@ public class CustomerRepository : IDataProxy<Customer, int>
 
     public async Task DeleteAsync(int id)
     {
-        using (var context = new EFContextContext())
+        using (var context = new EFContext())
         {
             var Customer = new tCustomer() { CustomerID = id };
             context.Set<tCustomer>().Attach(Customer);
