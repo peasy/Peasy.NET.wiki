@@ -196,9 +196,33 @@ protected override void OnInsertCommandInitialization(OrderItem entity, Executio
 }
 ```
 
-In this example, we simply override [```ServiceBase.OnInsertCommandInitialization```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L68) and set the default status to _pending_ to satisfy a required field validation that may not have been set by the consumer of the application.  Note that to subject this logic to the [asynchronous command execution pipeline], we would also have to override [```ServiceBase.OnInsertCommandInitializationAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L78) and provide the same logic.
+In this example we simply override [```ServiceBase.OnInsertCommandInitialization```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L68) and set the default status to _pending_ to satisfy a required field validation that may not have been set by the consumer of the application.  Note that to subject this logic to the [asynchronous command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline), we would also have to override [```ServiceBase.OnInsertCommandInitializationAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L78) and provide the same logic.
 
 ### Overriding default command logic
+
+By default, all [service command]() methods of a default implementation of [ServiceBase]() are wired up to invoke [data proxy methods]().  There will be times when you need to perform extra command logic before and/or after execution occurs.  For example, you might want to perform logging before and after communication with a data proxy during the command's execution to obtain performance metrics for your application.
+
+Here is an example that allows you to achieve this behavior:
+
+```c#
+protected override OrderItem Insert(OrderItem entity, ExecutionContext<OrderItem> context)
+{
+    _logger.LogStartTime();
+    var orderItem = base.Insert(entity, context);
+    _logger.LogEndTime();
+    return orderItem;
+}
+
+protected async override Task<OrderItem> InsertAsync(OrderItem entity, ExecutionContext<OrderItem> context)
+{
+    await _logger.LogStartTime();
+    var orderItem = await base.InsertAsync(entity, context);
+    await _logger.LogEndTime();
+    return orderItem;
+}
+```
+
+In this example we override [```ServiceBase.Insert```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L447) and [```ServiceBase.InsertAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L487) to subject logging functionality to the [synchronous](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline) and [asynchronous](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline) execution pipelines for [ServiceCommand.Insert].
 
 ### Exposing new service command methods
 
