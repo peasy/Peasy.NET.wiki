@@ -1,5 +1,7 @@
 [IDataProxy](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDataProxy.cs) is the actor within the Peasy Framework that is responsible for data storage and retrieval.  An implementation of the [Repository Pattern](https://msdn.microsoft.com/en-us/library/ff649690.aspx), IDataProxy serves as an abstraction layer for data stores that encompass (but not limited to) the following:
 
+#### Possible implementations
+
 * Relational Databases - SQL Server, MySQL, Oracle, etc.
 * Document (NoSQL) Databases - RavenDB, MongoDB, VelocityDB, etc.
 * Services - HTTP, SOAP, etc.
@@ -197,7 +199,7 @@ public class CustomerRepository : IDataProxy<Customer, int>
 
 ### Swappable Data Proxies
 
-Because [service classes]() have a dependency upon the IDataProxy abstraction, this means that data proxies can be swapped out and replaced with different implementations.  The ability to swap data proxies provides the following benefits:
+Because [service classes]() have a dependency upon the IDataProxy abstraction, this means that data proxies can be swapped out and replaced with [different implementations](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#possible-implementations).  The ability to swap data proxies provides the following benefits:
 
 #### [Scalability](https://en.wikipedia.org/wiki/Scalability)
 
