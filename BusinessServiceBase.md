@@ -29,4 +29,12 @@ BusinessServiceBase overrides [ServiceBase.Update](https://github.com/ahanusa/Pe
 
 It is important to note that the [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) that is injected into an instance of the BusinessServiceBase must handle the updating and retrieval of the DTO.```Version``` property for concurrency to work properly.
 
-In addition, it offers opinions about how updates against [data proxies]() should be handled and assumes that certain [business rules]() should be associated with varying [service commands]().
+### Conditional execution based on latency status
+
+### Opt-out field update support
+
+When your service classes expose [DTOs], they might be revealing alot of data that shouldn't necessarily be updatable.  Take time stamp fields like created and updated dates.  These are fields that while potentially useful to clients, shouldn't necessarily be able to update these fields.  Statuses are another good example, as you probably don't want clients messing with these values, but rather your own business logic in the form of a workflow or similar.
+
+Business service base provides opt-out support that prevents changes of certain fields of DTOs.  This can be easily achieved by applying the [System.ComponentModel.DataAnnotations.Editable]() attribute to any fields that you want to opt-out of during the update process.
+
+BusinessServiceBase overrides [ServiceBase.Update](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L455) and [ServiceBase.UpdateAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L495) providing it's own implementations [here](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs#L46) and [here](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs#L75), respectively.  These methods first pull the current DTO representation from the data store, queries the supplied DTO for any properties applied with the ```Editable``` attribute, and reverts each field back to its current state from in the data store.
