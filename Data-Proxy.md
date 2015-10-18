@@ -16,7 +16,7 @@ Abstracting the data store layer allows you to _swap_ data proxy implementations
 * [Implementing IDataProxy](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#implementing-idataproxy)
 * [Sample implementation using Entity Framework](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#sample-implementation-using-entity-framework)
 * [Swappable data proxies](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#swappable-data-proxies)
-* [Creating a proxy that interacts with services]
+* [Available concrete implementations]
 
 ### Public methods
 
@@ -222,7 +222,8 @@ After the web services are created, it is decided that the WPF application shoul
 
 Unit testing should be fast.  Really fast.  Databases are slow and come with a slew of issues when testing your code via automated unit tests.  This is another scenario where ```swappable``` data proxies provide great benefit.  By creating mock data proxies, you can easily inject them into your [service classes]() and focus on testing [initialization]() logic, [validation]() and [business rule]() logic, and command logic.
 
-### Creating a proxy that interacts with services
+### Available concrete implementations
+
+This is a place holder for what will soon be a list of available concrete data store peasy libraries and nuget packages that contain base class implementations that abstract communications with varying data stores (Databases, Queues, Caches, Web Services (HTTP and SOAP), Mocks, etc.) utilizing different technologies (Entity Framework, MSMQ, HTTPClient (System.Net.Http), etc.)
 
 ### No IQueryable support?
-
