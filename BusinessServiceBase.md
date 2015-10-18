@@ -38,3 +38,30 @@ When your service classes expose [DTOs](https://github.com/ahanusa/Peasy.NET/wik
 Business service base provides opt-out support that prevents changes of certain fields of DTOs.  This can be easily achieved by applying the [System.ComponentModel.DataAnnotations.Editable]() attribute to any properties in your DTOs that you want to opt-out of during the update process.
 
 BusinessServiceBase overrides [ServiceBase.Update](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L455) and [ServiceBase.UpdateAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L495) providing it's own implementations [here](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs#L46) and [here](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs#L75), respectively.  These methods first pull the current DTO representation from the data store, queries the supplied DTO for any properties applied with the ```Editable``` attribute, and reverts each property value back to its current state in the data store.
+
+Here's an example of a DTO with the ```Editable``` attribute applied:
+
+```c#
+public class InventoryItem : DomainBase, IVersionContainer
+{
+    public long InventoryItemID { get; set; }
+
+    [Range(0, double.MaxValue, ErrorMessage = "Quantity on Hand must be a non-negative value")]
+    [Display(Name = "Quantity on Hand")]
+    public decimal QuantityOnHand { get; set; }
+
+    public long ProductID { get; set; }
+
+    public override long ID
+    {
+        get { return InventoryItemID; }
+        set { InventoryItemID = value; }
+    }
+
+    [Editable(false)]
+    public string Version
+    {
+        get; set;
+    }
+}
+```
