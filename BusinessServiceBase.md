@@ -1,1 +1,1 @@
-business service base
+[BusinessServiceBase]() is the actor within the peasy framework
