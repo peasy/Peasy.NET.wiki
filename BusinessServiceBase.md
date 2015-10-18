@@ -2,6 +2,23 @@
 
 #### Creating a business service
 
+To create a business service, you must inherit from the abstract classes [Peasy.BusinessServiceBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs).  There are 3 contractual obligations to fulfill when inheriting from this class:
+
+1. Create a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) - your DTO will define an ID property which will need to be specified as the ```TKey``` generic parameter.  Optionally have your DTO implement [IVersionContainer] to participate in [concurrency handling](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#concurrency-handling).
+2. Create a [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) that implements [```IServiceDataProxy<T, TKey>```](https://github.com/ahanusa/Peasy.NET/wiki/IServiceDataProxy) or by creating a data proxy that inherits from one of [these](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#available-concrete-implementations) classes.
+3. Specify the DTO (```T```) and ID (```TKey```) as the generic type arguments, respectively, and require the data proxy as a constructor argument, passing it to the base class constructor.
+
+Here's an example:
+```c#
+public class CustomerService : Peasy.BusinessServiceBase<Customer, int>
+{
+    public CustomerService(Peasy.Core.IServiceDataProxy<Customer, int> dataProxy) : base(dataProxy)
+    {
+    }
+}
+```
+The CustomerService class inherits from [Peasy.BusinessServiceBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs), specifying the ```Customer``` DTO as the ```T ``` argument and an ```int``` for the ```TKey``` argument.  Specifying these values creates strongly typed command method signatures.  In addition, a required constructor argument of ```IServiceDataProxy<Customer, int>``` must be passed to the constructor of BusinessServiceBase.
+
 #### Concurrency Handling 
 
 [Concurrency](https://en.wikipedia.org/wiki/Concurrency_control) handling ensures that updates to a data store don't clobber changes made by other users.  BusinessServiceBase supports concurrency handling via a first-write-wins scenario.
@@ -10,6 +27,6 @@ Concurrency handling can be easily achieved by [creating a concrete implementati
 
 BusinessServiceBase overrides [ServiceBase.Update](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L455) and [ServiceBase.UpdateAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L495) providing it's own implementations [here](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs#L46) and [here](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs#L75), respectively.  These methods check whether the supplied DTO implements the IVersionContainer interface.  If it does, they compare the [```Version```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/IVersionContainer.cs#L11) value against the value that is currently in the data store.  In the event that the versions are different, BusinessServiceBase throws a [ConcurrencyException](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/Exception/ConcurrencyException.cs), otherwise it allows execution flow to continue.
 
-It is important to note that the [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) that is injected into an instance of the BusinessServiceBase must handle the updating and retrieval of the ```Version``` property for concurrency to work properly.
+It is important to note that the [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) that is injected into an instance of the BusinessServiceBase must handle the updating and retrieval of the DTO.```Version``` property for concurrency to work properly.
 
 In addition, it offers opinions about how updates against [data proxies]() should be handled and assumes that certain [business rules]() should be associated with varying [service commands]().
