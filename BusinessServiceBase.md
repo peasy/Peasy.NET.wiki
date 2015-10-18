@@ -42,7 +42,7 @@ BusinessServiceBase overrides [ServiceBase.Update](https://github.com/ahanusa/Pe
 Here's an example of a DTO with the ```Editable``` attribute applied:
 
 ```c#
-public class InventoryItem : DomainBase, IVersionContainer
+public class InventoryItem : IDomainObject<long>, IVersionContainer
 {
     public long InventoryItemID { get; set; }
 
@@ -65,3 +65,5 @@ public class InventoryItem : DomainBase, IVersionContainer
     }
 }
 ```
+
+In this example, the ```Version``` property is applied with the ```Editable``` attribute to prevent clients from updating it.
