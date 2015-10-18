@@ -74,4 +74,46 @@ In most databases, foreign key values cannot be zero due to foreign key constrai
 
 Without pointing fingers, there are many control toolkits out there that often don't do so well with null values.  These controls often times like to set null values to _0_.  When these modified DTOs reach your execution pipeline and it's time to persist the DTO in the data store, you only have foreign key exceptions to look forward to.
 
-To prevent this from happening, you can apply your nullable foreign key properties on your DTOs with the [PeasyForeignKeyAttribute](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/Attributes/PeasyForeignKeyAttribute.cs).  Applying this attribute to your nullable properties on your DTOs will ensure that they are always reverted to a nullable value should they contain a _0_ value.
+To prevent this from happening, you can apply your nullable foreign key properties on your DTOs with the [PeasyForeignKeyAttribute](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/Attributes/PeasyForeignKeyAttribute.cs).  Applying this attribute to your nullable foreign key properties on your DTOs will ensure that they are always reverted to a _null_ value should they contain a _0_ value.
+
+Here is an example:
+
+```c#
+public class OrderItem : IDomainObject<long>
+{
+    public long OrderItemID { get; set; }
+
+    [PeasyForeignKey, PeasyRequired]
+    public long? OrderID { get; set; }
+
+    [PeasyForeignKey, PeasyRequired, Editable(false)]
+    public long? ProductID { get; set; }
+
+    [Range(1, double.MaxValue, ErrorMessage = "Quantity must be greater than 0")]
+    public decimal Quantity { get; set; }
+
+    public decimal Amount { get; set; }
+
+    public decimal Price { get; set; }
+
+    [Editable(false)]
+    public DateTime? BackorderedDate { get; set; }
+
+    [Editable(false)]
+    public DateTime? ShippedDate { get; set; }
+
+    [Editable(false)]
+    public DateTime? SubmittedDate { get; set; }
+    
+    [Editable(false)]
+    public long OrderStatusID { get; set; }
+
+    public override long ID
+    {
+        get { return OrderItemID; }
+        set { OrderItemID = value; }
+    }
+}
+```
+
+In this example, the nullable foreign key properties ```OrderID``` and ```ProductID``` are applied with PeasyForeignKey Attribute, and will therefore be set to ```null``` in the event that they contain ```0``` during an update.
