@@ -68,7 +68,7 @@ public class InventoryItem : IDomainObject<long>, IVersionContainer
 
 In this example, the ```Version``` property is applied with the ```Editable``` attribute to prevent clients from updating it.
 
-### Reverting nullable foreign key properties from 0 to NULL
+### Reverting nullable foreign key properties from _0_ to NULL
 
 In most databases, foreign key values cannot be zero due to foreign key constraints.  Because you sometimes can't control what the clients does to your [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) when it is in its their possession, its often a good idea to assume that clients will modify certain values your DTO with bad data unintentionally.
 
