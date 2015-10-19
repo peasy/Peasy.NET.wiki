@@ -29,8 +29,6 @@ BusinessServiceBase overrides [ServiceBase.Update](https://github.com/ahanusa/Pe
 
 It is important to note that the [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) that is injected into an instance of the BusinessServiceBase must handle the updating and retrieval of the DTO.```Version``` property for concurrency to work properly.
 
-### Conditional execution based on latency status
-
 ### Opt-out field update support
 
 When your service classes expose [DTOs](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)), they might be revealing a lot of data that shouldn't necessarily be updatable.  Take time stamp fields like created and updated dates for example.  These are fields that while potentially useful to clients, shouldn't necessarily be updatable by clients.  Statuses are another good example, as you probably don't want clients changing these values, but rather your own business logic in the form of a workflow or similar.
