@@ -1,6 +1,6 @@
 [ITransactionContext](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs) is the actor within the peasy framework that helps with [transactional support](https://en.wikipedia.org/wiki/Database_transaction) and [fault tolerance](https://en.wikipedia.org/wiki/Fault_tolerance).
 
-Many times you will create a [command](https://github.com/ahanusa/Peasy.NET/wiki/Command) that orchestrates updates against multiple [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy).  Further, you will need a workflow such as this to execute atomically, either succeeding or failing as a whole.  By providing an implementation of ITransactionContext, you can execute an atomic block of code within a transaction.  Also, because ITransactionContext is an abstraction, you can more easily test your code by injecting fake or mock transactional contexts within your [services] or [commands] in your unit tests.
+Many times you will create a [command](https://github.com/ahanusa/Peasy.NET/wiki/Command) that orchestrates updates against multiple [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy).  Further, you will need a workflow such as this to execute atomically, either succeeding or failing as a whole.  By providing an implementation of ITransactionContext, you can execute an atomic block of code within a transaction.  Also, because ITransactionContext is an abstraction, you can more easily test your code by injecting fake or mock transactional contexts within your commands in your unit tests.
 
 ### Public methods
 
@@ -36,10 +36,10 @@ protected override OrderItem OnExecute()
 
 In this example, we are synchronously decrementing the quantity on hand for a product in our data store.  Immediately following, we update the state of the order item based on the success or failure of the inventory change.  Regardless of this outcome, we need both data store updates to succeed or fail atomically, and executing it within our ITransactionContext.Execute method ensures this.
 
-The .NET Framework offers transactional support against many databases and message queues via TransactionScope. However, many times you will use data proxies that don't communicate directly against a database, such as a data proxy that interacts with web services (HTTP, SOAP, etc.), and TransactionScope won't help you here.
+The .NET Framework offers transactional support against many databases and message queues via [TransactionScope](https://msdn.microsoft.com/en-us/library/system.transactions.transactionscope(v=vs.110).aspx).  However, many times you will use data proxies that don't communicate directly against a database, such as a data proxy that interacts with web services (HTTP, SOAP, etc.), and TransactionScope won't help you here.
 
 While not a trivial task, you can create a concrete implementation of ITransactionContext that handles transactional support.  For example, if you wanted to take on the daunting task of adding transactional support against web services, you could write code to help facilitate rollback functionality.
 
 ### Sample implementation of ITransactionContext
 
-[Here](https://github.com/ahanusa/Peasy.NET/blob/master/Orders.com.WPF/DTCTransactionContext.cs) is a sample implementation of ITransactionContext that consumes the .NET [TransactionContext].
+[Here](https://github.com/ahanusa/Peasy.NET/blob/master/Orders.com.WPF/DTCTransactionContext.cs) is a sample implementation of ITransactionContext that consumes the .NET [TransactionScope](https://msdn.microsoft.com/en-us/library/system.transactions.transactionscope(v=vs.110).aspx).
