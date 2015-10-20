@@ -14,7 +14,7 @@ Here are the concerns that Peasy was designed to address:
 - [Concurrency](https://github.com/ahanusa/Peasy.NET/wiki/Concurrency)
 - [Swappable](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#swappable-data-proxies) [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy)
 - Async support
-- Multiple client support
+- [Multiple client support](https://github.com/ahanusa/Peasy.NET/wiki/Multiple-client-support)
 - [Multiple deployment scenario support](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#multiple-deployment-scenarios)
 - Fault tolerance
 - Easy testability
