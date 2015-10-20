@@ -6,6 +6,18 @@ The .NET Framework offers transactional support against many databases via [Tran
 
 While you can create your own transactional support for data proxies that interact with web services via a custom implementation of [ITransactionContext](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext), doing so is no trivial task. IServiceDataProxy implements [ITransactionSupportStatusProvider](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionSupportStatusProvider.cs), which exposes the  ```SupportsTransactions``` property.  This property is meant to allow consumers of your data proxy to make determinations whether or not to invoke data proxy methods within a transactional context based on whether or not your proxy supports transactions.
 
-For those who don't wish to implement custom transactional handling via a custom implementation of ITransactionContext, simply returning ```false`` from the ```SupportsTransactions``` property can be an easy alternative.
+For those who don't wish to implement custom transactional handling via a custom implementation of ITransactionContext, simply returning ```false``` from the ```SupportsTransactions``` property can be an easy alternative.
 
 ### Latency support status
+
+Sometimes your data proxies might converse with web services (HTTP, SOAP, etc.) which can provide a high degree of latency.  Knowing whether you are dealing with a latent [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) can save you from making unnecessary calls against that data source.
+
+IServiceDataProxy implements [ILatencyProneStatusProvider](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ILatencyProneStatusProvider.cs), which exposes the  ```IsLatencyProne``` property.  This property is meant to allow consumers of your data proxy to make determinations whether or not to take certain actions based on whether the data proxy is prone to higher latency.
+
+For example, assume that your enterprise application is composed of windows clients ([WPF]()) that consume web services ([Web API]()).  Further assume that your windows clients and web services both consume your middle tier, as they should.  Because both clients consume your middle tier, they can be configured to run with different proxy implementations.
+
+Now assume that your WPF clients have been configured to be injected with data proxies that communicate with your web services.  Further assume that your web services have been configured to be injected with data proxies that communicate directly with a database.
+
+In this scenario, we have a potentially latent data proxy (consumed by WPF clients, ```IServiceDataProxy.IsLatencyProne == true```) and a far less latent data proxy (consumed by Web API client, ```IServiceDataProxy.IsLatencyProne == false```).  Because each proxy that implements IServiceDataProxy exposes ```IsLatencyProne```, your code can make determinations whether to perform needlessly _chatty_ communications with their configured data store.
+
+For example, suppose that one of your ServiceBase.InsertCommand methods is configured to run a few expensive business rules that require many calls to a data store.  Checking the status of ```IsLatencyProne``` can help to avoid these potentially expense rule invocations by off putting them and allowing the client configured with the less latent data proxy to handle them.
