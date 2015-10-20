@@ -214,7 +214,7 @@ Because [service classes]() rely on IDataProxy for data store abstraction, intro
 
 #### Multiple deployment scenarios 
 
-Because data proxies are _swappable_, you are able to easily move data storage around without having to refactor your code.  Let's take a scenario where an organization has deployed a [WPF]() application that directly communicates with a database.  As time passes, the organization receives third party pressure to expose the database to the outside world via web services (HTTP, SOAP, etc.).  
+Because data proxies are _swappable_, you are able to reconfigure data storage without having to refactor your code.  Let's take a scenario where an organization has deployed a [WPF]() application that directly communicates with a database.  As time passes, the organization receives third party pressure to expose the database to the outside world via web services (HTTP, SOAP, etc.).  
 
 After the web services are created, it is decided that the WPF application should [_dogfood_](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) the web services and no longer communicate directly with the database.  Consuming [service classes]() that abstract data stores via IDataProxy would easily allow swapping out the database implementation data proxies with proxies that communicate with the web services.
 
