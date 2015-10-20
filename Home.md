@@ -11,7 +11,7 @@ There are few middle tier .NET frameworks in existence, and the ones that exist 
 Here are the concerns that Peasy was designed to address:
 
 - Easy to use [validation](https://github.com/ahanusa/Peasy.NET/wiki/Validation-Rules)/[business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) engine
-- Thread safety
+- [Thread safety](https://github.com/ahanusa/Peasy.NET/wiki/Thread-Safety)
 - [Scalability](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#scalability)
 - [Concurrency](https://github.com/ahanusa/Peasy.NET/wiki/Concurrency)
 - [Swappable](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#swappable-data-proxies) [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy)
