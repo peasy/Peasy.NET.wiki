@@ -10,7 +10,7 @@ Overloaded method that accepts an [```Action```](https://msdn.microsoft.com/en-u
 
 ### ExecuteAsync
 
-Overloaded method that accepts an [```Action```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Func```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be asynchronously executed within a transaction.  Based on the supplied argument, Execute will return [```Task```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L13) or a [```Task<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L14).
+Overloaded method that accepts a [```Task<Action>```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Task<Func>```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be asynchronously executed within a transaction.  Based on the supplied argument, Execute will return [```Task```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L13) or a [```Task<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L14).
 
 Here's a sample of ITransaction in action:
 
