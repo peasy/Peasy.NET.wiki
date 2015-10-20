@@ -12,7 +12,7 @@ For those who don't wish to implement custom transactional handling via a custom
 
 Sometimes your data proxies might converse with web services (HTTP, SOAP, etc.) which can provide a high degree of latency.  Knowing whether you are dealing with a high latency [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) can save you from making unnecessary calls against that data source.
 
-IServiceDataProxy implements [ILatencyProneStatusProvider](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ILatencyProneStatusProvider.cs), which exposes the  ```IsLatencyProne``` property.  This property is meant to allow consumers of your data proxy to make determinations whether or not to take certain actions based on whether the data proxy is prone to higher latency.
+IServiceDataProxy implements [ILatencyProneStatusProvider](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ILatencyProneStatusProvider.cs), which exposes the  ```IsLatencyProne``` property.  This property is meant to help consumers of your data proxy make determinations about taking certain actions based on its latency status.
 
 For example, assume that your enterprise application is composed of windows clients ([WPF](https://msdn.microsoft.com/en-us/library/ms754130(v=vs.110).aspx)) that consume web services ([Web API](http://www.asp.net/web-api)).  Further assume that your windows clients and web services both consume your middle tier, as they should.  Because both clients consume your middle tier, they can be configured to run with different proxy implementations.
 
