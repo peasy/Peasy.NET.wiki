@@ -1,4 +1,4 @@
-[IServiceDataProxy](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/IServiceDataProxy.cs) is an interface that implements [IDataProxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) and provides statuses that allow a proxy consumer to determine whether the proxy is prone to [latency](https://en.wikipedia.org/wiki/Latency_(engineering)) issues as well as determining whether a proxy provides [transactional](https://en.wikipedia.org/wiki/Database_transaction) support.
+[IServiceDataProxy](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/IServiceDataProxy.cs) is an interface that implements [IDataProxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) and provides statuses that allow a [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) consumer to determine whether the proxy is prone to [latency](https://en.wikipedia.org/wiki/Latency_(engineering)) issues as well as determining whether a proxy provides [transactional](https://en.wikipedia.org/wiki/Database_transaction) support.
 
 ### Transaction support status
 
