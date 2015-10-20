@@ -34,6 +34,12 @@ protected override OrderItem OnExecute()
 }
 ```
 
+In this example, we are synchronously decrementing the quantity on hand for a product in our data store.  Immediately following, we update the state of the order item based on the success or failure of the inventory change.  Regardless of this outcome, we need both data store updates to succeed or fail atomically, and executing it within our ITransactionContext.Execute method ensures this.
+
 The .NET Framework offers transactional support against many databases and message queues via TransactionScope. However, many times you will use data proxies that don't communicate directly against a database, such as a data proxy that interacts with web services (HTTP, SOAP, etc.), and TransactionScope won't help you here.
 
-While not a trivial task, you can create a concrete implementation of ITransactionContext that handles transactional support
+While not a trivial task, you can create a concrete implementation of ITransactionContext that handles transactional support.  For example, if you wanted to take on the daunting task of adding transactional support against web services, you could write code to help facilitate rollback functionality.
+
+### Sample implementation of ITransactionContext
+
+[Here](https://github.com/ahanusa/Peasy.NET/blob/master/Orders.com.WPF/DTCTransactionContext.cs) is a sample implementation of ITransactionContext that consumes the .NET [TransactionContext].
