@@ -4,7 +4,7 @@ A command can be executed [synchronously](https://github.com/ahanusa/Peasy.NET/w
 
 * [Public methods](https://github.com/ahanusa/Peasy.NET/wiki/command#public-methods)
 * [Command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/command#command-execution-pipeline)
-* [Creating a command derived from Command](https://github.com/ahanusa/Peasy.NET/wiki/command#Creating-a-command-derived-from-Command)
+* [Creating a command derived from Command](https://github.com/ahanusa/Peasy.NET/wiki/command#creating-a-command-derived-from-command)
 
 ### Public methods
 
