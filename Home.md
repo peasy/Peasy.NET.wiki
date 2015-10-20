@@ -16,7 +16,7 @@ Here are the concerns that Peasy was designed to address:
 - Async support
 - [Multiple client support](https://github.com/ahanusa/Peasy.NET/wiki/Multiple-client-support)
 - [Multiple deployment scenario support](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#multiple-deployment-scenarios)
-- Fault tolerance
+- [Transactional support and fault tolerance](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext)
 - Easy testability
 
 ### The simplest possible example
