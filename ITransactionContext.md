@@ -6,9 +6,9 @@ The .NET Framework offers transactional support against many databases and messa
 
 While not a trivial task, you can create a concrete implementation of ITransactionContext that handles transactional support.  For example, if you wanted to take on the daunting task of adding transactional support against web services, you could write code to help facilitate rollback functionality.
 
-* [Public methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods)
-* [Sample consumption scenario](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#sample-consumption-scenario)
-* [Sample implementation](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#creating-a-business-service)
+* [Public methods](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext#public-methods)
+* [Sample consumption scenario](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext#sample-consumption-scenario)
+* [Sample implementation](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext#sample-implementation-of-itransactioncontext)
 
 ### Public methods
 
@@ -20,7 +20,7 @@ Overloaded method that accepts an [```Action```](https://msdn.microsoft.com/en-u
 
 Overloaded method that accepts a [```Task<Action>```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Task<Func>```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be asynchronously executed within a transaction.  Based on the supplied argument, Execute will return [```Task```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L13) or a [```Task<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L14).
 
-Here's a sample of ITransaction in action:
+### Sample consumption scenario
 
 ```c#
 
