@@ -20,12 +20,12 @@ Here's a sample DTO with validation attributes applied:
 
 In this example, any Customer DTO passed to the [InsertCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#insertcommand) or [UpdateCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand) methods of a [service class](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) will pass validation only if the value for Customer.Name is supplied and the length is less than or equal to 20 characters.  
 
-Unfortunately in the above example, not supplying Name with a value will still allow validation to pass, even though it is applied with the [Required](https://msdn.microsoft.com/en-us/library/vstudio/system.componentmodel.dataannotations.requiredattribute(v=vs.100).aspx) attribute.  This is due to a limitation of the Required Attribute itself.  Validation will also pass when the Required attribute is applied to non-generic numeric properties (Int, Decimal, etc.) and DateTime properties whose values are not set.  
+Unfortunately in the above example, not supplying Name with a value will still allow validation to pass, even though it is applied with the [Required](https://msdn.microsoft.com/en-us/library/vstudio/system.componentmodel.dataannotations.requiredattribute(v=vs.100).aspx) attribute.  This is due to a limitation of the Required Attribute itself.  Validation will also pass when the Required attribute is applied to non-generic numeric properties (Int, Decimal, etc.) and DateTime properties whose values are not set.   To address this limitation, Peasy offers the [PeasyRequiredAttribute]().  
 
-# Peasy Validation Attributes
+### Peasy Validation Attributes
 
 #### [PeasyRequiredAttribute](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/Attributes/PeasyRequiredAttribute.cs)
-To address the limitation of the [Required](https://msdn.microsoft.com/en-us/library/vstudio/system.componentmodel.dataannotations.requiredattribute(v=vs.100).aspx) attribute, Peasy offers the [PeasyRequiredAttribute](). Peasy offers the PeasyRequiredAttribute which when applied to string, DateTime, and non-generic numeric properties (Int, Decimal, etc.), validation will fail when these values are not set.
+Peasy offers the PeasyRequiredAttribute which when applied to string, DateTime, and non-generic numeric properties (Int, Decimal, etc.), validation will fail when these values are not set.
 
 Here's an example:
 
