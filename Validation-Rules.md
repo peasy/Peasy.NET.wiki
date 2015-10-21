@@ -24,7 +24,8 @@ Unfortunately in the above example, not supplying Name with a value will still a
 
 # Peasy Validation Attributes
 
-To address the limitation of the [Required](https://msdn.microsoft.com/en-us/library/vstudio/system.componentmodel.dataannotations.requiredattribute(v=vs.100).aspx) attribute, Peasy offers the [PeasyRequiredAttribute](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/Attributes/PeasyRequiredAttribute.cs). Peasy offers the PeasyRequiredAttribute which when applied to string, DateTime, and non-generic numeric properties (Int, Decimal, etc.), validation will fail when these values are not set.
+#### [PeasyRequiredAttribute](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/Attributes/PeasyRequiredAttribute.cs)
+To address the limitation of the [Required](https://msdn.microsoft.com/en-us/library/vstudio/system.componentmodel.dataannotations.requiredattribute(v=vs.100).aspx) attribute, Peasy offers the [PeasyRequiredAttribute](). Peasy offers the PeasyRequiredAttribute which when applied to string, DateTime, and non-generic numeric properties (Int, Decimal, etc.), validation will fail when these values are not set.
 
 Here's an example:
 
