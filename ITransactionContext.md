@@ -1,6 +1,6 @@
 [ITransactionContext](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs) is the actor within the peasy framework that helps with [transactional support](https://en.wikipedia.org/wiki/Database_transaction) and [fault tolerance](https://en.wikipedia.org/wiki/Fault_tolerance).
 
-Many times you will create a [command](https://github.com/ahanusa/Peasy.NET/wiki/Command) that orchestrates updates against multiple [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy).  Further, you will need a workflow such as this to execute atomically, either succeeding or failing as a whole.  
+Many times you will create a [command](https://github.com/ahanusa/Peasy.NET/wiki/Command) that orchestrates updates against multiple [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy).  In addition, you might need a workflow such as this to execute atomically, either succeeding or failing as a whole.  
 
 By providing an implementation of ITransactionContext, you can execute an atomic block of code within a transaction.  Also, because ITransactionContext is an abstraction, you can more easily test your code by injecting fake or mock transactional contexts within your commands in your unit tests.
 
