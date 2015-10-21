@@ -1,6 +1,6 @@
 The Peasy Framework considers the data transfer object (DTO) to be the currency of exchange.  The DTO flows from a [service command method](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods) to a [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy) and back via the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/command#command-execution-pipeline).
 
-DTOs should be simple property bags and should not contain any business logic directly in the class.  Business logic should be stored in [business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules), commands, or exposed in the form of extension methods.  This promotes clarity and a clearer separation of concerns.
+DTOs should be simple property bags and should not contain any business logic directly in the class.  Business logic should be stored in [business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules), [commands](https://github.com/ahanusa/Peasy.NET/wiki/Command), or exposed in the form of extension methods.  This promotes clarity and a clearer separation of concerns.
 
 Here is a sample DTO:
 ```c#
