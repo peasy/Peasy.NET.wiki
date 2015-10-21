@@ -10,7 +10,7 @@
 * File System
 * Mock data stores for testing
 
-Abstracting the data store layer allows you to _swap_ data proxy implementations within your [service classes](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) to achieve scalability and testability, and to support a [multitude of deployment scenarios](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#multiple-deployment-scenarios), all while being able to have them subjected to the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline).
+Abstracting the data store layer allows you to _swap_ data proxy implementations within your [service classes](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) to deliver solutions that are scalability and testability, and to support a [multitude of deployment scenarios](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#multiple-deployment-scenarios), all while being able to have them subjected to the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline).
 
 * [Public methods](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#public-methods)
 * [Implementing IDataProxy](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#implementing-idataproxy)
