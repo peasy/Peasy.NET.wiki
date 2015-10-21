@@ -2,7 +2,7 @@
 
 Many times you will create a [command](https://github.com/ahanusa/Peasy.NET/wiki/Command) that orchestrates updates against multiple [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy).  In addition, you might need a workflow such as this to execute atomically, either succeeding or failing as a whole.  
 
-By providing an implementation of ITransactionContext, you can execute an atomic block of code within a transaction.  Also, because ITransactionContext is an abstraction, you can more easily test your code by injecting fake or mock transactional contexts within your commands in your unit tests.
+By providing an implementation of ITransactionContext, you can execute a block of code atomically within a transaction.  Also, because ITransactionContext is an abstraction, you can more easily test your code by injecting fake or mock transactional contexts within your commands in your unit tests.
 
 The .NET Framework offers transactional support against many databases and message queues via [TransactionScope](https://msdn.microsoft.com/en-us/library/system.transactions.transactionscope(v=vs.110).aspx).  However, many times you will use data proxies that don't communicate directly against a database, such as a data proxy that interacts with web services (HTTP, SOAP, etc.), and TransactionScope won't help you here.
 
