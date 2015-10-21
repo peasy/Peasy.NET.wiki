@@ -1,4 +1,4 @@
-Peasy was designed to be thread safe, so that you can safely execute many [commands] via threads without worrying about race conditions over resources.
+Peasy was designed to be thread safe, so that you can safely execute many [commands](https://github.com/ahanusa/Peasy.NET/wiki/Command) via threads without worrying about race conditions over resources.
 
 There will be many times when you want to perform many updates against a data store all at once.  For example, let's take a scenario where a user is making modifications to a grid, and modifying the underlying bound objects.  Further, assume that all updates are performed once the user clicks a _save_ button.
 
