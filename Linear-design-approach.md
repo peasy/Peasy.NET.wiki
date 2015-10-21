@@ -42,20 +42,18 @@ An exception to all of this would be an implementation of [CQRS](https://msdn.mi
 
 #### So how do we get around this design issue with peasy?
 
-When you keep your [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) designs linear, your intentions about its usage are always clear.  Therefore, it is recommended that DTOs map directly to a data store entity (database table, document, etc.).  While a DTO can map across multiple data store entities providing children collections, it is encouraged to keep a 1-1 mapping between DTO and data store entity (database table, document, etc.).  
+When you keep your [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) designs linear, your intentions about its usage are always clear.  Doing so will also help to keep your [service class](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) methods simple, as they'll focus on doing one thing.  Therefore, it is recommended that DTOs map directly to a data store entity (database table, document, etc.).  While a DTO can map across multiple data store entities providing children collections, it is encouraged to keep a 1-1 mapping between DTO and data store entity (database table, document, etc.).  
 
 #### Handling parent / child scenarios 
 
-When needing to support an insert, update, or delete scenario involving data from different data store entities, it is a peasy best practice to orchestrate this logic in a custom [command]() implementation.  For example, let's take the Customer, Order, and OrderItem example.  Below are the classes without children references:
+When needing to support an insert, update, or delete scenario involving data from different data store entities, it is a peasy best practice to orchestrate this logic in a custom [command](https://github.com/ahanusa/Peasy.NET/wiki/Command) implementation.  For example, let's take the Order and OrderItem example.  Further, let's suppose that Order.Amount is a derived property, calculated based on the sum of the amount field of all of its children order items.  How do you orchestrate this within peasy?
+
+Let's take a look at an example.
+
+Here are the classes without children references:
 
 ```c#
-public class Customer
-{
-    public int ID { get; set; }
-    public string Name { get; set; }
-}
-
-public class Order
+public class Order : IDomainObject<int>
 {
     public int ID { get; set; }
     public int CustomerID { get; set; }
@@ -63,7 +61,7 @@ public class Order
     public DateTime OrderDate { get; set; }
 }
 
-public class OrderItem
+public class OrderItem : IDomainObject<int>
 {
     public int ID { get; set; }
     public int OrderID { get; set; }
@@ -71,3 +69,4 @@ public class OrderItem
     public int StatusID { get; set; }
 }
 ```
+
