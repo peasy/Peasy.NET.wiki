@@ -1,4 +1,9 @@
-[BusinessServiceBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs) is a custom implementation of [ServiceBase](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) which offers additional opinionated functionality. Here are the opinionated features that BusinessServiceBase offers:
+[BusinessServiceBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs) is a custom implementation of [ServiceBase](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) which offers additional opinionated functionality.
+
+* [Creating a business service](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#creating-a-business-service)
+* [Concurrency handling](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#concurrency-handling)
+* [Opt-out field update support](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#opt-out-field-update-support)
+* [Reverting nullable foreign key properties from _0_ to NULL](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#reverting-nullable-foreign-key-properties-from-0-to-null)
 
 #### Creating a business service
 
@@ -29,7 +34,7 @@ BusinessServiceBase overrides [ServiceBase.Update](https://github.com/ahanusa/Pe
 
 It is important to note that the [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) that is injected into an instance of the BusinessServiceBase must handle the updating and retrieval of the DTO.```Version``` property for concurrency to work properly.
 
-### Opt-out field update support
+#### Opt-out field update support
 
 When your service classes expose [DTOs](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)), they might be revealing a lot of data that shouldn't necessarily be updatable.  Take time stamp fields like created and updated dates for example.  These are fields that while potentially useful to clients, shouldn't necessarily be updatable by clients.  Statuses are another good example, as you probably don't want clients changing these values, but rather your own business logic in the form of a workflow or similar.
 
@@ -66,7 +71,7 @@ public class InventoryItem : IDomainObject<long>, IVersionContainer
 
 In this example, the ```Version``` property is applied with the ```Editable``` attribute to prevent clients from updating it.
 
-### Reverting nullable foreign key properties from _0_ to NULL
+#### Reverting nullable foreign key properties from _0_ to NULL
 
 In most databases, foreign key values cannot be zero due to foreign key constraints.  Because you sometimes can't control what the clients does to your [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) when it is in its their possession, its often a good idea to assume that clients will modify certain values your DTO with bad data unintentionally.
 
