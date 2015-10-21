@@ -1,4 +1,4 @@
-Peasy was designed to free ourselves from complications we often face in [domain-driven](https://en.wikipedia.org/wiki/Domain-driven_design) designs, and favors a more _linear_ approach to design and development.
+Peasy was designed to free ourselves from complications we often face with [domain-driven](https://en.wikipedia.org/wiki/Domain-driven_design) designs, and favors a more _linear_ approach to design and development.
 
 What do we mean by _linear_ approach?  Basically we mean keeping 1-1 mappings between DTOs and data store entities (database tables, documents, etc.) because doing so greatly simplifies insert, update, and delete logic within the peasy framework.  This can be attributed to the fact that during one of these operations, you don't have to inspect a DTO for the existence of children (the case for inserts and deletes) or the existence of dirty children (the case for updates).
 
