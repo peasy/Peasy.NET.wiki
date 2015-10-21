@@ -210,7 +210,7 @@ For example, instead of injecting data proxies that communicate directly with th
 
 Another possible solution would be to expose CRUD operations via HTTP services, and inject a data proxy into your [service class](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) that is capable of performing CRUD actions against it.  A side benefit of having clients use HTTP services is that you could gain the benefits of [HTTP Caching](http://restcookbook.com/Basics/caching/), almost for free, which provides highly efficient scalability gains.
 
-Because service classes rely on _swappable_ [IDataProxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) for data store abstraction, introducing solutions that offer scalability gains becomes almost trivial.
+Because service classes rely on [IDataProxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) for data store abstraction, introducing solutions that offer scalability gains becomes almost trivial.
 
 #### Multiple deployment scenarios 
 
