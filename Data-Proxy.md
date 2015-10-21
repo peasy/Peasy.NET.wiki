@@ -220,7 +220,7 @@ After the web services are created, it is decided that the WPF application shoul
 
 #### Testability
 
-Unit testing should be fast.  Really fast.  Databases are slow and come with a slew of issues when testing your code via automated unit tests.  This is another scenario where ```swappable``` data proxies provide great benefit.  By creating mock data proxies, you can easily inject them into your [service classes]() and focus on testing [initialization]() logic, [validation]() and [business rule]() logic, and command logic.
+Unit testing should be fast.  Really fast.  Databases are slow and come with a slew of issues when testing your code via automated unit tests.  This is another scenario where _swappable_ data proxies provide great benefit.  By creating mock data proxies, you can easily inject them into your [service classes]() and focus on testing [initialization]() logic, [validation]() and [business rule]() logic, and command logic.
 
 ### Available concrete implementations
 
