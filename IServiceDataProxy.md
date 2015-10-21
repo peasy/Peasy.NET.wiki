@@ -2,7 +2,7 @@
 
 ### Transaction support status
 
-The .NET Framework offers transactional support against many databases and message queues via [TransactionScope](https://msdn.microsoft.com/en-us/library/system.transactions.transactionscope(v=vs.110).aspx).  However, many times you will use data proxies that don't communicate directly with a database, such as a data proxy that interacts with web services (HTTP, SOAP, etc.), and TransactionScope won't help you here.
+The .NET Framework offers transactional support against many databases and message queues via [TransactionScope](https://msdn.microsoft.com/en-us/library/system.transactions.transactionscope(v=vs.110).aspx).  However, you will often use data proxies that don't communicate directly with a database, such as a data proxy that interacts with web services (HTTP, SOAP, etc.), and TransactionScope won't help you here.
 
 While you can create your own transactional support for data proxies that interact with web services via a custom implementation of [ITransactionContext](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext), doing so is no trivial task. IServiceDataProxy implements [ITransactionSupportStatusProvider](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionSupportStatusProvider.cs), which exposes the  ```SupportsTransactions``` property.  This property is meant to allow consumers of your data proxy to make determinations whether or not to invoke data proxy methods within a transactional context based on whether or not your proxy supports transactions.
 
