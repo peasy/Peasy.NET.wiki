@@ -2,9 +2,22 @@ The peasy framework supports both [synchronous](https://github.com/ahanusa/Peasy
 
 Asynchronous functionality is great if your [commands](https://github.com/ahanusa/Peasy.NET/wiki/Command) consume  [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) that truly support asynchronous operations.  For example, if you create a data proxy that consumes [Entity Framework (EF)](https://msdn.microsoft.com/en-us/data/ef.aspx) 6.0 or higher, supporting _async all the way_ is a great choice, as it supports true [asynchronous methods](https://msdn.microsoft.com/en-us/data/jj819165.aspx).  Additionally, creating a data proxy that consumes [System.Net.HttpClient](https://msdn.microsoft.com/en-us/library/system.net.http.httpclient(v=vs.118).aspx) to interact with HTTP services can also be a great choice as it also exposes true [asynchronous methods](https://msdn.microsoft.com/en-us/library/system.net.http.httpclient(v=vs.118).aspx#Anchor_4).
 
-If you are consuming a data access technology within your data proxies that don't support asynchronous methods, you might be tempted to wrap your data access invocations within a [Task](https://msdn.microsoft.com/en-us/library/system.threading.tasks.task(v=vs.110).aspx), like in the following example:
+If you are consuming a data access technology within your data proxies that don't support asynchronous methods, you might be tempted to wrap your data access invocations within a [Task](https://msdn.microsoft.com/en-us/library/system.threading.tasks.task(v=vs.110).aspx), like in the following snippet from a fictitious products data proxy implementation:
 
-In this example, we are injecting a data proxy that for argument sake, is using a data access technology that does not support asynchronous methods.  However, because we want our middle tier to support both synchronous and asynchronous operations, we simply override IDataProxy.InsertAsync, and marshal the call to IDataProxy.Insert, and wrap it in a ```Task```.
+```c#
+public Product GetByID(long id)
+{
+    var product = SomeTechnologyContext.Products.First(c => c.ID == id);
+    return Mapper.Map(product, new Product());
+}
+
+public Task<Product> GetByIDAsync(long id)
+{
+    return Task.Run(() => GetByID(id));
+}
+```
+
+In this example, we have supplied both synchronous and asynchronous implementations of the ```GetByID``` methods for our products data proxy.  For argument sake, our data proxy is using a data access technology that does not support asynchronous methods.  However, because we want our middle tier to support both synchronous and asynchronous operations, we simply override ```IDataProxy.GetByIDAsync``` and return a ```Task``` that wraps the marshaling of a call to the synchronous ```IDataProxy.GetByID```.
 
 While doing this within the [asynchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline) can appear to give you true asynchronous functionality, it might come with an unintended cost.
 
