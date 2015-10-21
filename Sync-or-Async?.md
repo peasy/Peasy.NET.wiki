@@ -17,7 +17,7 @@ public Task<Product> GetByIDAsync(long id)
 }
 ```
 
-In this example, we have supplied both synchronous and asynchronous implementations for the ```GetByID``` methods for our products data proxy.  For argument sake, our data proxy is using a data access technology that does not support asynchronous methods.  However, because we want our middle tier to support both synchronous and asynchronous operations, we simply override ```IDataProxy.GetByIDAsync``` and return a ```Task``` that wraps the marshaling of a call to the synchronous ```IDataProxy.GetByID```.
+In this example, we have supplied both synchronous and asynchronous implementations for the ```GetByID``` methods for our products data proxy.  For argument sake, our data proxy is using a data access technology that does not provide asynchronous methods.  However, because we want our middle tier to support both synchronous and asynchronous operations, we simply override ```IDataProxy.GetByIDAsync``` and return a ```Task``` that wraps the marshaling of a call to the synchronous ```IDataProxy.GetByID```.
 
 While doing this within the [asynchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline) can appear to give you true asynchronous functionality, it might come with an unintended cost.
 
