@@ -70,7 +70,7 @@ If this seems like a code smell, you are free to implement ISupportCRUD or ISupp
 
 ### Sample implementation using Entity Framework
 
-The following code sample shows what an implementation of a customer data store might look like using [Entity Framework](https://msdn.microsoft.com/en-us/data/ef.aspx) 6.0 or higher.  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example.
+The following code sample shows what an implementation of IDataProxy serving as a customer data store might look like using [Entity Framework](https://msdn.microsoft.com/en-us/data/ef.aspx) 6.0 or higher.  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example.
 
 Also note that because this example uses Entity Framework 6.0, we take advantage of the asynchronous support in the async methods.  Versions prior to 6.0 do not provide async support, therefore when using any prior version of Entity Framework, you should not provide async functionality.
 
