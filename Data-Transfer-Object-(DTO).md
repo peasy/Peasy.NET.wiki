@@ -4,12 +4,12 @@ DTOs should be simple property bags and should not contain any business logic di
 
 Here is a sample DTO:
 ```c#
-    public class Customer: Peasy.Core.IDomainObject<int>
-    {
-        public int ID { get; set; }
-        public string Name { get; set; }
-        public string City { get; set; }
-    }
+public class Customer: Peasy.Core.IDomainObject<int>
+{
+    public int ID { get; set; }
+    public string Name { get; set; }
+    public string City { get; set; }
+}
 ```
 
 Notice that the Customer DTO implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).  This interface exposes an ID field which Peasy relies on and becomes the type specified in ```TKey```.
