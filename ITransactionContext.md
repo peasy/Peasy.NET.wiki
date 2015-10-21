@@ -4,7 +4,7 @@ Many times you will create a [command](https://github.com/ahanusa/Peasy.NET/wiki
 
 By providing an implementation of ITransactionContext, you can execute a block of code atomically within a transaction.  Also, because ITransactionContext is an abstraction, you can more easily test your code by injecting fake or mock transactional contexts within your commands in your unit tests.
 
-The .NET Framework offers transactional support against many databases and message queues via [TransactionScope](https://msdn.microsoft.com/en-us/library/system.transactions.transactionscope(v=vs.110).aspx).  However, you will often use data proxies that don't communicate directly against a database, such as a data proxy that interacts with web services (HTTP, SOAP, etc.), and TransactionScope won't help you here.
+The .NET Framework offers transactional support against many databases and message queues via [TransactionScope](https://msdn.microsoft.com/en-us/library/system.transactions.transactionscope(v=vs.110).aspx).  However, you will often use data proxies that don't communicate directly with a database, such as a data proxy that interacts with web services (HTTP, SOAP, etc.), and TransactionScope won't help you here.
 
 While not a trivial task, you can create a concrete implementation of ITransactionContext that handles transactional support.  For example, if you wanted to take on the daunting task of adding transactional support against web services, you could write code to help facilitate rollback functionality.
 
