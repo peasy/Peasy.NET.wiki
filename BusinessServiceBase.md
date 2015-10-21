@@ -2,7 +2,7 @@
 
 #### Creating a business service
 
-To create a business service, you must inherit from the abstract classes [Peasy.BusinessServiceBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs).  There are 3 contractual obligations to fulfill when inheriting from this class:
+To create a business service, you must inherit from the abstract class [Peasy.BusinessServiceBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs).  There are 3 contractual obligations to fulfill when inheriting from this class:
 
 1. Create a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) - your DTO will define an ID property which will need to be specified as the ```TKey``` generic parameter.  Optionally have your DTO implement [IVersionContainer] to participate in [concurrency handling](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#concurrency-handling).
 2. Create a [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) that implements [```IServiceDataProxy<T, TKey>```](https://github.com/ahanusa/Peasy.NET/wiki/IServiceDataProxy) or by creating a data proxy that inherits from one of [these](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#available-concrete-implementations) classes.
