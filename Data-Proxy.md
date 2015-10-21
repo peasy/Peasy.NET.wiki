@@ -62,7 +62,7 @@ Accepts the id of the entity that you want deleted and asynchronously deletes it
 
 ### Implementing IDataProxy
 
-[IDataProxy](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDataProxy.cs) implements [ISupportCRUD](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs) and [ISupportCRUDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs).  When implementing IDataProxyyou must provide all of the [method](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#public-methods) signatures defined by the interface.  However, you can choose to provide an actual implementation for any or all of these methods.  
+[IDataProxy](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDataProxy.cs) implements [ISupportCRUD](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs) and [ISupportCRUDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs).  When implementing IDataProxy, you must provide all of the [method](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#public-methods) signatures defined by the interface.  However, you can choose to provide an actual implementation for any or all of these methods.  
 
 For example, you might only want to expose synchronous functionality that retrieves lookup values, but it may not make sense to provide insert, update, or delete functionality.  Further, you may want to only support synchronous behavior if your data store does not provide the means to communicate with it asynchronously.
 
