@@ -14,7 +14,7 @@ public class Customer: Peasy.Core.IDomainObject<int>
 
 Notice that the Customer DTO implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).  This interface exposes an ID field which Peasy relies on and becomes the type (```int```) specified in ```TKey```.
 
-Also note that the Customer DTO does not expose lists of children (or aggregates).  Peasy was designed to free ourselves from complications we often face in [domain-driven](https://en.wikipedia.org/wiki/Domain-driven_design) designs, and favors a more [linear approach](https://github.com/ahanusa/Peasy.NET/wiki/Linear-design-approach) to design and development.
+Also note that the Customer DTO does not expose lists of children (or aggregates).  Peasy was designed to free ourselves from complications we often face with [domain-driven](https://en.wikipedia.org/wiki/Domain-driven_design) designs, and favors a more [linear approach](https://github.com/ahanusa/Peasy.NET/wiki/Linear-design-approach) to design and development.
 
 ### What if my DTO.ID property isn't named "ID"?
 
