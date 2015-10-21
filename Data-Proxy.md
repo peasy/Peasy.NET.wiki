@@ -204,7 +204,7 @@ Because [service classes]() have a dependency upon the IDataProxy abstraction, t
 
 #### [Scalability](https://en.wikipedia.org/wiki/Scalability)
 
-In many production systems, in-process client applications such as WPF and Windows Forms are often configured to communicate directly with a database.  This configuration can lead to bottlenecks and poor performance over time as more clients are added to the environment.  Peasy allows you to easily remedy this type of situation by replacing a data proxy that communicated directly with a database with one that scales more efficiently.  
+In many production systems, in-process client applications such as WPF and Windows Forms are often configured to communicate directly with a database.  This configuration can lead to bottlenecks and poor performance over time as more clients are added to the environment.  Peasy allows you to easily remedy this type of situation by replacing a data proxy that communicates directly with a database with one that scales more efficiently.  
 
 For example, instead of injecting data proxies that communicate directly with the database, you could inject data proxies that communicate with a cache or queue.  For retrieval, the cache might return cached data, and for storage, you might update the cache or a queue and have a [windows service](https://msdn.microsoft.com/en-us/library/d56de412(v=vs.110).aspx) monitoring it for changes.  The windows service would then be responsible for data storage manipulation against a persistent data store (database, file system, etc).  
 
