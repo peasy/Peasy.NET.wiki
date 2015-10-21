@@ -4,7 +4,7 @@
 
 To create a business service, you must inherit from the abstract class [Peasy.BusinessServiceBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs).  There are 3 contractual obligations to fulfill when inheriting from this class:
 
-1. Create a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) - your DTO will define an ID property which will need to be specified as the ```TKey``` generic parameter.  Optionally have your DTO implement [IVersionContainer]() to participate in [concurrency handling](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#concurrency-handling).
+1. Create a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) - your DTO will define an ID property which will need to be specified as the ```TKey``` generic parameter.  Optionally have your DTO implement [IVersionContainer](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/IVersionContainer.cs) to participate in [concurrency handling](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#concurrency-handling).
 2. Create a [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) that implements [```IServiceDataProxy<T, TKey>```](https://github.com/ahanusa/Peasy.NET/wiki/IServiceDataProxy) or by creating a data proxy that inherits from one of [these](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#available-concrete-implementations) classes.
 3. Specify the DTO (```T```) and ID (```TKey```) as the generic type arguments, respectively, and require the data proxy as a constructor argument, passing it to the base class constructor.
 
