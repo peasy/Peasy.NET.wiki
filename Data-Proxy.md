@@ -204,13 +204,13 @@ Because [service classes]() have a dependency upon the IDataProxy abstraction, t
 
 #### [Scalability](https://en.wikipedia.org/wiki/Scalability)
 
-In many production systems, in-process client applications such as WPF and Windows Forms are often configured to communicate directly with a database.  This configuration can lead to bottlenecks and poor performance over time as more clients are added to the environment.  Peasy allows you to easily remedy this type of situation by replacing a database proxy with something that scales more easily.  
+In many production systems, in-process client applications such as WPF and Windows Forms are often configured to communicate directly with a database.  This configuration can lead to bottlenecks and poor performance over time as more clients are added to the environment.  Peasy allows you to easily remedy this type of situation by replacing a data proxy that communicated directly with a database with one that scales more efficiently.  
 
-For example, instead of injecting data proxies that communicate directly with the database, you could inject data proxies that communicate with a cache or queue.  For retrieval, the cache might return cached data, and for storage, you might update the cache or queue and have a [windows service](https://msdn.microsoft.com/en-us/library/d56de412(v=vs.110).aspx) monitoring it for changes.  The windows service would then be responsible for data storage manipulation against a persistent data store (database, file system, etc).  
+For example, instead of injecting data proxies that communicate directly with the database, you could inject data proxies that communicate with a cache or queue.  For retrieval, the cache might return cached data, and for storage, you might update the cache or a queue and have a [windows service](https://msdn.microsoft.com/en-us/library/d56de412(v=vs.110).aspx) monitoring it for changes.  The windows service would then be responsible for data storage manipulation against a persistent data store (database, file system, etc).  
 
-Another possible solution would be to expose CRUD operations via HTTP services, and injecting a data proxy into your [service class]() that is capable of performing CRUD actions against it.  A side benefit of having clients use HTTP services is that you could gain the benefits of [HTTP Caching](http://restcookbook.com/Basics/caching/), almost for free.
+Another possible solution would be to expose CRUD operations via HTTP services, and inject a data proxy into your [service class](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) that is capable of performing CRUD actions against it.  A side benefit of having clients use HTTP services is that you could gain the benefits of [HTTP Caching](http://restcookbook.com/Basics/caching/), almost for free, which provides highly efficient scalability gains.
 
-Because [service classes]() rely on IDataProxy for data store abstraction, introducing solutions that offer scalability gains becomes almost trivial.
+Because service classes rely on _swappable_ [IDataProxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) for data store abstraction, introducing solutions that offer scalability gains becomes almost trivial.
 
 #### Multiple deployment scenarios 
 
