@@ -1,4 +1,4 @@
-Peasy was designed to free ourselves from complications we often face in [domain-driven](https://en.wikipedia.org/wiki/Domain-driven_design) designs, and favors a more [_linear_ approach](https://github.com/ahanusa/Peasy.NET/wiki/Linear-design-approach) to design and development.
+Peasy was designed to free ourselves from complications we often face in [domain-driven](https://en.wikipedia.org/wiki/Domain-driven_design) designs, and favors a more _linear_ approach to design and development.
 
 It is recommended that [DTOs](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) map directly to a data store entity (database table, document, etc.).  While a DTO can map across multiple data store entities, it is encouraged to keep a 1-1 mapping between DTO and data store entity.  
 
