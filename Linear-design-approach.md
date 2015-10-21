@@ -12,6 +12,8 @@ Now let's suppose you have created a customer service, exposing an UpdateCommand
 
 While you could just ignore children during an update operation against the customers service, you are still left with a customer DTO with dangling properties that have little to no context within an update operation, which [smells]().  You could also create different Customer DTOs that expose children of different nesting levels, but then you're left with many different Customer DTO implementations that leave a developer unsure when to use which one, etc.
 
+An exception to all of this would be an implementation of [CQRS](), where nested DTOs would be fine as you would have specific handlers executing specific commands that accept specific DTOs as arguments.  While the peasy framework could easily support a CQRS implementation, we are really arguing from a more traditional CRUD style type of application.
+
 When you keep your DTOs linear, your intentions about its usage are always clear.  Therefore, it is recommended that [DTOs](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) map directly to a data store entity (database table, document, etc.).  While a DTO can map across multiple data store entities, it is encouraged to keep a 1-1 mapping between DTO and data store entity.  
 
 So how do we get around this design issue with peasy?
