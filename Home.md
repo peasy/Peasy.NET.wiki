@@ -4,9 +4,7 @@ There are few middle tier .NET frameworks in existence, and the ones that exist 
 
 [Peasy.Core](https://github.com/ahanusa/Peasy.NET/tree/master/Peasy.Core) is the core framework that offers a minimalist set of base class functionality.  You can use this framework to develop your own opinionated functionality.
 
-[Peasy](https://github.com/ahanusa/Peasy.NET/tree/master/Peasy) extends [Peasy.Core](https://github.com/ahanusa/Peasy.NET/tree/master/Peasy.Core) and offers additional opinionated functionality, such as [concurrency handling](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#concurrency-handling), [transactional support](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext), [fault tolerance](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext), and [optional field updating support](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#opt-out-field-update-support).  It was designed to save you from countless hours of design and development time.  
-
-
+[Peasy](https://github.com/ahanusa/Peasy.NET/tree/master/Peasy) extends [Peasy.Core](https://github.com/ahanusa/Peasy.NET/tree/master/Peasy.Core) and offers additional opinionated functionality, such as concurrency handling, transactional support, fault tolerance, and [optional field updating support](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#opt-out-field-update-support).  It was designed to save you from countless hours of design and development time.  
 
 Here are the concerns that Peasy was designed to address:
 
