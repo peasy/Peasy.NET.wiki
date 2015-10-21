@@ -36,7 +36,7 @@ Now let's suppose you have created a customer service, exposing an [UpdateComman
 
 While you could just ignore children during an update operation against the customers service, you are still left with a customer DTO with dangling children properties that have little to no context within an update operation, which [smells](https://en.wikipedia.org/wiki/Code_smell).  You could also create different Customer DTOs that provide different properties and expose children of different nesting levels.  However, you would then be left with many different Customer DTO implementations that leave a developer unsure when to use which one, etc.
 
-An exception to all of this would be an implementation of [CQRS](), where nested DTOs would be fine as you would have specific handlers executing specific commands that accept specific DTOs as arguments.  While the peasy framework could easily support a CQRS implementation, we are really arguing from a more traditional CRUD style type of application.
+An exception to all of this would be an implementation of [CQRS](https://msdn.microsoft.com/en-us/library/dn568103.aspx), where nested DTOs would be acceptable as you would have specific handlers executing specific commands that accept specific DTOs as arguments.  While the peasy framework could easily support a CQRS implementation, we are really arguing from a more traditional CRUD style type of application.
 
 #### So how do we get around this design issue with peasy?
 
