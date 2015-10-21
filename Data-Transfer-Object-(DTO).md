@@ -14,9 +14,9 @@ public class Customer: Peasy.Core.IDomainObject<int>
 
 Notice that the Customer DTO implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).  This interface exposes an ID field which Peasy relies on and becomes the type specified in ```TKey```.
 
-DTOs should also map directly to a data store entity (database table, document, etc.).  While a DTO can map across multiple data store entities, it is encouraged to keep a 1-1 mapping between DTO and data store entity for clarity purposes.  
-
 Also note that the Customer DTO does not expose lists of children (or aggregates).  Peasy was designed to free ourselves from complications we often face in [domain-driven](https://en.wikipedia.org/wiki/Domain-driven_design) designs, and favors a more [linear approach](https://github.com/ahanusa/Peasy.NET/wiki/Linear-design-approach) to design and development.
+
+DTOs should also map directly to a data store entity (database table, document, etc.).  While a DTO can map across multiple data store entities, it is encouraged to keep a 1-1 mapping between DTO and data store entity for clarity purposes and ease of programming.  
 
 ### What if my DTO.ID property isn't named "ID"?
 
