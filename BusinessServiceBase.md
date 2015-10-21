@@ -69,7 +69,7 @@ public class InventoryItem : IDomainObject<long>, IVersionContainer
 }
 ```
 
-In this example, the ```Version``` property is applied with the ```Editable``` attribute to prevent clients from updating it.
+In this example, the ```Version``` property is applied with the ```Editable(false)``` attribute to prevent clients from updating it.
 
 #### Reverting nullable foreign key properties from _0_ to NULL
 
