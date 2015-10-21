@@ -2,7 +2,7 @@ Peasy was designed to free ourselves from complications we often face in [domain
 
 What do we mean by _linear_ approach?  Basically we mean keeping 1-1 mappings between DTOs and data store entities (database tables, documents, etc.) because doing so greatly simplifies insert, update, and delete logic within the peasy framework.  This can be attributed to the fact that during one of these operations, you don't have to inspect a DTO for the existence of children (the case for inserts and deletes) or the existence of dirty children (the case for updates).
 
-Let's take an in-depth look at this example.  Suppose your database contains tables to represent customers, orders, and order items.  Now let's suppose that we have DTOs to represent these tables and their relations to each other by exposing a Customer DTO that exposes a list of Order DTOs, and each Order DTO exposing a list of OrderItem DTOs.  
+Let's look at this in-depth.  Suppose your database contains tables to represent customers, orders, and order items.  Now let's suppose that we have DTOs to represent these tables and their relations to each other by exposing a Customer DTO that exposes a list of Order DTOs, and each Order DTO exposing a list of OrderItem DTOs.  
 
 Here's a code sample:
 
