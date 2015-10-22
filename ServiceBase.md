@@ -41,8 +41,6 @@ else
 
 ### Public methods
 
-ServiceBase exposes five public methods:
-
 #### [GetByIDCommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L345)
 Accepts the id of the entity that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to [IDataProxy.GetByID](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#getbyid) or [IDataProxy.GetByIDAsync](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#getbyidasync).  ```GetByIDCommand``` invokes [GetBusinessRulesForGetByID](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L139) or [GetBusinessRulesForGetByIDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L147) for business rule retrieval.
 
