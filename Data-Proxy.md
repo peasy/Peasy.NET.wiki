@@ -228,3 +228,7 @@ Unit testing should be fast.  Really fast.  Databases are slow and come with a s
 This is a place holder for what will soon be a list of available concrete data store libraries and nuget packages.  These libraries will contain base class implementations that abstract communications with varying data stores (Databases, Queues, Caches, Web Services (HTTP and SOAP), Mocks, etc.) utilizing different technologies (Entity Framework, MSMQ, HTTPClient (System.Net.Http), etc.)
 
 ### No IQueryable support?
+
+Simply put, [IQueryable](https://msdn.microsoft.com/en-us/library/vstudio/system.linq.iqueryable(v=vs.110).aspx) is a difficult interface to implement.  Because data proxy implementations can come in so many [flavors](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#possible-implementations), IEnumerable methods were chosen to ease the pain of data proxy implementations.
+
+Of course you are always free to extend your data proxies and [service classes](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) to expose IQueryable methods.
