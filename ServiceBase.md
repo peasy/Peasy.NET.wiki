@@ -123,7 +123,7 @@ Also note that we have overridden [```GetBusinessRulesForInsertAsync```](LINK) a
 
 ### Wiring up multiple business rules
 
-There's really not much difference between returning one or multiple business rules.  Because the GetBusinessRulesForCRUD methods return ```IEnumerable<IRule>```, simply return rules sequentially via yield return, or construct an enumerable source of [```IRule```](LINK) (note that [```RuleBase```](LINK) implements ```IRule```) and return them all at once.
+There's really not much difference between returning one or multiple business rules.  Because the GetBusinessRulesForCRUD methods return ```IEnumerable<IRule>```, simply return rules sequentially via ```yield return```, or construct an enumerable source of [```IRule```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IRule.cs) (note that [```RuleBase```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs) implements ```IRule```) and return them all at once.
 
 Here's how that looks:
 
