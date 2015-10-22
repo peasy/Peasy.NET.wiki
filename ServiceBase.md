@@ -188,7 +188,7 @@ public class CustomerService : ServiceBase<Customer, int>
 
 ### Providing initialization logic
 
-Initialization logic can be helpful when you need to initialize a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) with required values before it is subjected to validations, or when you want to provide logging at every step a [command's](https://github.com/ahanusa/Peasy.NET/wiki/Command) execution.
+Initialization logic can be helpful when you need to initialize a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) with required values before it is subjected to validations, or when you want to provide logging at every step of a [command's](https://github.com/ahanusa/Peasy.NET/wiki/Command) execution.
 
 Within the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline), you have the opportunity to inject initialization logic that occurs before [validation](https://github.com/ahanusa/Peasy.NET/wiki/Validation-Rules) and [business](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) rules are executed.  
 
