@@ -205,7 +205,7 @@ In this example we simply override [```ServiceBase.OnInsertCommandInitialization
 
 ### Overriding default command logic
 
-By default, all [service command](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand) methods of a default implementation of ServiceBase are wired up to invoke [data proxy methods](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy).  There will be times when you need to perform extra command logic before and/or after execution occurs.  For example, you might want to perform logging before and after communication with a data proxy during the command's execution to obtain performance metrics for your application.
+By default, all service command [methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods) of a default implementation of ServiceBase are wired up to invoke [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) methods.  There will be times when you need to perform extra command logic before and/or after execution occurs.  For example, you might want to perform logging before and after communication with a data proxy during the command's execution to obtain performance metrics for your application.
 
 Here is an example that allows you to achieve this behavior:
 
