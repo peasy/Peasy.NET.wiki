@@ -33,7 +33,7 @@ var executionResult = await service.InsertCommand(customer).ExecuteAsync();
 if (executionResult.Success)
 {
    customer = executionResult.Value;
-   Debug.WriteLine(customer.ID.ToString();
+   Debug.WriteLine(customer.ID.ToString());
 }
 else
    Debug.WriteLine(String.Join(",", executionResult.Errors.Select(e => e.ErrorMessage)));
