@@ -237,7 +237,7 @@ else
         Debug.WriteLine(error);
 }
 ```
-# Where's the async support??
+### Where's the async support??
 
 Async support exists, we just need to wire up a few things to ensure that our code is subjected to the [asynchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline).
 
