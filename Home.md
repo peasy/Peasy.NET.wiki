@@ -308,6 +308,6 @@ public async Task SaveDataAsync()
 
 ### A full implementation
 
-A full implementation of a middle tier built with peasy and a sample WPF client can be found in the Github repo [here].  You can clone the repo or download the entire project as a [zip](https://github.com/ahanusa/Peasy.NET/archive/master.zip).
+A full implementation of a middle tier built with peasy and a sample WPF client can be found in the Github repo [here](https://github.com/ahanusa/Peasy.NET).  You can clone the repo or download the entire project as a [zip](https://github.com/ahanusa/Peasy.NET/archive/master.zip).
 
 Once downloaded, open Peasy.sln with Visual Studio, set the WPF project as the start up project and run.
