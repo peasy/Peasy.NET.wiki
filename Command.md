@@ -10,11 +10,11 @@ A command can be executed [synchronously](https://github.com/ahanusa/Peasy.NET/w
 
 #### [Execute](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L16)
 
-Synchronously executes initialization logic, validation and business rules, and the data proxy, along with any other required logic.
+Synchronously executes [initialization logic](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [validation](https://github.com/ahanusa/Peasy.NET/wiki/Validation-Rules)/[business](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) rule execution, and command logic ([data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.).
 
 #### [ExecuteAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L32)
 
-Asynchronously executes initialization logic, validation and business rules, and the data proxy, along with any other required logic.
+Asynchronously executes [initialization logic](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [validation](https://github.com/ahanusa/Peasy.NET/wiki/Validation-Rules)/[business](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) rule execution, and command logic ([data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.).
 
 ### Command execution pipeline
 
@@ -24,7 +24,7 @@ This execution can occur synchronously or asynchronously.  Viewing the sequences
 
 ### Creating a command derived from Command
 
-The easiest way to create a custom command is to inherit from [```Peasy.Core.Command```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L11) or [```Peasy.Core.Command<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L82).   Inheriting from ```Peasy.Core.Command``` returns ```void``` on synchronous execution and ```Task``` on asynchronous execution.  Inheriting from ```Peasy.Core.Command<T>``` returns the object specified by ```T``` on synchronous execution and the object wrapped in a ```Task``` on asynchronous execution.
+The easiest way to create a custom command is to inherit from [```Peasy.Core.Command```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L11) or [```Peasy.Core.Command<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L82).   Inheriting from ```Peasy.Core.Command``` returns ```void``` on synchronous execution and ```Task``` (via [ExecutionResult]()) on asynchronous execution.  Inheriting from ```Peasy.Core.Command<T>``` returns the object specified by ```T``` on synchronous execution and the object wrapped in a ```Task``` on asynchronous execution (via [ExecutionResult()).
 
 Next decide whether you want to support synchronous behavior, asynchronous behavior, or [both](https://github.com/ahanusa/Peasy.NET/wiki/Sync-or-Async%3F).  For each [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline), there is 1 contractual and 1 optional obligation that must be made when inheriting from Command:
 
