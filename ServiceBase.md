@@ -278,7 +278,7 @@ One final note is that we have wired up business rule methods for the submit com
 
 ### Exposing a service command method that returns a custom ICommand implementation
 
-While you can always return a [```ServiceCommand```](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand) instance your service methods, sometimes you might want a command class that encapsulates the orchestration of objects, that are subjected to [cross-cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern), such as logging, caching, and transactional support.  In this case, you can [create a custom command](https://github.com/ahanusa/Peasy.NET/wiki/command#creating-a-command-derived-from-command) and return it from your new service command method.
+While you can always return a [```ServiceCommand```](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand) instance your service methods, sometimes you might want a command class that encapsulates the orchestration of objects that are subjected to [cross-cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern), such as logging, caching, and transactional support.  In this case, you can [create a custom command](https://github.com/ahanusa/Peasy.NET/wiki/command#creating-a-command-derived-from-command) and return it from your new service command method.
 
 Here’s an example:
 
@@ -290,7 +290,7 @@ public ICommand<OrderItem> ShipCommand(long orderItemID)
 }
 ```
 
-In this example, we are simply returning [```ShipOrderItemCommand```]() from the method.  A full implementation for this command can be found [here](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand#creating-your-own-command), but it should be understood that ```ShipOrderItemCommand``` implements ```ICommand```.
+In this example, we are simply returning ```ShipOrderItemCommand``` from the method.  A full implementation for this command can be found [here](https://github.com/ahanusa/Peasy.NET/blob/master/Orders.com.BLL/Commands/ShipOrderItemCommand.cs), but it should be understood that ```ShipOrderItemCommand``` implements ```ICommand<OrderItem>```.
 
 ### ExecutionContext
 
