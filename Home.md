@@ -21,7 +21,9 @@ Here are the concerns that Peasy was designed to address:
 
 ### The simplest possible example
 
-First create a [domain object (DTO)](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs):
+Start by creating a solution with a class library project.  Then install the [peasy nuget package](https://www.nuget.org/packages/Peasy/) or clone the [repo](https://github.com/ahanusa/Peasy.NET). 
+
+Next create a [domain object (DTO)](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs):
 ```c#
 public class Person : Peasy.Core.IDomainObject<int>
 {
