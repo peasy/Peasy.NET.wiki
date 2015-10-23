@@ -13,11 +13,11 @@ Here are the concerns that Peasy was designed to address:
 - [Scalability](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#scalability)
 - [Concurrency](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#concurrency-handling)
 - [Swappable](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#swappable-data-proxies) [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy)
-- Async support
+- [Async support](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline)
 - [Multiple client support](https://github.com/ahanusa/Peasy.NET/wiki/Multiple-client-support)
 - [Multiple deployment scenario support](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#multiple-deployment-scenarios)
 - [Transactional support and fault tolerance](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext)
-- Easy testability
+- [Easy testability](https://github.com/ahanusa/Peasy.NET/wiki/Testing)
 
 ### The simplest possible example
 
