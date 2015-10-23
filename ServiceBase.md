@@ -231,7 +231,7 @@ In this example we override [```ServiceBase.Insert```](https://github.com/ahanus
 
 ### Exposing new service command methods
 
-There will be cases when you will want to create new command methods in addition to the [default command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a GetOrdersPlacedOnCommand(DateTime date) method.  
+There will be cases when you want to create new command methods in addition to the [default command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a GetOrdersPlacedOnCommand(DateTime date) method.  
 
 There will also be times when you want to disallow updates to certain fields on a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) in [UpdateCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand), however, you still need to provide a way to update the field within a different context.  
 
