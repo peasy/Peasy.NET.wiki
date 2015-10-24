@@ -54,7 +54,7 @@ When updating an order, it is required that an order amount is set to the sum of
 
 Let's take a look at an example.
 
-Here are the DTOs without children properties:
+Keeping true to the _linear design approach_, here are the DTOs without children properties:
 
 ```c#
 public class Order : IDomainObject<int>
