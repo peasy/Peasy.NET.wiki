@@ -1,4 +1,4 @@
-Designing and developing your middle tier with peasy offers the beneficial side effect of being able to consume your code from virtually any .NET client.  These .NET clients include WPF, Windows Forms, ASP.NET MVC, ASP.NET Web API, ASP.NET Web Forms, Windows Communication Foundation (WCF), Windows Services, Windows Workflow Foundation, etc.
+Designing and developing your middle tier with peasy offers the beneficial side effect of being able to consume your code from virtually any .NET client.  These .NET clients include WPF, Windows Forms, ASP.NET MVC, ASP.NET Web API, ASP.NET Web Forms, WCF, Windows Services, Windows Workflow Foundation, etc.
 
 While there is not currently support for Windows 8 or Universal apps, support for Universal apps is on its way!
 
