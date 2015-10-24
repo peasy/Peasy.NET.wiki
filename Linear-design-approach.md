@@ -112,6 +112,6 @@ public class UpdateOrderCommand : Command
 
 The UpdateOrderCommand orchestrates the updating of the order amount field, and saving changes to the order as well as its associated order items.  To ensure that the orchestration occurs atomically, we execute the logic within a [transaction context](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext).
 
-By creating the UpdateOrderCommand, the intention of what must occur when an order is updated becomes clear.  The command reads: _when an order is updated, it is required that it's associated order items are updated along with it, and in the event that any update fails, all of the updates are rolled back_.  This type of explicitness was one of the major design goals of peasy.
+By creating the UpdateOrderCommand, the intention of what must occur when an order is updated becomes clear.  The command reads: _when an order is updated, its amount should be set to the sum of the amounts of all associated order items.  Further, it is required that it's associated order items are updated along with it, and in the event that any update fails, all of the updates are rolled back_.  This type of explicitness was one of the major design goals of peasy.
 
 Now that the UpdateOrderCommand is defined, we can [expose it via a custom service class method](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods), or use it directly by creating an instance of it.
