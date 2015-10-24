@@ -1,6 +1,6 @@
 Designing and developing your middle tier with peasy offers the beneficial side effect of being able to consume your code from virtually any .NET client.  These .NET clients include WPF, Windows Forms, ASP.NET MVC, ASP.NET Web API, ASP.NET Web Forms, WCF, Windows Services, Windows Workflow Foundation, etc.
 
-While there is not currently support for Windows 8 or Universal apps, support for Universal apps is on its way!
+While there is not currently support for Silverlight, Windows 8, or Universal apps, support for Universal apps is on its way!
 
 Because [ServiceBase](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) and [BusinessServiceBase](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase) implementations require the injection of [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy), your middle tier can live in different environments, with the only difference being data store implementations.
 
