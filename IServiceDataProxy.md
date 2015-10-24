@@ -6,7 +6,7 @@ The .NET Framework offers transactional support against many databases and messa
 
 While you can create your own transactional support for data proxies that interact with web services via a custom implementation of [ITransactionContext](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext), doing so is no trivial task. IServiceDataProxy implements [ITransactionSupportStatusProvider](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionSupportStatusProvider.cs), which exposes the  ```SupportsTransactions``` property.  This property is meant to allow consumers of your data proxy to determine whether or not to invoke data proxy methods within a transactional context based on whether or not your proxy supports transactions.
 
-For those who don't wish to implement custom transactional handling via a custom implementation of ITransactionContext, simply returning ```false``` from the ```SupportsTransactions``` property can be an easy alternative.
+For those who don't wish to implement custom transactional handling via a custom implementation of ITransactionContext, simply returning ```false``` from the ```SupportsTransactions``` property and basing decisions from it can be an easy alternative.
 
 ### Latency support status
 
