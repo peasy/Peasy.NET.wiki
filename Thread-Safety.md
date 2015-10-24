@@ -7,13 +7,21 @@ In a typical scenario, the application might loop through each object that is di
 Here's an example that illustrates this scenario:
 
 ```c#
-var ids = new int [] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
-var categories = ids.Select(id => _categoriesService.GetByIDCommand(id).Execute().Value);
-categories.ForEach(c => c.LastModifiedDatetime = DateTime.Now);
-Parallel.ForEach(categories, category =>
+var categories = new System.Collections.Concurrent.ConcurrentDictionary<long, Category>();
+var ids = new long[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+
+Parallel.ForEach(ids, id =>
 {
-    _categoriesService.UpdateCommand(category).Execute();
+    categories[id] = _categoriesService.GetByIDCommand(id).Execute().Value;
 });
+
+categories.ForEach(c => c.Value.LastModifiedDatetime = DateTime.Now);
+
+Parallel.ForEach(categories.Values, category =>
+{
+    categories[category.ID] = _categoriesService.UpdateCommand(category).Execute().Value;
+});
+
 ```
 
 In this example, we synchronously load all categories by ID that are specified in the ```ids``` array.  We then modify the ```LastModifiedDatetime``` property on each object.  Then, to speed up the updating operations, we invoke the [```UpdateCommand```](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand) method of the categories service within a [Parallel.ForEach](https://msdn.microsoft.com/en-us/library/system.threading.tasks.parallel.foreach(v=vs.110).aspx), which essentially spawns a new thread context for each update command to execute within.
