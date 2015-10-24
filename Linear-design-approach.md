@@ -42,11 +42,15 @@ An exception to all of this would be an implementation of [CQRS](https://msdn.mi
 
 #### So how do we get around this design issue with peasy?
 
-When you keep your [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) designs linear, your intentions about its usage are always clear.  Doing so will also help to keep your [service class](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) methods simple, as they'll focus on doing one thing.  Therefore, it is recommended that DTOs map directly to a data store entity (database table, document, etc.).  While a DTO can map across multiple data store entities providing children collections, it is encouraged to keep a 1-1 mapping between DTO and data store entity (database table, document, etc.).  
+When you keep your [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) designs linear, your intentions about its usage are always clear.  Doing so will also help to keep your [service class](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) methods simple, as they'll focus on doing one thing.  Therefore, it is recommended that DTOs map directly to a data store entity (database table, document, etc.).  
+
+While a DTO can map across multiple data store entities providing children collections, it is encouraged to keep a 1-1 mapping between DTO and data store entity (database table, document, etc.).  
 
 #### Handling parent / child scenarios 
 
-When needing to support an insert, update, or delete scenario involving data from different data store entities, it is a peasy best practice to orchestrate this logic in a custom [command](https://github.com/ahanusa/Peasy.NET/wiki/command#creating-a-command-derived-from-command) implementation.  For example, let's take the Order and OrderItem example.  Further, let's suppose that Order.Amount is a derived property, calculated based on the sum of the amount field of all of its children order items.  How do you orchestrate this within peasy?
+When needing to support an insert, update, or delete scenario involving data from different data store entities, it is a peasy best practice to orchestrate this logic in a custom [command](https://github.com/ahanusa/Peasy.NET/wiki/command#creating-a-command-derived-from-command) implementation.  Let's describe a scenario for what needs to happen when updating an order.  
+
+When updating an order, it is required that an order amount is set to the sum of the amount of all of its associated order items.  Further, let's assume that after setting the amount that the order and its associated order items need to be updated in a data store, succeeding or failing as a whole (atomically).  How do you orchestrate this within peasy?
 
 Let's take a look at an example.
 
