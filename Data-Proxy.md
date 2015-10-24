@@ -201,7 +201,7 @@ public class CustomerRepository : IDataProxy<Customer, int>
 
 ### Swappable Data Proxies
 
-Because [service classes]() have a dependency upon the IDataProxy abstraction, this means that data proxies can be swapped out and replaced with [different implementations](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#possible-implementations).  The ability to swap data proxies provides the following benefits:
+Because [service classes](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) have a dependency upon the IDataProxy abstraction, this means that data proxies can be swapped out and replaced with [different implementations](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#possible-implementations).  The ability to swap data proxies provides the following benefits:
 
 #### [Scalability](https://en.wikipedia.org/wiki/Scalability)
 
@@ -217,11 +217,11 @@ Because service classes rely on [IDataProxy](https://github.com/ahanusa/Peasy.NE
 
 Because data proxies are _swappable_, you are able to reconfigure data storage without having to refactor your code.  Let's take a scenario where an organization has deployed a [WPF]() application that directly communicates with a database.  As time passes, the organization receives third party pressure to expose the database to the outside world via web services (HTTP, SOAP, etc.).  
 
-After the web services are created, it is decided that the WPF application should [_dogfood_](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) the web services and no longer communicate directly with the database.  Consuming [service classes]() that abstract data stores via IDataProxy would easily allow swapping out the database implementation data proxies with proxies that communicate with the web services.
+After the web services are created, it is decided that the WPF application should [_dogfood_](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) the web services and no longer communicate directly with the database.  Consuming [service classes](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) that abstract data stores via IDataProxy would easily allow swapping out the database implementation data proxies with proxies that communicate with the web services.
 
 #### Testability
 
-Unit testing should be fast.  Really fast.  Databases are slow and come with a slew of issues when testing your code via automated unit tests.  This is another scenario where _swappable_ data proxies provide great benefit.  By creating mock data proxies, you can easily inject them into your [service classes]() and focus on testing [initialization]() logic, [validation]() and [business rule]() logic, and command logic.
+Unit testing should be fast.  Really fast.  Databases are slow and come with a slew of issues when testing your code via automated unit tests.  This is another scenario where _swappable_ data proxies provide great benefit.  By creating mock data proxies, you can easily inject them into your [service classes](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) and focus on testing [initialization]() logic, [validation]() and [business rule]() logic, and command logic.
 
 ### Available concrete implementations
 
