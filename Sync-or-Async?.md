@@ -17,9 +17,9 @@ public Task<Product> GetByIDAsync(long id)
 }
 ```
 
-In this example, we have supplied both synchronous and asynchronous implementations for the ```GetByID``` methods for our products data proxy.  For argument sake, our data proxy is using a data access technology that does not provide asynchronous methods.  However, because we want our middle tier to support both synchronous and asynchronous operations, we simply override ```IDataProxy.GetByIDAsync``` and return a ```Task``` that wraps the marshaling of a call to the synchronous ```IDataProxy.GetByID``` method.
+In this example, we have supplied both synchronous and asynchronous implementations for the ```GetByID``` methods for our products data proxy.  For argument sake, our data proxy is using a data access technology that does not provide asynchronous methods.  
 
-While doing this within the [asynchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline) can appear to give you true asynchronous functionality, it might come with an unintended cost.
+However, because we want our middle tier to support both synchronous and asynchronous operations, we simply override ```IDataProxy.GetByIDAsync``` and return a ```Task``` that wraps the marshaling of a call to the synchronous ```IDataProxy.GetByID``` method.  While doing this within the [asynchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline) can appear to give you true asynchronous functionality, it might come with an unintended cost.
 
 This is especially true within the context of an ASP.NET application (MVC, Web API, Web Forms) hosted on an IIS Server.  When an application request is received and you create Tasks to create the _illusion_ of asynchrony, precious threads from the available request pool are removed, reducing the number of available threads that your server can use to handle new requests.  There is alot of information out there regarding this topic, but [this](http://blogs.msdn.com/b/pfxteam/archive/2012/04/13/10293638.aspx) article is a particularly good learning resource.  
 
