@@ -23,6 +23,8 @@ Parallel.ForEach(categories.Values, category =>
 });
 ```
 
-In this example, we load all categories by ID that are specified in the ```ids``` array by invoking the [```GetByIDCommand```]() within the [Parallel.ForEach](https://msdn.microsoft.com/en-us/library/system.threading.tasks.parallel.foreach(v=vs.110).aspx) method for each id in the array.  This can speed up the time it takes to load all of the categories.  We then modify the ```LastModifiedDatetime``` property on each object.  Finally, to speed up the updating operations, we invoke the [```UpdateCommand```](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand) method of the categories service within the Parallel.ForEach method.
+In this example, we load all categories by ID that are specified in the ```ids``` array by invoking the commands returned by [```GetByIDCommand```](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#getbyid) within the [Parallel.ForEach](https://msdn.microsoft.com/en-us/library/system.threading.tasks.parallel.foreach(v=vs.110).aspx) method for each id in the array.  This can speed up the time it takes to load all of the categories.  
+
+We then modify the ```LastModifiedDatetime``` property on each object.  Finally, to speed up the updating operations, we invoke the commands returned by [```UpdateCommand```](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand) within the Parallel.ForEach method.
 
 In this scenario, we have exponentially (potentially) decreased the time to load and update the category objects in a completely thread-safe manner.
