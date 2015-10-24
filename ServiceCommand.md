@@ -57,5 +57,3 @@ private async Task<IEnumerable<IRule>> GetBusinessRulesForSubmitAsync(long order
 ```
 
 In this example, we create an instance of ServiceCommand, but this time we specify business rule methods in addition to our execution methods.
-
-### How do I test these methods?
