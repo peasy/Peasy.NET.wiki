@@ -46,7 +46,7 @@ When you keep your [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer
 
 #### Handling parent / child scenarios 
 
-When needing to support an insert, update, or delete scenario involving data from different data store entities, it is a peasy best practice to orchestrate this logic in a custom [command](https://github.com/ahanusa/Peasy.NET/wiki/Command) implementation.  For example, let's take the Order and OrderItem example.  Further, let's suppose that Order.Amount is a derived property, calculated based on the sum of the amount field of all of its children order items.  How do you orchestrate this within peasy?
+When needing to support an insert, update, or delete scenario involving data from different data store entities, it is a peasy best practice to orchestrate this logic in a custom [command](https://github.com/ahanusa/Peasy.NET/wiki/command#creating-a-command-derived-from-command) implementation.  For example, let's take the Order and OrderItem example.  Further, let's suppose that Order.Amount is a derived property, calculated based on the sum of the amount field of all of its children order items.  How do you orchestrate this within peasy?
 
 Let's take a look at an example.
 
