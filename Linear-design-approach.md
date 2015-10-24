@@ -70,4 +70,6 @@ public class OrderItem : IDomainObject<int>
 }
 ```
 
+Here is a custom command that orchestrates updating the order amount, and saving changes
+
 More to come ...
