@@ -72,4 +72,40 @@ public class OrderItem : IDomainObject<int>
 
 Here is a custom command that orchestrates updating the order amount, and saving changes
 
-More to come ...
+```c#
+public class UpdateOrderCommand : Command
+{
+    private OrderItemService _itemsService;
+    private Order _order;
+    private IEnumerable<OrderItem> _orderItems;
+    private OrderService _orderService;
+    private ITransactionContext _transactionContext;
+
+    public UpdateOrderCommand(Order order, 
+                              IEnumerable<OrderItem> orderItems,
+                              OrderService orderService,
+                              OrderItemService itemsService,
+                              ITransactionContext transactionContext)
+    {
+        _order = order;
+        _orderItems = orderItems;
+        _orderService = orderService;
+        _itemsService = itemsService;
+        _transactionContext = transactionContext;
+    }
+
+    protected override void OnExecute()
+    {
+        _transactionContext.Execute(() =>
+        {
+            _order.Amount = _orderItems.Sum(i => i.Amount);
+            _orderService.UpdateCommand(_order).Execute();
+            _orderItems.ForEach(i => _itemsService.UpdateCommand(i).Execute());
+        });
+    }
+}
+```
+
+The UpdateOrderCommand orchestrates the updating of the order amount field, and saving changes to the order as well as its associated order items.  To ensure that the orchestration occurs atomically, we execute the logic within a [transaction context]().
+
+By creating the UpdateOrderCommand, the intention of what must occur when an order is updated becomes clear.  The command reads: _when an order is updated, it is required that it's associated order items are updated along with it, and in the event that any update fails, all of the updates are rolled back_.
