@@ -2,7 +2,7 @@ The peasy framework supports both [synchronous](https://github.com/ahanusa/Peasy
 
 Asynchronous functionality is great if your [commands](https://github.com/ahanusa/Peasy.NET/wiki/Command) consume  [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) which consume data access technologies that truly support asynchronous operations.  For example, if you create a data proxy that consumes [Entity Framework (EF)](https://msdn.microsoft.com/en-us/data/ef.aspx) 6.0 or higher, supporting _async all the way_ is a great choice, as it supports true [asynchronous methods](https://msdn.microsoft.com/en-us/data/jj819165.aspx).  Additionally, creating a data proxy that consumes [System.Net.HttpClient](https://msdn.microsoft.com/en-us/library/system.net.http.httpclient(v=vs.118).aspx) to interact with HTTP services can also be a great choice as it also exposes true [asynchronous methods](https://msdn.microsoft.com/en-us/library/system.net.http.httpclient(v=vs.118).aspx#Anchor_4).
 
-If you are consuming a data access technologies within your data proxies that don't support asynchronous methods, you might be tempted to wrap your data access invocations within a [Task](https://msdn.microsoft.com/en-us/library/system.threading.tasks.task(v=vs.110).aspx), like in the following snippet from a fictitious products data proxy implementation:
+If you are consuming data access technologies within your data proxies that don't support asynchronous methods, you might be tempted to wrap your data access invocations within a [Task](https://msdn.microsoft.com/en-us/library/system.threading.tasks.task(v=vs.110).aspx), like in the following snippet from a fictitious products data proxy implementation:
 
 ```c#
 public Product GetByID(long id)
@@ -21,7 +21,7 @@ In this example, we have supplied both synchronous and asynchronous implementati
 
 While doing this within the [asynchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline) can appear to give you true asynchronous functionality, it might come with an unintended cost.
 
-This is especially true within the context of an ASP.NET application (MVC, Web API, Web Forms) hosted on an IIS Server.  When an application request is received and you create Tasks to thread your code, precious threads from the available request pool are removed, reducing the number of available threads that your server can use to handle new requests.  There is alot of information out there regarding this topic, but [this](http://blogs.msdn.com/b/pfxteam/archive/2012/04/13/10293638.aspx) article is a particularly good learning resource.  
+This is especially true within the context of an ASP.NET application (MVC, Web API, Web Forms) hosted on an IIS Server.  When an application request is received and you create Tasks to create the _illusion_ of asynchrony, precious threads from the available request pool are removed, reducing the number of available threads that your server can use to handle new requests.  There is alot of information out there regarding this topic, but [this](http://blogs.msdn.com/b/pfxteam/archive/2012/04/13/10293638.aspx) article is a particularly good learning resource.  
 
 To reiterate, when deciding whether or not to support both synchronous and asynchronous operations in your middle tier using peasy, it is encouraged to only support the asynchronous pipeline if you will be using data proxy implementations that truly support asynchronous operations.
 
