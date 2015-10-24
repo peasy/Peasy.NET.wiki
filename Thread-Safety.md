@@ -21,9 +21,8 @@ Parallel.ForEach(categories.Values, category =>
 {
     categories[category.ID] = _categoriesService.UpdateCommand(category).Execute().Value;
 });
-
 ```
 
-In this example, we synchronously load all categories by ID that are specified in the ```ids``` array.  We then modify the ```LastModifiedDatetime``` property on each object.  Then, to speed up the updating operations, we invoke the [```UpdateCommand```](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand) method of the categories service within a [Parallel.ForEach](https://msdn.microsoft.com/en-us/library/system.threading.tasks.parallel.foreach(v=vs.110).aspx), which essentially spawns a new thread context for each update command to execute within.
+In this example, we load all categories by ID that are specified in the ```ids``` array within the Parallel.ForEach method, which  which essentially spawns a new thread context for each _get_ command to execute within.  This can speed up the time it takes to load all of the categories.  We then modify the ```LastModifiedDatetime``` property on each object.  Finally, to speed up the updating operations, we invoke the [```UpdateCommand```](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand) method of the categories service within a [Parallel.ForEach](https://msdn.microsoft.com/en-us/library/system.threading.tasks.parallel.foreach(v=vs.110).aspx), which essentially spawns a new thread context for each update command to execute within.
 
-In this scenario, we have exponentially decreased the time to update the dirty category objects in a completely thread-safe manner.
+In this scenario, we have exponentially decreased the time to load and update the category objects in a completely thread-safe manner.
