@@ -47,4 +47,6 @@ rule.Validate().ErrorMessage.ShouldBeEmpty();
 
 ### Testing Commands
 
+Given the following command
+
 ### Testing Service Commands
