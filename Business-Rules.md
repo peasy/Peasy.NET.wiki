@@ -8,6 +8,7 @@ The Peasy Business Rules Engine is at the heart of the Peasy framework, and offe
 
 * [Creating a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule)
 * [Testing a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#testing-a-business-rule)
+* [Wiring up business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules)
 * [Passing lookup data to a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule)
 * [Chaining business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#chaining-business-rules)
 * [Executing code on failed validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-failed-validation-of-a-business-rule)
@@ -58,6 +59,10 @@ var rule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-19));
 rule.Validate().IsValid.ShouldBe(false);
 rule.Validate().ErrorMessage.ShouldBe("New users must be at least 18 years of age");
 ```
+
+### Wiring up business rules
+
+Information regarding wiring up business rules can be found [here](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules), [here](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#wiring-up-multiple-business-rules), and [here](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data).
 
 ### Passing lookup data to a business rule
 
