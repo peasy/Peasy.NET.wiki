@@ -34,11 +34,11 @@ Next decide whether you want to support synchronous behavior, asynchronous behav
 
 #### Synchronous Support:
 1. Override [```OnExecute```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L48) - this method is invoked synchronously via [```Command.Execute```](https://github.com/ahanusa/Peasy.NET/wiki/Command#execute) and conditionally invoked based on the absence of any errors returned from ```GetErrors```.
-2. Override [```GetErrors```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L68)(optional) - this method can be overridden to execute custom business rules before ```OnExecute``` is invoked.
+2. Override [```GetErrors```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L67)(optional) - this method can be overridden to execute custom business rules before ```OnExecute``` is invoked.
 
 #### Asynchronous Support:
-1. Override [```OnExecuteAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L53) - this method is invoked asynchronously via [```Command.ExecuteAsync```](https://github.com/ahanusa/Peasy.NET/wiki/Command#executeasync) and conditionally invoked based on the absence of any errors returned from ```GetErrorsAsync```.
-2. Override [```GetErrorsAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L73)(optional) - this method can be overridden to execute custom business rules before ```OnExecuteAsync``` is invoked.
+1. Override [```OnExecuteAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L52) - this method is invoked asynchronously via [```Command.ExecuteAsync```](https://github.com/ahanusa/Peasy.NET/wiki/Command#executeasync) and conditionally invoked based on the absence of any errors returned from ```GetErrorsAsync```.
+2. Override [```GetErrorsAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L72)(optional) - this method can be overridden to execute custom business rules before ```OnExecuteAsync``` is invoked.
 
 Here is a custom command that orchestrates the shipping of an order item:
 
