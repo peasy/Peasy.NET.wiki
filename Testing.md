@@ -11,7 +11,7 @@ public class CustomerAgeVerificationRule : RuleBase
 {
     private DateTime _birthDate;
 
-    CustomerAgeVerificationRule(DateTime birthDate)
+    public CustomerAgeVerificationRule(DateTime birthDate)
     {
         _birthDate = birthDate;
     }
@@ -19,7 +19,7 @@ public class CustomerAgeVerificationRule : RuleBase
     // Synchronous support
     protected override void OnValidate()
     {
-        if ((DateTime.Now.Year - _birthDate.Year) >= 18)
+        if ((DateTime.Now.Year - _birthDate.Year) < 19)
         {
             Invalidate("New users must be at least 18 years of age");
         }
@@ -36,7 +36,7 @@ public class CustomerAgeVerificationRule : RuleBase
 And testing it out...
 
 ```c#
-var rule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-19));
+var rule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-17));
 rule.Validate().IsValid.ShouldBe(false);
 rule.Validate().ErrorMessage.ShouldBe("New users must be at least 18 years of age");
 
