@@ -152,7 +152,7 @@ protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity,
 }
 ```
 
-Finally, let's look at validating a set of rules based on the success of another valid set of rules.
+Finally, let's look at validating a set of rules based on the successful validation of another set of rules.
 
 ```c#
 protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
