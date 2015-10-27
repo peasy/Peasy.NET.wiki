@@ -14,13 +14,13 @@ While not a trivial task, you can create a concrete implementation of ITransacti
 
 ### Public methods
 
-### [Execute](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L11)
+### [Execute](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L9)
 
-Overloaded method that accepts an [```Action```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Func```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be synchronously executed within a transaction.  Based on the supplied argument, Execute will return [```void```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L11) or an object of type [```T```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L12).
+Overloaded method that accepts an [```Action```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Func```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be synchronously executed within a transaction.  Based on the supplied argument, Execute will return [```void```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L9) or an object of type [```T```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L10).
 
-### [ExecuteAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L13)
+### [ExecuteAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L11)
 
-Overloaded method that accepts a [```Task<Action>```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Task<Func>```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be asynchronously executed within a transaction.  Based on the supplied argument, Execute will return [```Task```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L13) or a [```Task<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L14).
+Overloaded method that accepts a [```Task<Action>```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Task<Func>```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be asynchronously executed within a transaction.  Based on the supplied argument, Execute will return [```Task```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L11) or a [```Task<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L12).
 
 ### Sample consumption scenario
 
