@@ -43,63 +43,61 @@ Next decide whether you want to support synchronous behavior, asynchronous behav
 Here is a custom command that orchestrates the shipping of an order item:
 
 ```c#
-   public class ShipOrderItemCommand : Command<OrderItem>
+public class ShipOrderItemCommand : Command<OrderItem>
+{
+    private IOrderItemDataProxy _orderItemDataProxy;
+    private long _orderItemID;
+    private ITransactionContext _transactionContext;
+    private IInventoryItemDataProxy _inventoryDataProxy;
+
+    public ShipOrderItemCommand(long orderItemID, IOrderItemDataProxy orderItemDataProxy, IInventoryItemDataProxy inventoryDataProxy, ITransactionContext transactionContext)
     {
-        private IOrderItemDataProxy _orderItemDataProxy;
-        private InventoryItemService _inventoryService;
-        private long _orderItemID;
-        private ITransactionContext _transactionContext;
+        _orderItemID = orderItemID;
+        _orderItemDataProxy = orderItemDataProxy;
+        _inventoryDataProxy = inventoryDataProxy;
+        _transactionContext = transactionContext;
+    }
 
-        public ShipOrderItemCommand(long orderItemID, IOrderItemDataProxy orderItemDataProxy, InventoryItemService inventoryService, ITransactionContext transactionContext)
+    private OrderItem CurrentOrderItem { get; set; }
+
+    protected override OrderItem OnExecute()
+    {
+        return _transactionContext.Execute(() =>
         {
-            _orderItemID = orderItemID;
-            _orderItemDataProxy = orderItemDataProxy;
-            _inventoryService = inventoryService;
-            _transactionContext = transactionContext;
-        }
-
-        private OrderItem CurrentOrderItem { get; set; }
-
-        protected override OrderItem OnExecute()
-        {
-            return _transactionContext.Execute(() =>
+            var inventoryItem = _inventoryDataProxy.GetByProduct(CurrentOrderItem.ProductID);
+            if (inventoryItem.QuantityOnHand - CurrentOrderItem.Quantity >= 0)
             {
-                try
-                {
-                    _inventoryService.DecrementQuantityOnHandCommand(CurrentOrderItem.ProductID, CurrentOrderItem.Quantity).Execute();
-                }
-                catch (InsufficientStockAmountException)
-                {
-                    return _orderItemDataProxy.BackOrder(_orderItemID, DateTime.Now);
-                }
+                CurrentOrderItem.OrderStatus().SetShippedState();
+                CurrentOrderItem.ShippedDate = DateTime.Now;
+                inventoryItem.QuantityOnHand -= CurrentOrderItem.Quantity;
+                _inventoryDataProxy.Update(inventoryItem);
+            }
+            else
+            {
+                CurrentOrderItem.OrderStatus().SetBackorderedState();
+                CurrentOrderItem.BackorderedDate = DateTime.Now;
+            }
+            return _orderItemDataProxy.Update(CurrentOrderItem);
+        });
+    }
 
-                return _orderItemDataProxy.Ship(_orderItemID, DateTime.Now);
-            });
-        }
-      
-        public IEnumerable<IRule> GetRules()
-        {
-            yield return new CanShipOrderItemRule(CurrentOrderItem);
-        }
+    public IEnumerable<IRule> GetRules()
+    {
+        yield return new CanShipOrderItemRule(CurrentOrderItem);
+    }
 
-        public override IEnumerable<ValidationResult> GetErrors()
-        {
-            CurrentOrderItem = _orderItemDataProxy.GetByID(_orderItemID);
-
-            foreach (var error in GetRules().GetBusinessRulesResults())
-                yield return error;
-
-            foreach (var error in _inventoryService.DecrementQuantityOnHandCommand(CurrentOrderItem.ProductID, CurrentOrderItem.Quantity).GetErrors())
-                yield return error;
-        }
+    public override IEnumerable<ValidationResult> GetErrors()
+    {
+        CurrentOrderItem = _orderItemDataProxy.GetByID(_orderItemID);
+        foreach (var error in GetRules().GetValidationResults())
+            yield return error;
+    }
 }
 ```
 
 In this example, the ShipOrderItemCommand is responsible for a few things.  
 
-As part of our contractual agreement, we override the ```OnExecute``` method.  Within this method, we orchestrate decrementing inventory via the inventory service, and updating the status of the order item.  In the event that there is insufficient inventory, we set the state of the order item to _BackOrder_, otherwise we set it to _Shipped_.  Lastly, to provide some [fault tolerance](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext) around this orchestration, we subject the code to the [ITransactionContext.Execute](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext#execute) method. 
-
-Notice that we invoke either the ```orderItemDataProxy.Backorder``` or ```orderItemDataProxy.Ship``` method.  This behavior is completely optional, as we could have directly manipulated the state of the back order item, followed by an invocation of ```orderItemDataProxy.Update```.  However sometimes you might want to [prevent the updating of certain DTO](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#opt-out-field-update-support) properties, so we've circumvented this behavior by updating the status via specialized methods of the order item data proxy.
+As part of our contractual agreement, we override the ```OnExecute``` method.  Within this method, we orchestrate decrementing inventory via the inventory data proxy and updating the status of the order item.  In the event that there is insufficient inventory, we set the state of the order item to _BackOrder_, otherwise we set it to _Shipped_.  Lastly, to provide some [fault tolerance](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext) around this orchestration, we subject the code to the [ITransactionContext.Execute](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext#execute) method. 
 
 We also override the ```GetErrors``` method, and return a combined list of errors specific to the order item as well as the inventory service.
 
