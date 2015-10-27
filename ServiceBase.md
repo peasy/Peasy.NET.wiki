@@ -318,7 +318,7 @@ In this example, we have overridden [```ServiceBase.GetBusinessRulesForUpdate```
 
 There are two things to notice here.  First we retrieve an order item from our data proxy and assign to [```ExecutionContext.CurrentEntity```] (https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ExecutionContext.cs#L7) in our overridden ```GetBusinessRulesForUpdate``` method.  In addition, we retrieve the order item from the execution context in our overridden ```ServiceBase.Update``` method.  In this example, the execution context allowed us to minimize our hits to the data store by sharing state between methods in the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand#command-execution-pipeline).
 
-In addition to ```ExecutionContext.CurrentEntity```, the execution context exposes a [```Data```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ExecutionContext.cs#L7) property of type ```IDictionary<string, object>``` which allows the sharing of any kind of data between methods in the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand#command-execution-pipeline).
+In addition to ```ExecutionContext.CurrentEntity```, the execution context exposes a [```Data```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ExecutionContext.cs#L8) property of type ```IDictionary<string, object>``` which allows the sharing of any kind of data between methods in the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand#command-execution-pipeline).
 
 ### Manipulating validation and business rule execution
 
