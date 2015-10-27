@@ -26,7 +26,7 @@ public class CustomerAgeVerificationRule : RuleBase
 {
     private DateTime _birthDate;
 
-    CustomerAgeVerificationRule(DateTime birthDate)
+    public CustomerAgeVerificationRule(DateTime birthDate)
     {
         _birthDate = birthDate;
     }
@@ -34,7 +34,7 @@ public class CustomerAgeVerificationRule : RuleBase
     // Synchronous support
     protected override void OnValidate()
     {
-        if ((DateTime.Now.Year - _birthDate.Year) >= 18)
+        if ((DateTime.Now.Year - _birthDate.Year) < 10)
         {
             Invalidate("New users must be at least 18 years of age");
         }
@@ -55,7 +55,7 @@ The CustomerAgeVerificationRule simply checks that the supplied birth date is at
 Here is how we can easily test the [CustomerAgeVerificationRule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule):
 
 ```c#
-var rule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-19));
+var rule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-17));
 rule.Validate().IsValid.ShouldBe(false);
 rule.Validate().ErrorMessage.ShouldBe("New users must be at least 18 years of age");
 ```
