@@ -115,11 +115,11 @@ public class CustomerService : ServiceBase<Customer, int>
 }
 ```
 
-In the following example, we simply override the [```GetBusinessRulesForInsert```](LINK) and [```GetBusinessRulesForUpdate```](LINK) methods and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy).  
+In the following example, we simply override the [```GetBusinessRulesForInsert```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L155) and [```GetBusinessRulesForUpdate```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L171) methods and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy).  
 
 What we've essentially done is inject business rules into the [thread-safe](https://github.com/ahanusa/Peasy.NET/wiki/Thread-Safety) [service command] (https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand) [synchronous execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-synchronous-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
 
-Also note that we have overridden [```GetBusinessRulesForInsertAsync```](LINK) and [```GetBusinessRulesForUpdateAsync```](LINK).  In this example, these async methods don't acquire any data asynchronously to pass to the rules as they do [here](https://github.com/ahanusa/Peasy.NET/wiki/servicebase#wiring-up-business-rules-that-consume-data-proxy-data), however, it is important that these be wired up when you want your rules to be subjected to the [asynchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-asynchronous-pipeline).
+Also note that we have overridden [```GetBusinessRulesForInsertAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L163) and [```GetBusinessRulesForUpdateAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L179).  In this example, these async methods don't acquire any data asynchronously to pass to the rules as they do [here](https://github.com/ahanusa/Peasy.NET/wiki/servicebase#wiring-up-business-rules-that-consume-data-proxy-data), however, it is important that these be wired up when you want your rules to be subjected to the [asynchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-asynchronous-pipeline).
 
 ### Wiring up multiple business rules
 
