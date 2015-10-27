@@ -235,7 +235,7 @@ There will be cases when you want to create new command methods in addition to t
 
 There will also be times when you want to disallow updates to certain fields on a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) in [UpdateCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand), however, you still need to provide a way to update the field within a different context.  
 
-For example, let's suppose your ```OrderItem``` DTO exposes a ```Status``` field that you don't want updated via [```UpdateCommand```] for security or special auditing purposes, but you still need to allow Order Items to progress through states (Pending, Submitted, Shipped, etc.)
+For example, let's suppose your ```OrderItem``` DTO exposes a ```Status``` field that you don't want updated via ```UpdateCommand``` for security or special auditing purposes, but you still need to allow Order Items to progress through states (Pending, Submitted, Shipped, etc.)
 
 Below is how you might expose a new service command method to expose this functionality:
 
