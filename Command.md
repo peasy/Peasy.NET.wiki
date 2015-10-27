@@ -103,6 +103,8 @@ We also override the ```GetErrors``` method, and return a combined list of error
 
 Note: For brevity, the ShipOrderItemCommand supports the [synchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Synchronous-Pipeline) only.  You can see a full synchronous and asynchronous implementation of ShipOrderItemCommand [here](https://github.com/ahanusa/Peasy.NET/blob/master/Orders.com.BLL/Commands/ShipOrderItemCommand.cs).
 
+Also note that our InventoryItem DTO implements [IVersionContainer](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/IVersionContainer.cs) to support [concurrency](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#concurrency-handling) handling.  In the event that the retrieved inventory item changes between the time it was retrieved and the time in which it was updated, the data proxy will not be able to locate that item and an exception will be raised.
+
 While this example is a bit _busy_, hopefully it provides a better picture of when you'd want to create your own custom command over using the more convenient [ServiceCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand).
 
 As stated previously, Command has a very specific orchestration workflow with hooks that give you opportunities to inject logic and or business rules before actual command logic execution.  However, sometimes you may want to define your own execution workflow that provides more granular orchestration steps.  In this case, you can create a custom command that implements [Peasy.Core.ICommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ICommand.cs) directly.
