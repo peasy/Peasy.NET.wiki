@@ -152,6 +152,22 @@ protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity,
 }
 ```
 
+Finally, let's look at validating a set of rules based on the success of another valid set of rules.
+
+```c#
+protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+{
+    yield return base.GetBusinessRulesForInsert(entity, context)
+                     .IfAllValidThenValidate
+                     (
+                         new ExpensiveRule(_someDataProxy),
+                         new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)
+                     );
+}
+```
+
+In this scenario, we have overridden ```GetBusinessRulesForInsert``` and want to ensure that all of the rules defined in the base implementation are executed successfully before validating our newly defined rules.
+
 ### Executing code on failed validation of a business rule
 
 Sometimes you might want to execute some logic based on the failed validation of a business rule.
