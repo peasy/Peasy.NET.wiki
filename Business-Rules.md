@@ -18,7 +18,7 @@ The Peasy Business Rules Engine is at the heart of the Peasy framework, and offe
 
 To create a business rule, simply:
 * Create a class that inherits from [Peasy.Core.RuleBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs)
-* Override [```OnValidate```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#112) and/or [```OnValidateAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L114). Should I implement [both](https://github.com/ahanusa/Peasy.NET/wiki/Sync-or-Async%3F)?
+* Override [```OnValidate```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L112) and/or [```OnValidateAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L114). Should I implement [both](https://github.com/ahanusa/Peasy.NET/wiki/Sync-or-Async%3F)?
 * Invoke [```Invalidate```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass
 
 ```c#
