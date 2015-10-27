@@ -37,7 +37,7 @@ Next decide whether you want to support synchronous behavior, asynchronous behav
 2. Override [```GetErrors```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L67)(optional) - this method can be overridden to execute custom business rules before ```OnExecute``` is invoked.
 
 #### Asynchronous Support:
-1. Override [```OnExecuteAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L52) - this method is invoked asynchronously via [```Command.ExecuteAsync```](https://github.com/ahanusa/Peasy.NET/wiki/Command#executeasync) and conditionally invoked based on the absence of any errors returned from ```GetErrorsAsync```.
+1. Override [```OnExecuteAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L53) - this method is invoked asynchronously via [```Command.ExecuteAsync```](https://github.com/ahanusa/Peasy.NET/wiki/Command#executeasync) and conditionally invoked based on the absence of any errors returned from ```GetErrorsAsync```.
 2. Override [```GetErrorsAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L72)(optional) - this method can be overridden to execute custom business rules before ```OnExecuteAsync``` is invoked.
 
 Here is a custom command that orchestrates the shipping of an order item:
