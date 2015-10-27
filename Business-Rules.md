@@ -34,7 +34,7 @@ public class CustomerAgeVerificationRule : RuleBase
     // Synchronous support
     protected override void OnValidate()
     {
-        if ((DateTime.Now.Year - _birthDate.Year) < 10)
+        if ((DateTime.Now.Year - _birthDate.Year) < 18)
         {
             Invalidate("New users must be at least 18 years of age");
         }
