@@ -8,7 +8,7 @@
 * Cache Stores - ASP.NET & Azure caching, Redis, etc.
 * Queues - MSMQ, RabbitMQ, etc.
 * File System
-* Mock data stores for testing
+* In-memory data stores for testing
 
 Abstracting the data store layer allows you to _swap_ data proxy implementations within your [service classes](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) to deliver solutions that are scalable and testable, and to support a [multitude of deployment scenarios](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#multiple-deployment-scenarios), all while being able to have them subjected to the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline).
 
