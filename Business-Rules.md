@@ -190,6 +190,6 @@ Here's how that might look:
 ```c#
 protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
 {
-    yield return new SomeRule().IfInvalidThenExecute((rule) => _logger.LogSuccess("Your success details"));
+    yield return new SomeRule().IfValidThenExecute((rule) => _logger.LogSuccess("Your success details"));
 }
 ````
