@@ -104,7 +104,7 @@ public void Execution_deletes_order_and_associated_order_items_state_based()
 }
 ```
 
-In this example, we used state-based unit testing by consuming in-memory data proxy implementations and ensuring that they contain the correct record counts after invoking the command.
+In this example, we create a state-based unit test by consuming in-memory data proxy implementations and ensuring that they contain the correct record counts after invoking the command.
 
 #### Behavior-Based Testing Example
 
@@ -153,6 +153,6 @@ public void Execution_deletes_order_and_associated_order_items()
 }
 ```
 
-In this example, we used behavior-based unit testing by ensuring that specific methods are invoked in a specific order.
+In this example, we create a behavior-based unit test by ensuring that specific methods are invoked in a specific order.
 
 ### Testing Service Commands
