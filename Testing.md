@@ -75,7 +75,9 @@ protected override void OnExecute()
 }
 ```
 
-In this example, the deletion of an order and its associated order items are invoked within a [transaction]().  Let's take a look at how might add code coverage around this functionality.
+In this example, the deletion of an order and its associated order items are invoked within a [transaction context](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext).  
+
+Let's take a look at how might add code coverage around this functionality.  A full implementation of all of the tests for this class can be located [here](https://github.com/ahanusa/Peasy.NET/blob/master/Orders.com.BLL.Tests/Commands/DeleteOrderCommandTests.cs).
 
 #### State-Based Testing Example
 
@@ -101,5 +103,56 @@ public void Execution_deletes_order_and_associated_order_items_state_based()
     orderItemRepo.GetAll().Count().ShouldBe(1);
 }
 ```
+
+In this example, we used state-based unit testing by consuming in-memory data proxy implementations and ensuring that they contain the correct record counts after invoking the command.
+
+#### Behavior-Based Testing Example
+
+```c#
+[TestMethod]
+public void Execution_deletes_order_and_associated_order_items()
+{
+    var orders = new List<Order>()
+    {
+        new Order { ID = 1 }
+    };
+    var orderItems = new List<OrderItem>
+    {
+        new OrderItem { ID = 1, OrderID = 1, OrderStatusID = OrderStatusConstants.PENDING_STATUS },
+        new OrderItem { ID = 2, OrderID = 1, OrderStatusID = OrderStatusConstants.SUBMITTED_STATUS },
+        new OrderItem { ID = 3, OrderID = 1, OrderStatusID = OrderStatusConstants.BACK_ORDERED_STATE },
+        new OrderItem { ID = 4, OrderID = 2, OrderStatusID = OrderStatusConstants.BACK_ORDERED_STATE }
+    };
+    var deletedOrderItemIds = new List<long>();
+    var orderID = 1;
+    var orderDataProxy = new Mock<IOrderDataProxy>();
+    orderDataProxy.Setup(p => p.Delete(orderID)).Callback((long id) => orders.Remove(id));
+    var orderItemDataProxy = new Mock<IOrderItemDataProxy>();
+    orderItemDataProxy.Setup(p => p.GetByOrder(It.IsAny<long>()))
+                      .Returns((long i) => orderItems.Where(item => item.OrderID == i));
+    orderItemDataProxy.Setup(p => p.GetByID(It.IsAny<long>()))
+                      .Returns((long i) => orderItems.First(oi => oi.ID == i));
+    orderItemDataProxy.Setup(p => p.Delete(It.IsAny<long>())).Callback((long id) => deletedOrderItemIds.Add(id));
+    var command = new DeleteOrderCommand
+                      (
+                          orderID,
+                          orderDataProxy.Object,
+                          new OrderItemService
+                          (
+                              orderItemDataProxy.Object,
+                              Mock.Of<IProductDataProxy>(),
+                              Mock.Of<IInventoryItemDataProxy>(),
+                              Mock.Of<ITransactionContext>()
+                          ),
+                          new MockTransactionContext()
+                      );
+    var result = command.Execute();
+    result.Success.ShouldBe(true);
+    orders.Count().ShouldBe(0);
+    deletedOrderItemIds.ShouldBe(new long[] { 1, 2, 3 });
+}
+```
+
+In this example, we used behavior-based unit testing by ensuring that specific methods are invoked in a specific order.
 
 ### Testing Service Commands
