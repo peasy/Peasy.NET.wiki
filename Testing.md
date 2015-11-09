@@ -6,7 +6,7 @@ This document provides guidance and examples of how to test your concrete implem
 
 There is much debate around which stylistic unit tests are best, and essentially boils down to state-based vs. behavior-based unit tests.  There are pros and cons to each approach and these will not be covered in this documentation. 
 
-With regards to state-based testing, you can create an in-memory [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) project and use your concrete in-memory proxies in your unit tests.  To save you time, you can use an abstract base class located in the [Peasy.DataProxy.InMemory](https://github.com/ahanusa/Peasy.DataProxy.InMemory) project.  This class can be used by downloading and adding the class file to your project, or by installing the Nuget package.  More details can be found on the [project website](https://github.com/ahanusa/Peasy.DataProxy.InMemory).
+With regards to state-based testing, you can create an in-memory [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) project and use your concrete in-memory proxies in your unit tests.  To save you time, you can use an abstract base class located in the [Peasy.DataProxy.InMemory](https://github.com/ahanusa/Peasy.DataProxy.InMemory) project.  This class can be downloaded and added to your project, or by installed via the Nuget package.  More details can be found on the [project website](https://github.com/ahanusa/Peasy.DataProxy.InMemory).
 
 With regards to behavior-based unit testing, there are some really excellent tools in the .NET testing ecosystem, including [Moq](https://github.com/Moq/moq), [RhinoMocks](https://github.com/RhinoMocks/RhinoMocks), and [FakeItEasy](https://github.com/FakeItEasy/FakeItEasy) to name a few.
 
