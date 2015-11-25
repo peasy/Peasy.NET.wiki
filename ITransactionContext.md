@@ -48,4 +48,4 @@ In this example, we are synchronously decrementing the quantity on hand for a pr
 
 ### Sample implementation of ITransactionContext
 
-[Here](https://github.com/ahanusa/Samples/blob/master/Orders.com.WPF/DTCTransactionContext.cs) is a sample implementation of ITransactionContext that consumes the .NET [TransactionScope](https://msdn.microsoft.com/en-us/library/system.transactions.transactionscope(v=vs.110).aspx).
+[Here](https://github.com/peasy/Samples/blob/master/Orders.com.WPF/DTCTransactionContext.cs) is a sample implementation of ITransactionContext that consumes the .NET [TransactionScope](https://msdn.microsoft.com/en-us/library/system.transactions.transactionscope(v=vs.110).aspx).
