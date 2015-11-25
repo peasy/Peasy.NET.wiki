@@ -23,11 +23,9 @@ Here are the concerns that Peasy was designed to address:
 
 ### A full implementation
 
-A full implementation of a middle tier built with peasy and a sample WPF client can be found in the Github repo [here](https://github.com/ahanusa/Peasy.NET).  You can clone the repo or download the entire project as a [zip](https://github.com/ahanusa/Peasy.NET/archive/master.zip).
+A full implementation of a middle tier built with peasy and sample consumer clients (WPF, Web API, etc.) can be found in the Github repo [here](https://github.com/peasy/Samples).  You can clone the repo or download the entire project as a [zip](https://github.com/peasy/samples/archive/master.zip).
 
-Once downloaded, open Peasy.sln with Visual Studio, set the WPF project as the start up project and run.
-
-### The simplest possible example
+Once downloaded, open Orders.com.sln with Visual Studio, set the WPF project and Web Api projects as the startup projects and run.
 
 Start by creating a solution with a class library project.  Then install the [peasy nuget package](https://www.nuget.org/packages/Peasy/) or clone the [repo](https://github.com/ahanusa/Peasy.NET). 
 
