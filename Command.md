@@ -12,7 +12,7 @@ A command can be executed [synchronously](https://github.com/Peasy/Peasy.NET/wik
 
 Synchronously executes [initialization logic](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [validation](https://github.com/Peasy/Peasy.NET/wiki/Validation-Rules)/[business](https://github.com/Peasy/Peasy.NET/wiki/Business-Rules) rule execution, and command logic ([data proxy](https://github.com/Peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.).
 
-#### [ExecuteAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/Command.cs#L32)
+#### [ExecuteAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/Command.cs#L39)
 
 Asynchronously executes [initialization logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules)/[business](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rule execution, and command logic ([data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.).
 
