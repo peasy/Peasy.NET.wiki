@@ -4,22 +4,22 @@
 
 There are few middle tier .NET frameworks in existence, and the ones that exist cost money and/or come with a HUGE learning curve.  Peasy is a middle tier framework that offers an extremely easy to use and flexible rules engine and was designed to address common challenges such as concurrency handling, transactional support, fault tolerance, threading, scalability, async and multiple client support, and easy testability, all without the huge learning curve!  
 
-[Peasy.Core](https://github.com/ahanusa/Peasy.NET/tree/master/Peasy.Core) is the core framework that offers a minimalist set of base class functionality.  You can use this framework to develop your own opinionated functionality.
+[Peasy.Core](https://github.com/peasy/Peasy.NET/tree/master/Peasy.Core) is the core framework that offers a minimalist set of base class functionality.  You can use this framework to develop your own opinionated functionality.
 
-[Peasy](https://github.com/ahanusa/Peasy.NET/tree/master/Peasy) extends [Peasy.Core](https://github.com/ahanusa/Peasy.NET/tree/master/Peasy.Core) and offers additional opinionated functionality, such as concurrency handling, transactional support, fault tolerance, and [optional field updating support](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#opt-out-field-update-support).  It was designed to save you from countless hours of design and development time.  
+[Peasy](https://github.com/peasy/Peasy.NET/tree/master/Peasy) extends [Peasy.Core](https://github.com/peasy/Peasy.NET/tree/master/Peasy.Core) and offers additional opinionated functionality, such as concurrency handling, transactional support, fault tolerance, and [optional field updating support](https://github.com/peasy/Peasy.NET/wiki/BusinessServiceBase#opt-out-field-update-support).  It was designed to save you from countless hours of design and development time.  
 
 Here are the concerns that Peasy was designed to address:
 
-- Easy to use [validation](https://github.com/ahanusa/Peasy.NET/wiki/Validation-Rules)/[business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) engine
-- [Thread safety](https://github.com/ahanusa/Peasy.NET/wiki/Thread-Safety)
-- [Scalability](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#scalability)
-- [Concurrency](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#concurrency-handling)
-- [Swappable](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#swappable-data-proxies) [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy)
-- [Async support](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline)
-- [Multiple client support](https://github.com/ahanusa/Peasy.NET/wiki/Multiple-client-support)
-- [Multiple deployment scenario support](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#multiple-deployment-scenarios)
-- [Transactional support and fault tolerance](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext)
-- [Easy testability](https://github.com/ahanusa/Peasy.NET/wiki/Testing)
+- Easy to use [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules)/[business rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) engine
+- [Thread safety](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety)
+- [Scalability](https://github.com/peasy/Peasy.NET/wiki/data-proxy#scalability)
+- [Concurrency](https://github.com/peasy/Peasy.NET/wiki/BusinessServiceBase#concurrency-handling)
+- [Swappable](https://github.com/peasy/Peasy.NET/wiki/data-proxy#swappable-data-proxies) [data proxies](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy)
+- [Async support](https://github.com/peasy/Peasy.NET/wiki/The-Asynchronous-Pipeline)
+- [Multiple client support](https://github.com/peasy/Peasy.NET/wiki/Multiple-client-support)
+- [Multiple deployment scenario support](https://github.com/peasy/Peasy.NET/wiki/data-proxy#multiple-deployment-scenarios)
+- [Transactional support and fault tolerance](https://github.com/peasy/Peasy.NET/wiki/ITransactionContext)
+- [Easy testability](https://github.com/peasy/Peasy.NET/wiki/Testing)
 
 ### A full implementation
 
@@ -29,9 +29,9 @@ Once downloaded, open Orders.com.sln with Visual Studio, set the WPF project and
 
 ### The simplest possible example
 
-Start by creating a solution with a class library project.  Then install the [peasy nuget package](https://www.nuget.org/packages/Peasy/) or clone the [repo](https://github.com/ahanusa/Peasy.NET). 
+Start by creating a solution with a class library project.  Then install the [peasy nuget package](https://www.nuget.org/packages/Peasy/) or clone the [repo](https://github.com/peasy/Peasy.NET). 
 
-Next create a [domain object (DTO)](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs):
+Next create a [domain object (DTO)](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<T>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs):
 ```c#
 public class Person : Peasy.Core.IDomainObject<int>
 {
@@ -40,7 +40,7 @@ public class Person : Peasy.Core.IDomainObject<int>
     public string City { get; set; }
 }
 ```
-Then create a [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) (aka repository) that implements [```IDataProxy<T, TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDataProxy.cs) (most method implementations left out for brevity):
+Then create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) (aka repository) that implements [```IDataProxy<T, TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDataProxy.cs) (most method implementations left out for brevity):
 ```c#
 public class PersonMockDataProxy : Peasy.Core.IDataProxy<Person, int>
 {
@@ -100,7 +100,7 @@ public class PersonMockDataProxy : Peasy.Core.IDataProxy<Person, int>
     }
 }
 ```
-Finally, create a [service class](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase), which exposes CRUD commands responsible for subjecting IDataProxy invocations to business rules before execution:
+Finally, create a [service class](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), which exposes CRUD commands responsible for subjecting IDataProxy invocations to business rules before execution:
 ```c#
 public class PersonService : Peasy.Core.ServiceBase<Person, int>
 {
@@ -126,7 +126,7 @@ if (insertResult.Success)
     Debug.WriteLine(insertResult.Value.ID.ToString()); // prints the id value assigned via PersonMockDataProxy.Insert
 }
 ```
-Let's create a [business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) whose execution must be successful before the call to IDataProxy.Insert is invoked
+Let's create a [business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) whose execution must be successful before the call to IDataProxy.Insert is invoked
 ```c#
 public class PersonNameRule : Peasy.Core.RuleBase
 {
@@ -178,7 +178,7 @@ else
     Debug.WriteLine(insertResult.Errors.First()); 
 }
 ```
-Let's create one more [rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules), just for fun:
+Let's create one more [rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules), just for fun:
 ```c#
 public class ValidCityRule : Peasy.Core.RuleBase
 {
@@ -247,9 +247,9 @@ else
 ```
 ### Where's the async support??
 
-Async support exists, we just need to wire up a few things to ensure that our code is subjected to the [asynchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Asynchronous-Pipeline).
+Async support exists, we just need to wire up a few things to ensure that our code is subjected to the [asynchronous pipeline](https://github.com/peasy/Peasy.NET/wiki/The-Asynchronous-Pipeline).
 
-Drawing from the PersonService example, let's wire up the business rules by overriding  [```GetBusinessRulesForInsertAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L163):
+Drawing from the PersonService example, let's wire up the business rules by overriding  [```GetBusinessRulesForInsertAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L163):
 
 ```c#
 public class PersonService : Peasy.Core.ServiceBase<Person, int>
@@ -270,7 +270,7 @@ public class PersonService : Peasy.Core.ServiceBase<Person, int>
     }
 }
 ```
-Notice that we simply marked the [```GetBusinessRulesForInsertAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L163) override with the ```async``` keyword and marshalled the call to GetBusinessRulesForInsert.  Sometimes you might want to asynchronously [acquire data that can be shared among rules](https://github.com/ahanusa/Peasy.NET/wiki/servicebase#wiring-up-business-rules-that-consume-data-proxy-data) and it is within the GetBusinessRulesForInsertAsync override where this can be done.
+Notice that we simply marked the [```GetBusinessRulesForInsertAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L163) override with the ```async``` keyword and marshalled the call to GetBusinessRulesForInsert.  Sometimes you might want to asynchronously [acquire data that can be shared among rules](https://github.com/peasy/Peasy.NET/wiki/servicebase#wiring-up-business-rules-that-consume-data-proxy-data) and it is within the GetBusinessRulesForInsertAsync override where this can be done.
 
 One final step - let's add async support to the PersonNameRule (skipping async support for the city rule for the sake of brevity):
 ```c#
@@ -297,9 +297,9 @@ public class PersonNameRule : Peasy.Core.RuleBase
     }
 }
 ```
-Again, we simply marked [```OnValidateAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L132) with the ```async``` keyword and marshalled the call to the synchronous ```OnValidate``` method.  At times you will need to [pass a data proxy to a rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule) and execute it asynchronously for data validation.
+Again, we simply marked [```OnValidateAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L132) with the ```async``` keyword and marshaled the call to the synchronous ```OnValidate``` method.  At times you will need to [pass a data proxy to a rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule) and execute it asynchronously for data validation.
 
-As for our data proxy implementation, we can use our existing mock data proxy implementation as defined earlier in this tutorial.  However, it should be noted that we *cheated* in ```PersonMockDataProxy.GetAllAsync``` by simply marking the method ```async``` and marshalling the call to ```GetAll```.  Normally, you would invoke an asynchronous [Entity Framework](https://msdn.microsoft.com/en-us/data/ef.aspx), [RavenDB](http://ravendb.net), etc. method call (example [here](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#sample-implementation-using-entity-framework)) or make an out-of-band async call to an HTTP/SOAP service, etc.
+As for our data proxy implementation, we can use our existing mock data proxy implementation as defined earlier in this tutorial.  However, it should be noted that we *cheated* in ```PersonMockDataProxy.GetAllAsync``` by simply marking the method ```async``` and marshalling the call to ```GetAll```.  Normally, you would invoke an asynchronous [Entity Framework](https://msdn.microsoft.com/en-us/data/ef.aspx), [RavenDB](http://ravendb.net), etc. method call (example [here](https://github.com/peasy/Peasy.NET/wiki/data-proxy#sample-implementation-using-entity-framework)) or make an out-of-band async call to an HTTP/SOAP service, etc.
 
 Testing it out ...
 
@@ -315,4 +315,3 @@ public async Task SaveDataAsync()
     }
 }
 ```            
-
