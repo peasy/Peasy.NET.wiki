@@ -103,7 +103,7 @@ Note that our InventoryItem DTO (retrieved via ```_inventoryDataProxy.GetByProdu
 
 We also override the ```GetErrors``` method, and return a combined list of errors specific to the order item as well as the inventory service.
 
-Note: For brevity, the ShipOrderItemCommand supports the [synchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Synchronous-Pipeline) only.  You can see a full synchronous and asynchronous implementation of ShipOrderItemCommand [here](https://github.com/ahanusa/samples/blob/master/orders.com.bll/Commands/ShipOrderItemCommand.cs).
+Note: For brevity, the ShipOrderItemCommand supports the [synchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Synchronous-Pipeline) only.  You can see a full synchronous and asynchronous implementation of ShipOrderItemCommand [here](https://github.com/peasy/samples/blob/master/orders.com.bll/Commands/ShipOrderItemCommand.cs).
 
 While this example is a bit _busy_, hopefully it provides a better picture of when you'd want to create your own custom command over using the more convenient [ServiceCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand).
 
