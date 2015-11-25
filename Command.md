@@ -1,16 +1,16 @@
-[Command](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs) is the actor responsible for orchestrating the execution of [initialization logic](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [validation](https://github.com/ahanusa/Peasy.NET/wiki/Validation-Rules)/[business](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) rule execution, and command logic ([data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.), respectively.  Command implements [Peasy.Core.ICommand](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ICommand.cs), and custom implementations can be consumed directly or exposed via [custom service command methods](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods) of your [service class](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) implementations.  
+[Command](https://github.com/Peasy/Peasy.NET/blob/master/Peasy.Core/Command.cs) is the actor responsible for orchestrating the execution of [initialization logic](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [validation](https://github.com/Peasy/Peasy.NET/wiki/Validation-Rules)/[business](https://github.com/Peasy/Peasy.NET/wiki/Business-Rules) rule execution, and command logic ([data proxy](https://github.com/Peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.), respectively.  Command implements [Peasy.Core.ICommand](https://github.com/Peasy/Peasy.NET/blob/master/Peasy.Core/ICommand.cs), and custom implementations can be consumed directly or exposed via [custom service command methods](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods) of your [service class](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase) implementations.  
 
-A command can be executed [synchronously](https://github.com/ahanusa/Peasy.NET/wiki/Command#synchronous-support) or [asynchronously](https://github.com/ahanusa/Peasy.NET/wiki/Command#asynchronous-support) and returns an [ExecutionResult](https://github.com/ahanusa/Peasy.NET/wiki/ExecutionResult).  The ExecutionResult simply contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.  
+A command can be executed [synchronously](https://github.com/Peasy/Peasy.NET/wiki/Command#synchronous-support) or [asynchronously](https://github.com/Peasy/Peasy.NET/wiki/Command#asynchronous-support) and returns an [ExecutionResult](https://github.com/Peasy/Peasy.NET/wiki/ExecutionResult).  The ExecutionResult simply contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.  
 
-* [Public methods](https://github.com/ahanusa/Peasy.NET/wiki/command#public-methods)
-* [Command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/command#command-execution-pipeline)
-* [Creating a command derived from Command](https://github.com/ahanusa/Peasy.NET/wiki/command#creating-a-command-derived-from-command)
+* [Public methods](https://github.com/Peasy/Peasy.NET/wiki/command#public-methods)
+* [Command execution pipeline](https://github.com/Peasy/Peasy.NET/wiki/command#command-execution-pipeline)
+* [Creating a command derived from Command](https://github.com/Peasy/Peasy.NET/wiki/command#creating-a-command-derived-from-command)
 
 ### Public methods
 
-#### [Execute](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L16)
+#### [Execute](https://github.com/Peasy/Peasy.NET/blob/master/Peasy.Core/Command.cs#L16)
 
-Synchronously executes [initialization logic](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [validation](https://github.com/ahanusa/Peasy.NET/wiki/Validation-Rules)/[business](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules) rule execution, and command logic ([data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.).
+Synchronously executes [initialization logic](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [validation](https://github.com/Peasy/Peasy.NET/wiki/Validation-Rules)/[business](https://github.com/Peasy/Peasy.NET/wiki/Business-Rules) rule execution, and command logic ([data proxy](https://github.com/Peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.).
 
 #### [ExecuteAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/Command.cs#L32)
 
@@ -103,7 +103,7 @@ Note that our InventoryItem DTO (retrieved via ```_inventoryDataProxy.GetByProdu
 
 We also override the ```GetErrors``` method, and return a combined list of errors specific to the order item as well as the inventory service.
 
-Note: For brevity, the ShipOrderItemCommand supports the [synchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Synchronous-Pipeline) only.  You can see a full synchronous and asynchronous implementation of ShipOrderItemCommand [here](https://github.com/peasy/samples/blob/master/orders.com.bll/Commands/ShipOrderItemCommand.cs).
+Note: For brevity, the ShipOrderItemCommand supports the [synchronous pipeline](https://github.com/ahanusa/Peasy.NET/wiki/The-Synchronous-Pipeline) only.  You can see a full synchronous and asynchronous implementation of ShipOrderItemCommand [here](https://github.com/peasy/Samples/blob/master/Orders.com.BLL/Commands/ShipOrderItemCommand.cs).
 
 While this example is a bit _busy_, hopefully it provides a better picture of when you'd want to create your own custom command over using the more convenient [ServiceCommand](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand).
 
