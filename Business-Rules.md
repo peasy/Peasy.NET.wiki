@@ -1,25 +1,25 @@
-When a [service command method](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods) is invoked, its parameters are subjected to business rules. Business rules are generally considered to be rules that govern changing the state of data, or [DTOs](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) within the context of the Peasy framework.
+When a [service command method](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#public-methods) is invoked, its parameters are subjected to business rules. Business rules are generally considered to be rules that govern changing the state of data, or [DTOs](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) within the context of the Peasy framework.
 
 Business rules cover a wide array of use cases.  For example, you may want a business rule that states that new customers have to be at least 18 years old, or you may want to ensure that an item can't be deleted from a data store if it has been shipped.  
 
-You may also want authorization rules to allow or prohibit access to particular service [commands](https://github.com/ahanusa/Peasy.NET/wiki/Command).  For example, administrators are the only users that can insert or update product information.
+You may also want authorization rules to allow or prohibit access to particular service [commands](https://github.com/peasy/Peasy.NET/wiki/Command).  For example, administrators are the only users that can insert or update product information.
 
 The Peasy Business Rules Engine is at the heart of the Peasy framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily maintainable and testable.  Rules themselves are extremely easy to create and consume, offer synchronous and asynchronous support, and are flexible in that they cover many common use cases.
 
-* [Creating a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule)
-* [Testing a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#testing-a-business-rule)
-* [Wiring up business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules)
-* [Passing lookup data to a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule)
-* [Chaining business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#chaining-business-rules)
-* [Executing code on failed validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-failed-validation-of-a-business-rule)
-* [Executing code on successful validation of a business rule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules#executing-code-on-successful-validation-of-a-business-rule)
+* [Creating a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule)
+* [Testing a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#testing-a-business-rule)
+* [Wiring up business rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#wiring-up-business-rules)
+* [Passing lookup data to a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule)
+* [Chaining business rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#chaining-business-rules)
+* [Executing code on failed validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#executing-code-on-failed-validation-of-a-business-rule)
+* [Executing code on successful validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#executing-code-on-successful-validation-of-a-business-rule)
 
 ### Creating a business rule
 
 To create a business rule, simply:
-* Create a class that inherits from [Peasy.Core.RuleBase](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs)
-* Override [```OnValidate```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L112) and/or [```OnValidateAsync```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L114). Should I implement [both](https://github.com/ahanusa/Peasy.NET/wiki/Sync-or-Async%3F)?
-* Invoke [```Invalidate```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass
+* Create a class that inherits from [Peasy.Core.RuleBase](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs)
+* Override [```OnValidate```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L112) and/or [```OnValidateAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L114). Should I implement [both](https://github.com/peasy/Peasy.NET/wiki/Sync-or-Async%3F)?
+* Invoke [```Invalidate```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass
 
 ```c#
 public class CustomerAgeVerificationRule : RuleBase
@@ -52,7 +52,7 @@ The CustomerAgeVerificationRule simply checks that the supplied birth date is at
 
 ### Testing a business rule
 
-Here is how we can easily test the [CustomerAgeVerificationRule](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule):
+Here is how we can easily test the [CustomerAgeVerificationRule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule):
 
 ```c#
 var rule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-17));
@@ -62,7 +62,7 @@ rule.Validate().ErrorMessage.ShouldBe("New users must be at least 18 years of ag
 
 ### Wiring up business rules
 
-Information regarding wiring up business rules can be found [here](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules), [here](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#wiring-up-multiple-business-rules), and [here](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data).
+Information regarding wiring up business rules can be found [here](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules), [here](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-multiple-business-rules), and [here](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data).
 
 ### Passing lookup data to a business rule
 
