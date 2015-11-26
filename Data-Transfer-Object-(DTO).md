@@ -1,6 +1,6 @@
-The Peasy Framework considers the data transfer object (DTO) to be the currency of exchange.  The DTO flows from a [service command method](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#public-methods) to a [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy) and back via the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/command#command-execution-pipeline).
+The Peasy Framework considers the data transfer object (DTO) to be the currency of exchange.  The DTO flows from a [service command method](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#public-methods) to a [data proxy](https://github.com/peasy/Peasy.NET/wiki/data-proxy) and back via the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/command#command-execution-pipeline).
 
-DTOs should be simple property bags and should not contain any business logic directly in the class.  Business logic should be stored in [business rules](https://github.com/ahanusa/Peasy.NET/wiki/Business-Rules), [commands](https://github.com/ahanusa/Peasy.NET/wiki/Command), or exposed in the form of extension methods.  This promotes clarity and a clearer separation of concerns.
+DTOs should be simple property bags and should not contain any business logic directly in the class.  Business logic should be stored in [business rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules), [commands](https://github.com/peasy/Peasy.NET/wiki/Command), or exposed in the form of extension methods.  This promotes clarity and a clearer separation of concerns.
 
 Here is a sample DTO:
 ```c#
@@ -12,9 +12,9 @@ public class Customer: Peasy.Core.IDomainObject<int>
 }
 ```
 
-Notice that the Customer DTO implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).  This interface exposes an ID field which Peasy relies on and becomes the type (```int```) specified in ```TKey```.
+Notice that the Customer DTO implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).  This interface exposes an ID field which Peasy relies on and becomes the type (```int```) specified in ```TKey```.
 
-Also note that the Customer DTO does not expose lists of children (or aggregates).  Peasy was designed to free ourselves from complications we often face with [domain-driven](https://en.wikipedia.org/wiki/Domain-driven_design) designs, and favors a more [linear approach](https://github.com/ahanusa/Peasy.NET/wiki/Linear-design-approach) to design and development.
+Also note that the Customer DTO does not expose lists of children (or aggregates).  Peasy was designed to free ourselves from complications we often face with [domain-driven](https://en.wikipedia.org/wiki/Domain-driven_design) designs, and favors a more [linear approach](https://github.com/peasy/Peasy.NET/wiki/Linear-design-approach) to design and development.
 
 ### What if my DTO.ID property isn't named "ID"?
 
