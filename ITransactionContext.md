@@ -1,6 +1,6 @@
-[ITransactionContext](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs) is the actor within the peasy framework that helps with [transactional support](https://en.wikipedia.org/wiki/Database_transaction) and [fault tolerance](https://en.wikipedia.org/wiki/Fault_tolerance).
+[ITransactionContext](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ITransactionContext.cs) is the actor within the peasy framework that helps with [transactional support](https://en.wikipedia.org/wiki/Database_transaction) and [fault tolerance](https://en.wikipedia.org/wiki/Fault_tolerance).
 
-Many times you will create a [command](https://github.com/ahanusa/Peasy.NET/wiki/Command) that orchestrates updates against multiple [data proxies](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy).  In addition, you might need a workflow such as this to execute atomically, either succeeding or failing as a whole.  
+Many times you will create a [command](https://github.com/peasy/Peasy.NET/wiki/Command) that orchestrates updates against multiple [data proxies](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).  In addition, you might need a workflow such as this to execute atomically, either succeeding or failing as a whole.  
 
 By providing an implementation of ITransactionContext, you can execute a block of code atomically within a transaction.  Also, because ITransactionContext is an abstraction, you can more easily test your code by injecting fake or mock transactional contexts within your commands in your unit tests.
 
@@ -8,19 +8,19 @@ The .NET Framework offers transactional support against many databases and messa
 
 While not a trivial task, you can create a concrete implementation of ITransactionContext that handles transactional support.  For example, if you wanted to take on the daunting task of adding transactional support against web services, you could write code to help facilitate rollback functionality.
 
-* [Public methods](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext#public-methods)
-* [Sample consumption scenario](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext#sample-consumption-scenario)
-* [Sample implementation](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext#sample-implementation-of-itransactioncontext)
+* [Public methods](https://github.com/peasy/Peasy.NET/wiki/ITransactionContext#public-methods)
+* [Sample consumption scenario](https://github.com/peasy/Peasy.NET/wiki/ITransactionContext#sample-consumption-scenario)
+* [Sample implementation](https://github.com/peasy/Peasy.NET/wiki/ITransactionContext#sample-implementation-of-itransactioncontext)
 
 ### Public methods
 
-### [Execute](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L8)
+### [Execute](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L8)
 
-Overloaded method that accepts an [```Action```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Func```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be synchronously executed within a transaction.  Based on the supplied argument, Execute will return [```void```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L8) or an object of type [```T```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L9).
+Overloaded method that accepts an [```Action```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Func```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be synchronously executed within a transaction.  Based on the supplied argument, Execute will return [```void```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L8) or an object of type [```T```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L9).
 
-### [ExecuteAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L11)
+### [ExecuteAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L11)
 
-Overloaded method that accepts a [```Task<Action>```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Task<Func>```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be asynchronously executed within a transaction.  Based on the supplied argument, Execute will return [```Task```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L11) or a [```Task<T>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L10).
+Overloaded method that accepts a [```Task<Action>```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Task<Func>```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be asynchronously executed within a transaction.  Based on the supplied argument, Execute will return [```Task```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L11) or a [```Task<T>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L10).
 
 ### Sample consumption scenario
 
