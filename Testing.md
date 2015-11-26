@@ -77,7 +77,7 @@ protected override void OnExecute()
 
 In this example, the deletion of an order and its associated order items are invoked within a [transaction context](https://github.com/peasy/Peasy.NET/wiki/ITransactionContext).  
 
-Let's take a look at how we might add code coverage around this functionality.  A full implementation of all of the tests for this class can be located [here](https://github.com/peasy/Peasy.NET/blob/master/Orders.com.BLL.Tests/Commands/DeleteOrderCommandTests.cs).
+Let's take a look at how we might add code coverage around this functionality.  A full implementation of all of the tests for this class can be located [here](https://github.com/peasy/Samples/blob/master/Orders.com.BLL.Tests/Commands/DeleteOrderCommandTests.cs).
 
 #### State-Based Testing Example
 
