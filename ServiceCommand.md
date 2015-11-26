@@ -24,7 +24,7 @@ public ICommand<InventoryItem> GetByProductCommand(long productID)
 
 In this example, we expose the ```GetByProductCommand``` method that returns ```ICommand<InventoryItem>```.  Within this method, we instantiate a new ServiceCommand (```ServiceCommand<InventoryItem>```) passing in functions for the command execution methods.  These functions simply interact with its [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) to retrieve an inventory item.
 
-Note that in this example, we chose the constructor overload that only accepts execution methods, as we don't require any initialization logic or validation of any [validation]()/[business]() rules in our execution pipeline.  Also note that we include the parameter names with the constructor args for better readability and that this practice is optional.
+Note that in this example, we chose the constructor overload that only accepts execution methods, as we don't require any initialization logic or validation of any [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules)/[business](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rules in our execution pipeline.  Also note that we include the parameter names with the constructor args for better readability and that this practice is optional.
 
 ### A busier example
 
