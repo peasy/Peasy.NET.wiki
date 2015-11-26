@@ -1,4 +1,4 @@
-Peasy was designed to be thread safe, so that you can safely execute many [commands](https://github.com/ahanusa/Peasy.NET/wiki/Command) via threads without worrying about race conditions over resources.
+Peasy was designed to be thread safe, so that you can safely execute many [commands](https://github.com/peasy/Peasy.NET/wiki/Command) via threads without worrying about race conditions over resources.
 
 There will be many times when you want to perform many updates against a data store all at once.  For example, let's take a scenario where a user is making modifications to a grid, and modifying its underlying bound objects.  Further, assume that all updates are performed once the user clicks a _save_ button.
 
@@ -23,8 +23,8 @@ Parallel.ForEach(categories.Values, category =>
 });
 ```
 
-In this example, we load all categories by ID that are specified in the ```ids``` array.  We do this by invoking the commands returned by [```GetByIDCommand```](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#getbyidcommand) within the [Parallel.ForEach](https://msdn.microsoft.com/en-us/library/system.threading.tasks.parallel.foreach(v=vs.110).aspx) method for each id in the array.  This can speed up the time it takes to load all of the categories.  
+In this example, we load all categories by ID that are specified in the ```ids``` array.  We do this by invoking the commands returned by [```GetByIDCommand```](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#getbyidcommand) within the [Parallel.ForEach](https://msdn.microsoft.com/en-us/library/system.threading.tasks.parallel.foreach(v=vs.110).aspx) method for each id in the array.  This can speed up the time it takes to load all of the categories.  
 
-We then modify the ```LastModifiedDatetime``` property on each object.  Finally, to speed up the updating operations, we invoke the commands returned by [```UpdateCommand```](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase#updatecommand) within the Parallel.ForEach method.
+We then modify the ```LastModifiedDatetime``` property on each object.  Finally, to speed up the updating operations, we invoke the commands returned by [```UpdateCommand```](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#updatecommand) within the Parallel.ForEach method.
 
 In this scenario, we have exponentially (potentially) decreased the time to load and update the category objects in a completely thread-safe manner.
