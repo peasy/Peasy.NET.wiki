@@ -57,7 +57,7 @@ rule.Validate().ErrorMessage.ShouldBe(null);
 
 ### Testing Commands
 
-In the following example, we cover the implementation of the [DeleteOrderCommand](https://github.com/peasy/Peasy.NET/blob/master/Orders.com.BLL/Commands/DeleteOrderCommand.cs), which is responsible for deleting an order and all of its associated order items.  A full implementation of the command can be located [here](https://github.com/peasy/Peasy.NET/blob/master/Orders.com.BLL/Commands/DeleteOrderCommand.cs).
+In the following example, we cover the implementation of the [DeleteOrderCommand](https://github.com/peasy/Samples/blob/master/Orders.com.BLL/Commands/DeleteOrderCommand.cs), which is responsible for deleting an order and all of its associated order items.  A full implementation of the command can be located [here](https://github.com/peasy/Samples/blob/master/Orders.com.BLL/Commands/DeleteOrderCommand.cs).
 
 For brevity sake, we will just cover the execution method of the command, leaving out the business rule coverage.
 
