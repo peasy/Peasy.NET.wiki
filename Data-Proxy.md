@@ -1,4 +1,4 @@
-[IDataProxy](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDataProxy.cs) is the actor within the Peasy Framework that is responsible for data storage and retrieval.  An implementation of the [Repository Pattern](https://msdn.microsoft.com/en-us/library/ff649690.aspx), IDataProxy serves as an abstraction layer for data stores that encompass (but not limited to) the following:
+[IDataProxy](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDataProxy.cs) is the actor within the Peasy Framework that is responsible for data storage and retrieval.  An implementation of the [Repository Pattern](https://msdn.microsoft.com/en-us/library/ff649690.aspx), IDataProxy serves as an abstraction layer for data stores that encompass (but not limited to) the following:
 
 #### Possible implementations
 
@@ -10,72 +10,72 @@
 * File System
 * In-memory data stores for testing
 
-Abstracting the data store layer allows you to _swap_ data proxy implementations within your [service classes](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) to deliver solutions that are scalable and testable, and to support a [multitude of deployment scenarios](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#multiple-deployment-scenarios), all while being able to have them subjected to the [command execution pipeline](https://github.com/ahanusa/Peasy.NET/wiki/Command#command-execution-pipeline).
+Abstracting the data store layer allows you to _swap_ data proxy implementations within your [service classes](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) to deliver solutions that are scalable and testable, and to support a [multitude of deployment scenarios](https://github.com/peasy/Peasy.NET/wiki/data-proxy#multiple-deployment-scenarios), all while being able to have them subjected to the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline).
 
-* [Public methods](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#public-methods)
-* [Implementing IDataProxy](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#implementing-idataproxy)
-* [Sample implementation using Entity Framework](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#sample-implementation-using-entity-framework)
-* [Swappable data proxies](https://github.com/ahanusa/Peasy.NET/wiki/data-proxy#swappable-data-proxies)
-* [Available concrete implementations](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#available-concrete-implementations)
-* [No IQueryable support?](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#no-iqueryable-support)
+* [Public methods](https://github.com/peasy/Peasy.NET/wiki/data-proxy#public-methods)
+* [Implementing IDataProxy](https://github.com/peasy/Peasy.NET/wiki/data-proxy#implementing-idataproxy)
+* [Sample implementation using Entity Framework](https://github.com/peasy/Peasy.NET/wiki/data-proxy#sample-implementation-using-entity-framework)
+* [Swappable data proxies](https://github.com/peasy/Peasy.NET/wiki/data-proxy#swappable-data-proxies)
+* [Available concrete implementations](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#available-concrete-implementations)
+* [No IQueryable support?](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#no-iqueryable-support)
 
 ### Public methods
 
-#### [GetAll](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs#L17)
+#### [GetAll](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs#L17)
 
-Synchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs), and is especially useful for lookup data.
+Synchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs), and is especially useful for lookup data.
 
-#### [GetAllAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L17)
+#### [GetAllAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L17)
 
-Asynchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs), and is especially useful for lookup data.
+Asynchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs), and is especially useful for lookup data.
 
-#### [GetByID](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs#L22)
+#### [GetByID](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs#L22)
 
-Accepts the id of the entity that you want to query and synchronously returns a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).
+Accepts the id of the entity that you want to query and synchronously returns a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).
 
-#### [GetByIDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L22)
+#### [GetByIDAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L22)
 
-Accepts the id of the entity that you want to query and asynchronously returns a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).
+Accepts the id of the entity that you want to query and asynchronously returns a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).
 
-#### [Insert](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs#L27)
+#### [Insert](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs#L27)
 
-Accepts a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and synchronously inserts it into the data store.  This method should return a new DTO instance with updated state.
+Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and synchronously inserts it into the data store.  This method should return a new DTO instance with updated state.
 
-#### [InsertAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L27)
+#### [InsertAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L27)
 
-Accepts a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and asynchronously inserts it into the data store.  This method should return a new DTO instance with updated state.
+Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and asynchronously inserts it into the data store.  This method should return a new DTO instance with updated state.
 
-#### [Update](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs#L32)
+#### [Update](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs#L32)
 
-Accepts a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and synchronously updates it in the data store.  This method should return a new DTO instance with updated state.
+Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and synchronously updates it in the data store.  This method should return a new DTO instance with updated state.
 
-#### [UpdateAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L32)
+#### [UpdateAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L32)
 
-Accepts a [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and asynchronously updates it in the data store.  This method should return a new DTO instance with updated state.
+Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs) and asynchronously updates it in the data store.  This method should return a new DTO instance with updated state.
 
-#### [Delete](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs#L37)
+#### [Delete](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs#L37)
 
 Accepts the id of the entity that you want deleted and synchronously deletes it from the data store.
 
-#### [DeleteAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L37)
+#### [DeleteAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs#L37)
 
 Accepts the id of the entity that you want deleted and asynchronously deletes it from the data store.
 
 ### Implementing IDataProxy
 
-[IDataProxy](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/IDataProxy.cs) implements [ISupportCRUD](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs) and [ISupportCRUDAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs).  When implementing IDataProxy, you must provide all of the [method](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#public-methods) signatures defined by the interface.  However, you can choose to provide an actual implementation for any or all of these methods.  
+[IDataProxy](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDataProxy.cs) implements [ISupportCRUD](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUD.cs) and [ISupportCRUDAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ISupportCRUDAsync.cs).  When implementing IDataProxy, you must provide all of the [method](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#public-methods) signatures defined by the interface.  However, you can choose to provide an actual implementation for any or all of these methods.  
 
 For example, you might only want to expose synchronous functionality that retrieves lookup values, but it may not make sense to provide insert, update, or delete functionality.  Further, you may want to only support synchronous behavior if your data store does not provide the means to communicate with it asynchronously.
 
-If this seems like a code smell, you are free to implement ISupportCRUD or ISupportCRUDAsync directly.  If that's not granular enough, each of these interfaces is defined by other interfaces that provide CRUD functionality at the most granular level.  Note that if you choose this route you will have to create your own [service base](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase), [service command](https://github.com/ahanusa/Peasy.NET/wiki/ServiceCommand), and/or [command](https://github.com/ahanusa/Peasy.NET/wiki/Command) implementations.
+If this seems like a code smell, you are free to implement ISupportCRUD or ISupportCRUDAsync directly.  If that's not granular enough, each of these interfaces is defined by other interfaces that provide CRUD functionality at the most granular level.  Note that if you choose this route you will have to create your own [service base](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), [service command](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand), and/or [command](https://github.com/peasy/Peasy.NET/wiki/Command) implementations.
 
 ### Sample implementation using Entity Framework
 
 The following code sample shows what an implementation of IDataProxy serving as a customer data store might look like using [Entity Framework](https://msdn.microsoft.com/en-us/data/ef.aspx) 6.0 or higher.  Please note that this code might be written more efficiently and has been scaled back for brevity and serves only as an example.
 
-Also note that because this example uses Entity Framework 6.0, we take advantage of the asynchronous support in the async methods.  Versions prior to 6.0 do not provide async support, therefore when using any prior version of Entity Framework, you might not want to [provide async functionality](https://github.com/ahanusa/Peasy.NET/wiki/Sync-or-Async%3F).
+Also note that because this example uses Entity Framework 6.0, we take advantage of the asynchronous support in the async methods.  Versions prior to 6.0 do not provide async support, therefore when using any prior version of Entity Framework, you might not want to [provide async functionality](https://github.com/peasy/Peasy.NET/wiki/Sync-or-Async%3F).
 
-Lastly, this example uses [Automapper](https://github.com/AutoMapper/AutoMapper)(```Mapper.Map```) to perform mapping logic against the customer [DTOs](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) and Entity Framework Models.
+Lastly, this example uses [Automapper](https://github.com/AutoMapper/AutoMapper)(```Mapper.Map```) to perform mapping logic against the customer [DTOs](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) and Entity Framework Models.
 
 ```c#
 public class CustomerRepository : IDataProxy<Customer, int> 
@@ -201,7 +201,7 @@ public class CustomerRepository : IDataProxy<Customer, int>
 
 ### Swappable Data Proxies
 
-Because [service classes](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) have a dependency upon the IDataProxy abstraction, this means that data proxies can be swapped out and replaced with [different implementations](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#possible-implementations).  The ability to swap data proxies provides the following benefits:
+Because [service classes](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) have a dependency upon the IDataProxy abstraction, this means that data proxies can be swapped out and replaced with [different implementations](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#possible-implementations).  The ability to swap data proxies provides the following benefits:
 
 #### [Scalability](https://en.wikipedia.org/wiki/Scalability)
 
@@ -209,19 +209,19 @@ In many production systems, in-process client applications such as WPF and Windo
 
 For example, instead of injecting data proxies that communicate directly with the database, you could inject data proxies that communicate with a cache or queue.  For retrieval, the cache might return cached data, and for storage, you might update the cache or a queue and have a [windows service](https://msdn.microsoft.com/en-us/library/d56de412(v=vs.110).aspx) monitoring it for changes.  The windows service would then be responsible for data storage manipulation against a persistent data store (database, file system, etc).  
 
-Another possible solution would be to expose CRUD operations via HTTP services, and inject a data proxy capable of performing CRUD actions against your services into your [service class](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase).  A side benefit of having clients use HTTP services is that you could gain the benefits of [HTTP Caching](http://restcookbook.com/Basics/caching/), almost for free, which can provide scalability gains.
+Another possible solution would be to expose CRUD operations via HTTP services, and inject a data proxy capable of performing CRUD actions against your services into your [service class](https://github.com/peasy/Peasy.NET/wiki/ServiceBase).  A side benefit of having clients use HTTP services is that you could gain the benefits of [HTTP Caching](http://restcookbook.com/Basics/caching/), almost for free, which can provide scalability gains.
 
-Because service classes rely on [IDataProxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) for data store abstraction, introducing solutions that offer scalability gains becomes almost trivial.
+Because service classes rely on [IDataProxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) for data store abstraction, introducing solutions that offer scalability gains becomes almost trivial.
 
 #### Multiple deployment scenarios 
 
 Because data proxies are _swappable_, you are able to reconfigure data storage without having to refactor your code.  Let's take a scenario where an organization has deployed a [WPF]() application that directly communicates with a database.  As time passes, the organization receives third party pressure to expose the database to the outside world via web services (HTTP, SOAP, etc.).  
 
-After the web services are created, it is decided that the WPF application should [_dogfood_](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) the web services and no longer communicate directly with the database.  Consuming [service classes](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) that abstract data stores via IDataProxy would easily allow swapping out the database data proxies with proxies that communicate with the web services.
+After the web services are created, it is decided that the WPF application should [_dogfood_](https://en.wikipedia.org/wiki/Eating_your_own_dog_food) the web services and no longer communicate directly with the database.  Consuming [service classes](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) that abstract data stores via IDataProxy would easily allow swapping out the database data proxies with proxies that communicate with the web services.
 
 #### Testability
 
-Unit testing should be fast.  Really fast.  Databases are slow and come with a slew of issues when testing your code via automated unit tests.  This is another scenario where _swappable_ data proxies provide great benefit.  By creating mock data proxies, you can easily inject them into your [service classes](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) and focus on testing [initialization]() logic, [validation]() and [business rule]() logic, and command logic.
+Unit testing should be fast.  Really fast.  Databases are slow and come with a slew of issues when testing your code via automated unit tests.  This is another scenario where _swappable_ data proxies provide great benefit.  By creating mock data proxies, you can easily inject them into your [service classes](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) and focus on testing [initialization]() logic, [validation]() and [business rule]() logic, and command logic.
 
 ### Available concrete implementations
 
@@ -229,6 +229,6 @@ This is a place holder for what will soon be a list of available concrete data s
 
 ### No IQueryable support?
 
-Simply put, [IQueryable](https://msdn.microsoft.com/en-us/library/vstudio/system.linq.iqueryable(v=vs.110).aspx) is a difficult interface to implement.  Because data proxy implementations can come in so many [flavors](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy#possible-implementations), IEnumerable methods were chosen to ease the pain of data proxy implementations.
+Simply put, [IQueryable](https://msdn.microsoft.com/en-us/library/vstudio/system.linq.iqueryable(v=vs.110).aspx) is a difficult interface to implement.  Because data proxy implementations can come in so many [flavors](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#possible-implementations), IEnumerable methods were chosen to ease the pain of data proxy implementations.
 
-Of course you are always free to extend your data proxies and [service classes](https://github.com/ahanusa/Peasy.NET/wiki/ServiceBase) to expose IQueryable methods.
+Of course you are always free to extend your data proxies and [service classes](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) to expose IQueryable methods.
