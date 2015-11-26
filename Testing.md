@@ -6,7 +6,7 @@ This document provides guidance and examples of how to test your concrete implem
 
 There is much debate around which stylistic unit tests are best, and essentially boils down to state-based vs. behavior-based unit tests.  There are pros and cons to each approach and these will not be covered in this documentation. 
 
-With regards to state-based testing, you can create an in-memory [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) project and use your concrete in-memory proxies in your unit tests.  To save you time, you can use an abstract base class located in the [Peasy.DataProxy.InMemory](https://github.com/ahanusa/Peasy.DataProxy.InMemory) project.  This class can be downloaded and added to your project, or by installed via the Nuget package.  More details can be found on the [project website](https://github.com/ahanusa/Peasy.DataProxy.InMemory).
+With regards to state-based testing, you can create an in-memory [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) project and use your concrete in-memory proxies in your unit tests.  To save you time, you can use an abstract base class located in the [Peasy.DataProxy.InMemory](https://github.com/peasy/Peasy.DataProxy.InMemory) project.  This class can be downloaded and added to your project, or by installed via the Nuget package.  More details can be found on the [project website](https://github.com/peasy/Peasy.DataProxy.InMemory).
 
 With regards to behavior-based unit testing, there are some really excellent tools in the .NET testing ecosystem, including [Moq](https://github.com/Moq/moq), [RhinoMocks](https://github.com/RhinoMocks/RhinoMocks), and [FakeItEasy](https://github.com/FakeItEasy/FakeItEasy) to name a few.
 
@@ -57,7 +57,7 @@ rule.Validate().ErrorMessage.ShouldBe(null);
 
 ### Testing Commands
 
-In the following example, we cover the implementation of the [DeleteOrderCommand](https://github.com/ahanusa/Peasy.NET/blob/master/Orders.com.BLL/Commands/DeleteOrderCommand.cs), which is responsible for deleting an order and all of its associated order items.  A full implementation of the command can be located [here](https://github.com/ahanusa/Peasy.NET/blob/master/Orders.com.BLL/Commands/DeleteOrderCommand.cs).
+In the following example, we cover the implementation of the [DeleteOrderCommand](https://github.com/peasy/Peasy.NET/blob/master/Orders.com.BLL/Commands/DeleteOrderCommand.cs), which is responsible for deleting an order and all of its associated order items.  A full implementation of the command can be located [here](https://github.com/peasy/Peasy.NET/blob/master/Orders.com.BLL/Commands/DeleteOrderCommand.cs).
 
 For brevity sake, we will just cover the execution method of the command, leaving out the business rule coverage.
 
@@ -75,9 +75,9 @@ protected override void OnExecute()
 }
 ```
 
-In this example, the deletion of an order and its associated order items are invoked within a [transaction context](https://github.com/ahanusa/Peasy.NET/wiki/ITransactionContext).  
+In this example, the deletion of an order and its associated order items are invoked within a [transaction context](https://github.com/peasy/Peasy.NET/wiki/ITransactionContext).  
 
-Let's take a look at how we might add code coverage around this functionality.  A full implementation of all of the tests for this class can be located [here](https://github.com/ahanusa/Peasy.NET/blob/master/Orders.com.BLL.Tests/Commands/DeleteOrderCommandTests.cs).
+Let's take a look at how we might add code coverage around this functionality.  A full implementation of all of the tests for this class can be located [here](https://github.com/peasy/Peasy.NET/blob/master/Orders.com.BLL.Tests/Commands/DeleteOrderCommandTests.cs).
 
 #### State-Based Testing Example
 
