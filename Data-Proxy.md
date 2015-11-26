@@ -227,9 +227,9 @@ Unit testing should be fast.  Really fast.  Databases are slow and come with a s
 
 The following libraries contain base class implementations that abstract communications with varying data stores.
 
-[**Peasy.DataProxy.Http**](https://github.com/peasy/Peasy.DataProxy.Http)
+[**Peasy.DataProxy.Http**](https://github.com/peasy/Peasy.DataProxy.Http) - An abstract implementation of Peasy.IDataProxy that communicates with HTTP services
 
-[**Peasy.DataProxy.InMemory**](https://github.com/peasy/Peasy.DataProxy.InMemory)
+[**Peasy.DataProxy.InMemory**](https://github.com/peasy/Peasy.DataProxy.InMemory) - An in-memory implementation of Peasy.IDataProxy
 
 ### No IQueryable support?
 
