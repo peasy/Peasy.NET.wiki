@@ -227,6 +227,8 @@ Unit testing should be fast.  Really fast.  Databases are slow and come with a s
 
 The following libraries contain base class implementations that abstract communications with varying data stores.
 
+[**Peasy.DataProxy.EF6**](https://github.com/peasy/Peasy.DataProxy.EF6) - An abstract implementation of Peasy.IDataProxy that communicates with databases via Entity Framework 6.0
+
 [**Peasy.DataProxy.Http**](https://github.com/peasy/Peasy.DataProxy.Http) - An abstract implementation of Peasy.IDataProxy that communicates with HTTP services
 
 [**Peasy.DataProxy.InMemory**](https://github.com/peasy/Peasy.DataProxy.InMemory) - An in-memory implementation of Peasy.IDataProxy
