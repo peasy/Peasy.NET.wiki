@@ -332,7 +332,7 @@ protected override IEnumerable<System.ComponentModel.DataAnnotations.ValidationR
     var validationErrors = GetValidationResultsForInsert(entity, context);
     if (!validationErrors.Any())
     {
-        var businessRuleErrors = GetBusinessRulesForInsert(entity, context).GetBusinessRulesResults();
+        var businessRuleErrors = GetBusinessRulesForInsert(entity, context).GetValidationResults();
         validationErrors.Concat(businessRuleErrors);
     }
     return validationErrors;
