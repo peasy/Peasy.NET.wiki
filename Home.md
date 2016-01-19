@@ -25,7 +25,7 @@ Here are the concerns that Peasy was designed to address:
 
 A full implementation of a middle tier built with peasy and sample consumer clients (WPF, Web API, etc.) can be found in the Github repo [here](https://github.com/peasy/Samples).  You can clone the repo or download the entire project as a [zip](https://github.com/peasy/samples/archive/master.zip).
 
-Once downloaded, open Orders.com.sln with Visual Studio, set the WPF project and Web Api projects as the startup projects and run.
+Once downloaded, open Orders.com.sln with Visual Studio, set the WPF or ASP.NET MVC project as the startup project and run.  More information about the samples application can be found [here](https://github.com/peasy/Samples).
 
 ### The simplest possible example
 
