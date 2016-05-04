@@ -2,7 +2,7 @@
 
 #### Possible implementations
 
-* Relational Databases - SQL Server, MySQL, Oracle, etc.
+* Relational Databases - SQL Server, SQLite, MySQL, Oracle, etc.
 * Document (NoSQL) Databases - RavenDB, MongoDB, VelocityDB, etc.
 * Services - HTTP, SOAP, etc.
 * Cache Stores - ASP.NET & Azure caching, Redis, etc.
