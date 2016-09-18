@@ -2,7 +2,7 @@ When a [service command method](https://github.com/peasy/Peasy.NET/wiki/ServiceB
 
 Business rules cover a wide array of use cases.  For example, you may want a business rule that states that new customers have to be at least 18 years old, or you may want to ensure that an item can't be deleted from a data store if it has been shipped.  
 
-You may also want authorization rules to allow or prohibit access to particular service [commands](https://github.com/peasy/Peasy.NET/wiki/Command).  For example, administrators are the only users that can insert or update product information.
+You may also want authorization rules to allow or prohibit access to particular service [commands](https://github.com/peasy/Peasy.NET/wiki/Command).  For example, administrators might be the only users that can insert or update product information.
 
 The Peasy Business Rules Engine is at the heart of the Peasy framework, and offers an extremely efficient, thread-safe, and reusable way to create rules that are easily maintainable and testable.  Rules themselves are extremely easy to create and consume, offer synchronous and asynchronous support, and are flexible in that they cover many common use cases.
 
