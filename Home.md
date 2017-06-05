@@ -4,10 +4,6 @@
 
 There are few middle tier .NET frameworks in existence, and the ones that exist cost money and/or come with a HUGE learning curve.  Peasy is a middle tier framework that offers an extremely easy to use and flexible rules engine and was designed to address common challenges such as concurrency handling, transactional support, fault tolerance, threading, scalability, async and multiple client support, and easy testability, all without the huge learning curve!  
 
-[Peasy.Core](https://github.com/peasy/Peasy.NET/tree/master/Peasy.Core) is the core framework that offers a minimalist set of base class functionality.  You can use this framework to develop your own opinionated functionality.
-
-[Peasy](https://github.com/peasy/Peasy.NET/tree/master/Peasy) extends [Peasy.Core](https://github.com/peasy/Peasy.NET/tree/master/Peasy.Core) and offers additional opinionated functionality, such as concurrency handling, transactional support, fault tolerance, and [optional field updating support](https://github.com/peasy/Peasy.NET/wiki/BusinessServiceBase#opt-out-field-update-support).  It was designed to save you from countless hours of design and development time.  
-
 Here are the concerns that Peasy was designed to address:
 
 - Easy to use [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules)/[business rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) engine
