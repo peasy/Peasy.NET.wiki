@@ -17,7 +17,7 @@ Here's an example:
 ```c#
 public class CustomerService : Peasy.BusinessServiceBase<Customer, int>
 {
-    public CustomerService(Peasy.Core.IServiceDataProxy<Customer, int> dataProxy) : base(dataProxy)
+    public CustomerService(IServiceDataProxy<Customer, int> dataProxy) : base(dataProxy)
     {
     }
 }
@@ -30,7 +30,7 @@ The CustomerService class inherits from [Peasy.BusinessServiceBase](https://gith
 
 Concurrency handling can be easily achieved by [creating a concrete implementation of BusinessServiceBase](https://github.com/ahanusa/Peasy.NET/wiki/BusinessServiceBase#creating-a-business-service) and having the dependent [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) implement [IVersionContainer](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/IVersionContainer.cs).
 
-BusinessServiceBase overrides [ServiceBase.Update](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L455) and [ServiceBase.UpdateAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L495) providing it's own implementations [here](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs#L46) and [here](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs#L75), respectively.  These methods check whether the supplied DTO implements the IVersionContainer interface.  If it does, they compare the [```Version```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/IVersionContainer.cs#L5) value against the value that is currently in the data store.  In the event that the versions are different, BusinessServiceBase throws a [ConcurrencyException](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/Exception/ConcurrencyException.cs), otherwise it allows execution flow to continue.
+BusinessServiceBase overrides [ServiceBase.Update](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ServiceBase.cs#L455) and [ServiceBase.UpdateAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ServiceBase.cs#L495) providing it's own implementations [here](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs#L46) and [here](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs#L75), respectively.  These methods check whether the supplied DTO implements the IVersionContainer interface.  If it does, they compare the [```Version```](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/IVersionContainer.cs#L5) value against the value that is currently in the data store.  In the event that the versions are different, BusinessServiceBase throws a [ConcurrencyException](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/Exception/ConcurrencyException.cs), otherwise it allows execution flow to continue.
 
 It is important to note that the [data proxy](https://github.com/ahanusa/Peasy.NET/wiki/Data-Proxy) that is injected into an instance of the BusinessServiceBase must handle the updating and retrieval of the DTO.```Version``` property for concurrency to work properly.
 
@@ -40,7 +40,7 @@ When your service classes expose [DTOs](https://github.com/ahanusa/Peasy.NET/wik
 
 BusinessServiceBase provides opt-out support that prevents changes of certain fields of DTOs.  This can be easily achieved by applying the [System.ComponentModel.DataAnnotations.Editable](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations.editableattribute(v=vs.110).aspx) attribute to any properties in your DTOs that you want to opt-out of during the update process.
 
-BusinessServiceBase overrides [ServiceBase.Update](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L455) and [ServiceBase.UpdateAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L495) providing it's own implementations [here](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs#L46) and [here](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs#L75), respectively.  These methods first query the current DTO representation from the data store, scan the supplied DTO argument for any properties applied with the ```Editable(false)``` attribute, and reverts each property value back to its current state in the data store.
+BusinessServiceBase overrides [ServiceBase.Update](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ServiceBase.cs#L455) and [ServiceBase.UpdateAsync](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/ServiceBase.cs#L495) providing it's own implementations [here](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs#L46) and [here](https://github.com/ahanusa/Peasy.NET/blob/master/Peasy/BusinessServiceBase.cs#L75), respectively.  These methods first query the current DTO representation from the data store, scan the supplied DTO argument for any properties applied with the ```Editable(false)``` attribute, and reverts each property value back to its current state in the data store.
 
 Here's an example of a DTO with the ```Editable(false)``` attribute applied:
 
