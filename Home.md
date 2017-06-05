@@ -27,18 +27,18 @@ Once downloaded, open Orders.com.sln with Visual Studio, set the WPF or ASP.NET 
 
 Start by creating a solution with a class library project.  Then install the [peasy nuget package](https://www.nuget.org/packages/Peasy/) or clone the [repo](https://github.com/peasy/Peasy.NET). 
 
-Next create a [domain object (DTO)](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<T>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs):
+Next create a [domain object (DTO)](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<T>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDomainObject.cs):
 ```c#
-public class Person : Peasy.Core.IDomainObject<int>
+public class Person : IDomainObject<int>
 {
     public int ID { get; set; }
     public string Name { get; set; }
     public string City { get; set; }
 }
 ```
-Then create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) (aka repository) that implements [```IDataProxy<T, TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDataProxy.cs) (most method implementations left out for brevity):
+Then create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) (aka repository) that implements [```IDataProxy<T, TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDataProxy.cs) (most method implementations left out for brevity):
 ```c#
-public class PersonMockDataProxy : Peasy.Core.IDataProxy<Person, int>
+public class PersonMockDataProxy : IDataProxy<Person, int>
 {
     public IEnumerable<Person> GetAll()
     {
@@ -98,9 +98,9 @@ public class PersonMockDataProxy : Peasy.Core.IDataProxy<Person, int>
 ```
 Finally, create a [service class](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), which exposes CRUD commands responsible for subjecting IDataProxy invocations to business rules before execution:
 ```c#
-public class PersonService : Peasy.Core.ServiceBase<Person, int>
+public class PersonService : ServiceBase<Person, int>
 {
-    public PersonService(Peasy.Core.IDataProxy<Person, int> dataProxy) : base(dataProxy)
+    public PersonService(IDataProxy<Person, int> dataProxy) : base(dataProxy)
     {
     }
 }
@@ -124,7 +124,7 @@ if (insertResult.Success)
 ```
 Let's create a [business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) whose execution must be successful before the call to IDataProxy.Insert is invoked
 ```c#
-public class PersonNameRule : Peasy.Core.RuleBase
+public class PersonNameRule : RuleBase
 {
     private string _name;
 
@@ -144,9 +144,7 @@ public class PersonNameRule : Peasy.Core.RuleBase
 ``` 
 And wire it up in our PersonService to ensure that it gets fired before inserts:
 ```c#
-using Peasy.Core;
-
-public class PersonService : Peasy.Core.ServiceBase<Person, int>
+public class PersonService : ServiceBase<Person, int>
 {
     public PersonService(IDataProxy<Person, int> dataProxy) : base(dataProxy)
     {
@@ -176,7 +174,7 @@ else
 ```
 Let's create one more [rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules), just for fun:
 ```c#
-public class ValidCityRule : Peasy.Core.RuleBase
+public class ValidCityRule : RuleBase
 {
     private string _city;
 
@@ -196,7 +194,7 @@ public class ValidCityRule : Peasy.Core.RuleBase
 ```
 We'll associate this one with inserts too:
 ```c#
-public class PersonService : Peasy.Core.ServiceBase<Person, int>
+public class PersonService : ServiceBase<Person, int>
 {
     public PersonService(IDataProxy<Person, int> dataProxy) : base(dataProxy)
     {
@@ -245,10 +243,10 @@ else
 
 Async support exists, we just need to wire up a few things to ensure that our code is subjected to the [asynchronous pipeline](https://github.com/peasy/Peasy.NET/wiki/The-Asynchronous-Pipeline).
 
-Drawing from the PersonService example, let's wire up the business rules by overriding  [```GetBusinessRulesForInsertAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L163):
+Drawing from the PersonService example, let's wire up the business rules by overriding  [```GetBusinessRulesForInsertAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ServiceBase.cs#L163):
 
 ```c#
-public class PersonService : Peasy.Core.ServiceBase<Person, int>
+public class PersonService : ServiceBase<Person, int>
 {
     public PersonService(IDataProxy<Person, int> dataProxy) : base(dataProxy)
     {
@@ -266,11 +264,11 @@ public class PersonService : Peasy.Core.ServiceBase<Person, int>
     }
 }
 ```
-Notice that we simply marked the [```GetBusinessRulesForInsertAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/ServiceBase.cs#L163) override with the ```async``` keyword and marshalled the call to GetBusinessRulesForInsert.  Sometimes you might want to asynchronously [acquire data that can be shared among rules](https://github.com/peasy/Peasy.NET/wiki/servicebase#wiring-up-business-rules-that-consume-data-proxy-data) and it is within the GetBusinessRulesForInsertAsync override where this can be done.
+Notice that we simply marked the [```GetBusinessRulesForInsertAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ServiceBase.cs#L163) override with the ```async``` keyword and marshalled the call to GetBusinessRulesForInsert.  Sometimes you might want to asynchronously [acquire data that can be shared among rules](https://github.com/peasy/Peasy.NET/wiki/servicebase#wiring-up-business-rules-that-consume-data-proxy-data) and it is within the GetBusinessRulesForInsertAsync override where this can be done.
 
 One final step - let's add async support to the PersonNameRule (skipping async support for the city rule for the sake of brevity):
 ```c#
-public class PersonNameRule : Peasy.Core.RuleBase
+public class PersonNameRule : RuleBase
 {
     private string _name;
 
@@ -293,7 +291,7 @@ public class PersonNameRule : Peasy.Core.RuleBase
     }
 }
 ```
-Again, we simply marked [```OnValidateAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L114) with the ```async``` keyword and marshaled the call to the synchronous ```OnValidate``` method.  At times you will need to [pass a data proxy to a rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule) and execute it asynchronously for data validation.
+Again, we simply marked [```OnValidateAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/RuleBase.cs#L114) with the ```async``` keyword and marshaled the call to the synchronous ```OnValidate``` method.  At times you will need to [pass a data proxy to a rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule) and execute it asynchronously for data validation.
 
 As for our data proxy implementation, we can use our existing mock data proxy implementation as defined earlier in this tutorial.  However, it should be noted that we *cheated* in ```PersonMockDataProxy.GetAllAsync``` by simply marking the method ```async``` and marshalling the call to ```GetAll```.  Normally, you would invoke an asynchronous [Entity Framework](https://msdn.microsoft.com/en-us/data/ef.aspx), [RavenDB](http://ravendb.net), etc. method call (example [here](https://github.com/peasy/Peasy.NET/wiki/data-proxy#sample-implementation-using-entity-framework)) or make an out-of-band async call to an HTTP/SOAP service, etc.
 
