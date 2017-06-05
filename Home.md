@@ -156,7 +156,7 @@ public class PersonService : ServiceBase<Person, int>
     }
 }
 ```
-Testing it out (being sure to add a reference to [System.ComponentModel.DataAnnotations](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations(v=vs.110).aspx))...
+Testing it out (being sure to add a reference to [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations/4.3.0)...
 ```c#
 var service = new PersonService(new PersonMockDataProxy());
 var newPerson = new Person() { Name = "Fred Jones", City = "Madison" };
