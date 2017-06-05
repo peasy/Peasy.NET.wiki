@@ -19,9 +19,9 @@ Rules themselves are extremely easy to create and consume, offer synchronous and
 ### Creating a business rule
 
 To create a business rule, simply:
-* Create a class that inherits from [Peasy.Core.RuleBase](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs)
-* Override [```OnValidate```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L112) and/or [```OnValidateAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L114). Should I implement [both](https://github.com/peasy/Peasy.NET/wiki/Sync-or-Async%3F)?
-* Invoke [```Invalidate```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/RuleBase.cs#L123) if the rule does not pass
+* Create a class that inherits from [RuleBase](https://github.com/peasy/Peasy.NET/blob/master/Peasy/RuleBase.cs)
+* Override [```OnValidate```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/RuleBase.cs#L112) and/or [```OnValidateAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/RuleBase.cs#L114). Should I implement [both](https://github.com/peasy/Peasy.NET/wiki/Sync-or-Async%3F)?
+* Invoke [```Invalidate```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/RuleBase.cs#L123) if the rule does not pass
 
 ```c#
 public class CustomerAgeVerificationRule : RuleBase
@@ -108,7 +108,7 @@ public class CanDeleteOrderItemRule : RuleBase
 
 ### Chaining business rules
 
-Business rule execution can be expensive, especially if a rule requires data from a data source which could result in a hit to a database or a call to a an external service, such as an HTTP or SOAP service.  To help circumvent potentially expensive data retrievals, ```Peasy.Core.RuleBase``` exposes ```IfValidThenValidate()```, which accepts a ```params``` list of ```Peasy.Core.IRule```, and will only be validated in the event that the parent rule's validation is successful.  
+Business rule execution can be expensive, especially if a rule requires data from a data source which could result in a hit to a database or a call to a an external service, such as an HTTP or SOAP service.  To help circumvent potentially expensive data retrievals, ```RuleBase``` exposes ```IfValidThenValidate()```, which accepts a ```params``` list of ```IRule```, and will only be validated in the event that the parent rule's validation is successful.  
 
 Let's take a look at an example:
 
