@@ -10,7 +10,7 @@ Here's a sample DTO with validation attributes applied:
 ```c#
 using System.ComponentModel.DataAnnotations;
    
-public class Customer : Peasy.Core.IDomainObject<int>
+public class Customer : IDomainObject<int>
 {
     public int ID { get; set; }
     [Required]
@@ -38,7 +38,7 @@ Peasy offers the PeasyRequiredAttribute which when applied to string, DateTime, 
 Here's an example:
 
 ```c#
-public class Customer : Peasy.Core.IDomainObject<int>
+public class Customer : IDomainObject<int>
 {
     public int ID { get; set; }
     [PeasyRequired]

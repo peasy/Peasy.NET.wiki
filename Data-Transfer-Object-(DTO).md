@@ -4,7 +4,7 @@ DTOs should be simple property bags and should not contain any business logic di
 
 Here is a sample DTO:
 ```c#
-public class Customer: Peasy.Core.IDomainObject<int>
+public class Customer: IDomainObject<int>
 {
     public int ID { get; set; }
     public string Name { get; set; }
@@ -12,7 +12,7 @@ public class Customer: Peasy.Core.IDomainObject<int>
 }
 ```
 
-Notice that the Customer DTO implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy.Core/IDomainObject.cs).  This interface exposes an ID field which Peasy relies on and becomes the type (```int```) specified in ```TKey```.
+Notice that the Customer DTO implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDomainObject.cs).  This interface exposes an ID field which Peasy relies on and becomes the type (```int```) specified in ```TKey```.
 
 Also note that the Customer DTO does not expose lists of children (or aggregates).  Peasy was designed to free ourselves from complications we often face with [domain-driven](https://en.wikipedia.org/wiki/Domain-driven_design) designs, and favors a more [linear approach](https://github.com/peasy/Peasy.NET/wiki/Linear-design-approach) to design and development.
 
@@ -23,7 +23,7 @@ In this scenario, all that needs to be done is to create an ID property on your 
 Here's an example: 
 
 ```c#
-    public class Customer: Peasy.Core.IDomainObject<int>
+    public class Customer: IDomainObject<int>
     {
         public int ID { get; set; }
         public string Name { get; set; }
