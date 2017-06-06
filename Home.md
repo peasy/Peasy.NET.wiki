@@ -29,6 +29,8 @@ Start by creating a solution with a class library project.  Then install the [pe
 
 Next create a [domain object (DTO)](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<T>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDomainObject.cs):
 ```c#
+using Peasy;
+
 public class Person : IDomainObject<int>
 {
     public int ID { get; set; }
@@ -38,6 +40,11 @@ public class Person : IDomainObject<int>
 ```
 Then create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) (aka repository) that implements [```IDataProxy<T, TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDataProxy.cs) (most method implementations left out for brevity):
 ```c#
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Peasy;
+
 public class PersonMockDataProxy : IDataProxy<Person, int>
 {
     public IEnumerable<Person> GetAll()
@@ -98,6 +105,8 @@ public class PersonMockDataProxy : IDataProxy<Person, int>
 ```
 Finally, create a [service class](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), which exposes CRUD commands responsible for subjecting IDataProxy invocations to business rules before execution:
 ```c#
+using Peasy;
+
 public class PersonService : ServiceBase<Person, int>
 {
     public PersonService(IDataProxy<Person, int> dataProxy) : base(dataProxy)
