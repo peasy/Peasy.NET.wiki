@@ -73,7 +73,7 @@ In this example, the ```Version``` property is applied with the ```Editable(fals
 
 #### Reverting nullable foreign key properties from _0_ to NULL
 
-In most databases, foreign key values cannot be zero due to foreign key constraints.  Because you sometimes can't control what a client does with your [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) while it is in their possession, its often a good idea to assume that clients will modify certain values of your DTO with bad data unintentionally.
+In most databases, foreign key values cannot be zero due to foreign key constraints.  Because you sometimes can't control what a client does with your [DTO](https://github.com/ahanusa/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) while in their possession, it's a good idea to assume that clients will modify certain values of your DTO with bad data unintentionally.
 
 Without pointing fingers, there are many control toolkits out there that often don't do so well with null values.  These controls often times like to set null values to _0_.  When these modified DTOs reach your execution pipeline and it's time to persist the DTO in the data store, you only have foreign key exceptions to look forward to.
 
