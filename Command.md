@@ -101,7 +101,7 @@ As part of our contractual agreement, we override the ```OnExecute``` method.  W
 
 Note that our InventoryItem DTO (retrieved via ```_inventoryDataProxy.GetByProduct```) implements [IVersionContainer](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IVersionContainer.cs) to support [concurrency](https://github.com/peasy/Peasy.NET/wiki/BusinessServiceBase#concurrency-handling) handling.  In the event that the retrieved inventory item changes between the time it was retrieved and the time in which it was updated, the data proxy will not be able to locate that item on update and an exception will be raised.  It should also be noted that in this case, it is the responsibility of the inventory data proxy to attempt to update the supplied DTO based on the DTO.``ID`` and DTO.```Version``` values, as is done in [this](https://github.com/peasy/Peasy.DataProxy.InMemory/blob/master/Peasy.DataProxy.InMemory/InMemoryDataProxyBase.cs#L79) example.
 
-We also override the ```GetErrors``` method, and return a combined list of errors specific to the order item as well as the inventory service.
+We also override the ```GetErrors``` method, and returning a rule specific to the current order item.
 
 Note: For brevity, the ShipOrderItemCommand supports the [synchronous pipeline](https://github.com/peasy/Peasy.NET/wiki/The-Synchronous-Pipeline) only.  You can see a full synchronous and asynchronous implementation of ShipOrderItemCommand [here](https://github.com/peasy/Samples/blob/master/Orders.com.BLL/Commands/ShipOrderItemCommand.cs).
 
