@@ -250,6 +250,7 @@ Drawing from the PersonService example, let's wire up the business rules by over
 
 ```c#
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Peasy;
 
 public class PersonService : ServiceBase<Person, int>
@@ -274,6 +275,7 @@ Notice that we simply marked the [```GetBusinessRulesForInsertAsync```](https://
 
 One final step - let's add async support to the PersonNameRule (skipping async support for the city rule for the sake of brevity):
 ```c#
+using System.Threading.Tasks;
 using Peasy;
 
 public class PersonNameRule : RuleBase
