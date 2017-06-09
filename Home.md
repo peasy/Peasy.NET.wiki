@@ -88,6 +88,7 @@ public class PersonMockDataProxy : IDataProxy<Person, int>
 ```
 Finally, create a [service class](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), which exposes CRUD commands responsible for subjecting IDataProxy invocations to business rules before execution:
 ```c#
+using System.Collections.Generic;
 using Peasy;
 
 public class PersonService : ServiceBase<Person, int>
@@ -116,6 +117,8 @@ if (insertResult.Success)
 ```
 Let's create a [business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) whose execution must be successful before the call to IDataProxy.Insert is invoked
 ```c#
+using Peasy;
+
 public class PersonNameRule : RuleBase
 {
     private string _name;
@@ -136,6 +139,9 @@ public class PersonNameRule : RuleBase
 ``` 
 And wire it up in our PersonService to ensure that it gets fired before inserts:
 ```c#
+using System.Collections.Generic;
+using Peasy;
+
 public class PersonService : ServiceBase<Person, int>
 {
     public PersonService(IDataProxy<Person, int> dataProxy) : base(dataProxy)
@@ -166,6 +172,8 @@ else
 ```
 Let's create one more [rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules), just for fun:
 ```c#
+using Peasy;
+
 public class ValidCityRule : RuleBase
 {
     private string _city;
@@ -186,6 +194,9 @@ public class ValidCityRule : RuleBase
 ```
 We'll associate this one with inserts too:
 ```c#
+using System.Collections.Generic;
+using Peasy;
+
 public class PersonService : ServiceBase<Person, int>
 {
     public PersonService(IDataProxy<Person, int> dataProxy) : base(dataProxy)
@@ -238,6 +249,9 @@ Async support exists, we just need to wire up a few things to ensure that our co
 Drawing from the PersonService example, let's wire up the business rules by overriding  [```GetBusinessRulesForInsertAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ServiceBase.cs#L163):
 
 ```c#
+using System.Collections.Generic;
+using Peasy;
+
 public class PersonService : ServiceBase<Person, int>
 {
     public PersonService(IDataProxy<Person, int> dataProxy) : base(dataProxy)
@@ -260,6 +274,8 @@ Notice that we simply marked the [```GetBusinessRulesForInsertAsync```](https://
 
 One final step - let's add async support to the PersonNameRule (skipping async support for the city rule for the sake of brevity):
 ```c#
+using Peasy;
+
 public class PersonNameRule : RuleBase
 {
     private string _name;
