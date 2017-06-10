@@ -10,7 +10,7 @@ Once downloaded, open Orders.com.sln with Visual Studio, set the WPF or ASP.NET 
 
 Feeling lazy?  You can download this sample!
 
-[.NET Core (vs code)](https://github.com/ahanusa/PeasyDotNetCoreSample)
+- [.NET Core and Visual Studio Code](https://github.com/ahanusa/PeasyDotNetCoreSample)
 
 Start by creating a solution with a class library project.  Then install the [peasy nuget package](https://www.nuget.org/packages/Peasy/) or clone the [repo](https://github.com/peasy/Peasy.NET) and set a project reference accordingly.
 
