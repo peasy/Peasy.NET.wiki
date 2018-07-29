@@ -1,4 +1,4 @@
-[ITransactionContext](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ITransactionContext.cs) is the actor within the peasy framework that helps with [transactional support](https://en.wikipedia.org/wiki/Database_transaction) and [fault tolerance](https://en.wikipedia.org/wiki/Fault_tolerance).
+[ITransactionContext](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ITransactionContext.cs) is the actor within the peasy framework that helps with [transactional support](https://en.wikipedia.org/wiki/Database_transaction) and [fault tolerance](https://en.wikipedia.org/wiki/Fault_tolerance).
 
 Many times you will create a [command](https://github.com/peasy/Peasy.NET/wiki/Command) that orchestrates updates against multiple [data proxies](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).  In addition, you might need a workflow such as this to execute atomically, either succeeding or failing as a whole.  
 
@@ -14,13 +14,13 @@ While not a trivial task, you can create a concrete implementation of ITransacti
 
 ### Public methods
 
-### [Execute](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L8)
+### [Execute](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ITransactionContext.cs#L8)
 
-Overloaded method that accepts an [```Action```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Func```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be synchronously executed within a transaction.  Based on the supplied argument, Execute will return [```void```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L8) or an object of type [```T```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L9).
+Overloaded method that accepts an [```Action```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Func```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be synchronously executed within a transaction.  Based on the supplied argument, Execute will return [```void```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ITransactionContext.cs#L8) or an object of type [```T```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ITransactionContext.cs#L9).
 
-### [ExecuteAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L11)
+### [ExecuteAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ITransactionContext.cs#L11)
 
-Overloaded method that accepts a [```Task<Action>```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Task<Func>```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be asynchronously executed within a transaction.  Based on the supplied argument, Execute will return [```Task```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L11) or a [```Task<T>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ITransactionContext.cs#L10).
+Overloaded method that accepts a [```Task<Action>```](https://msdn.microsoft.com/en-us/library/system.action(v=vs.110).aspx) or [```Task<Func>```](https://msdn.microsoft.com/en-us/library/bb549151(v=vs.110).aspx) that will be asynchronously executed within a transaction.  Based on the supplied argument, Execute will return [```Task```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ITransactionContext.cs#L11) or a [```Task<T>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ITransactionContext.cs#L10).
 
 ### Sample consumption scenario
 

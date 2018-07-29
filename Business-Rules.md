@@ -19,9 +19,9 @@ Rules themselves are extremely easy to create and consume, offer synchronous and
 ### Creating a business rule
 
 To create a business rule, simply:
-* Create a class that inherits from [RuleBase](https://github.com/peasy/Peasy.NET/blob/master/Peasy/RuleBase.cs)
-* Override [```OnValidate```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/RuleBase.cs#L112) and/or [```OnValidateAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/RuleBase.cs#L114). Should I implement [both](https://github.com/peasy/Peasy.NET/wiki/Sync-or-Async%3F)?
-* Invoke [```Invalidate```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/RuleBase.cs#L123) if the rule does not pass
+* Create a class that inherits from [RuleBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/RuleBase.cs)
+* Override [```OnValidate```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/RuleBase.cs#L112) and/or [```OnValidateAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/RuleBase.cs#L114). Should I implement [both](https://github.com/peasy/Peasy.NET/wiki/Sync-or-Async%3F)?
+* Invoke [```Invalidate```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/RuleBase.cs#L123) if the rule does not pass
 
 ```c#
 public class CustomerAgeVerificationRule : RuleBase

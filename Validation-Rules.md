@@ -32,7 +32,7 @@ To address this limitation, Peasy offers the [PeasyRequiredAttribute](https://gi
 
 ### Peasy Validation Attributes
 
-#### [PeasyRequiredAttribute](https://github.com/peasy/Peasy.NET/blob/master/Peasy/Attributes/PeasyRequiredAttribute.cs)
+#### [PeasyRequiredAttribute](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Attributes/PeasyRequiredAttribute.cs)
 Peasy offers the PeasyRequiredAttribute which when applied to string, DateTime, and non-generic numeric properties (Int, Decimal, etc.), validation will fail when these values are not set.
 
 Here's an example:

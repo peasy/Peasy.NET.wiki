@@ -1,4 +1,4 @@
-[Command](https://github.com/Peasy/Peasy.NET/blob/master/Peasy/Command.cs) is the actor responsible for orchestrating the execution of [initialization logic](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [validation](https://github.com/Peasy/Peasy.NET/wiki/Validation-Rules)/[business](https://github.com/Peasy/Peasy.NET/wiki/Business-Rules) rule execution, and command logic ([data proxy](https://github.com/Peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.), respectively.  Command implements [ICommand](https://github.com/Peasy/Peasy.NET/blob/master/Peasy/ICommand.cs), and custom implementations can be consumed directly or exposed via [custom service command methods](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods) of your [service class](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase) implementations.  
+[Command](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs) is the actor responsible for orchestrating the execution of [initialization logic](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [validation](https://github.com/Peasy/Peasy.NET/wiki/Validation-Rules)/[business](https://github.com/Peasy/Peasy.NET/wiki/Business-Rules) rule execution, and command logic ([data proxy](https://github.com/Peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.), respectively.  Command implements [ICommand](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ICommand.cs), and custom implementations can be consumed directly or exposed via [custom service command methods](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods) of your [service class](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase) implementations.  
 
 A command can be executed [synchronously](https://github.com/Peasy/Peasy.NET/wiki/Command#synchronous-support) or [asynchronously](https://github.com/Peasy/Peasy.NET/wiki/Command#asynchronous-support) and returns an [ExecutionResult](https://github.com/Peasy/Peasy.NET/wiki/ExecutionResult).  The ExecutionResult simply contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.  
 
@@ -8,11 +8,11 @@ A command can be executed [synchronously](https://github.com/Peasy/Peasy.NET/wik
 
 ### Public methods
 
-#### [Execute](https://github.com/Peasy/Peasy.NET/blob/master/Peasy/Command.cs#L16)
+#### [Execute](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L16)
 
 Synchronously executes [initialization logic](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [validation](https://github.com/Peasy/Peasy.NET/wiki/Validation-Rules)/[business](https://github.com/Peasy/Peasy.NET/wiki/Business-Rules) rule execution, and command logic ([data proxy](https://github.com/Peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.).
 
-#### [ExecuteAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy/Command.cs#L39)
+#### [ExecuteAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L39)
 
 Asynchronously executes [initialization logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules)/[business](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rule execution, and command logic ([data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.).
 
@@ -24,7 +24,7 @@ This execution can occur synchronously or asynchronously.  Viewing the sequences
 
 ### Creating a command derived from Command
 
-The easiest way to create a custom command is to inherit from [```Command```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/Command.cs#L11) or [```Command<T>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/Command.cs#L95).
+The easiest way to create a custom command is to inherit from [```Command```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L11) or [```Command<T>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L95).
 
 Inheriting from ```Command``` returns ```void``` on synchronous execution and ```Task``` on asynchronous execution via [ExecutionResult](https://github.com/peasy/Peasy.NET/wiki/ExecutionResult).
 
@@ -33,12 +33,12 @@ Inheriting from ```Command<T>``` returns the object specified by ```T``` on sync
 Next decide whether you want to support synchronous behavior, asynchronous behavior, or [both](https://github.com/peasy/Peasy.NET/wiki/Sync-or-Async%3F).  For each [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline), there is 1 contractual and 1 optional obligation that must be made when inheriting from Command:
 
 #### Synchronous Support:
-1. Override [```OnExecute```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/Command.cs#L62) - this method is invoked synchronously via [```Command.Execute```](https://github.com/peasy/Peasy.NET/wiki/Command#execute) and conditionally invoked based on the absence of any errors returned from ```GetErrors```.
-2. Override [```GetErrors```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/Command.cs#L81)(optional) - this method can be overridden to execute custom business rules before ```OnExecute``` is invoked.
+1. Override [```OnExecute```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L62) - this method is invoked synchronously via [```Command.Execute```](https://github.com/peasy/Peasy.NET/wiki/Command#execute) and conditionally invoked based on the absence of any errors returned from ```GetErrors```.
+2. Override [```GetErrors```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L81)(optional) - this method can be overridden to execute custom business rules before ```OnExecute``` is invoked.
 
 #### Asynchronous Support:
-1. Override [```OnExecuteAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/Command.cs#L67) - this method is invoked asynchronously via [```Command.ExecuteAsync```](https://github.com/peasy/Peasy.NET/wiki/Command#executeasync) and conditionally invoked based on the absence of any errors returned from ```GetErrorsAsync```.
-2. Override [```GetErrorsAsync```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/Command.cs#L86)(optional) - this method can be overridden to execute custom business rules before ```OnExecuteAsync``` is invoked.
+1. Override [```OnExecuteAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L67) - this method is invoked asynchronously via [```Command.ExecuteAsync```](https://github.com/peasy/Peasy.NET/wiki/Command#executeasync) and conditionally invoked based on the absence of any errors returned from ```GetErrorsAsync```.
+2. Override [```GetErrorsAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L86)(optional) - this method can be overridden to execute custom business rules before ```OnExecuteAsync``` is invoked.
 
 Here is a custom command that orchestrates the shipping of an order item:
 
@@ -99,7 +99,7 @@ In this example, the ShipOrderItemCommand is responsible for a few things.
 
 As part of our contractual agreement, we override the ```OnExecute``` method.  Within this method, we orchestrate decrementing inventory via the inventory data proxy and updating the status of the order item.  In the event that there is insufficient inventory, we set the state of the order item to _BackOrder_, otherwise we set it to _Shipped_.  Lastly, to provide some [fault tolerance](https://github.com/peasy/Peasy.NET/wiki/ITransactionContext) around this orchestration, we subject the code to the [ITransactionContext.Execute](https://github.com/peasy/Peasy.NET/wiki/ITransactionContext#execute) method. 
 
-Note that our InventoryItem DTO (retrieved via ```_inventoryDataProxy.GetByProduct```) implements [IVersionContainer](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IVersionContainer.cs) to support [concurrency](https://github.com/peasy/Peasy.NET/wiki/BusinessServiceBase#concurrency-handling) handling.  In the event that the retrieved inventory item changes between the time it was retrieved and the time in which it was updated, the data proxy will not be able to locate that item on update and an exception will be raised.  It should also be noted that in this case, it is the responsibility of the inventory data proxy to attempt to update the supplied DTO based on the DTO.``ID`` and DTO.```Version``` values, as is done in [this](https://github.com/peasy/Peasy.DataProxy.InMemory/blob/master/Peasy.DataProxy.InMemory/InMemoryDataProxyBase.cs#L79) example.
+Note that our InventoryItem DTO (retrieved via ```_inventoryDataProxy.GetByProduct```) implements [IVersionContainer](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IVersionContainer.cs) to support [concurrency](https://github.com/peasy/Peasy.NET/wiki/BusinessServiceBase#concurrency-handling) handling.  In the event that the retrieved inventory item changes between the time it was retrieved and the time in which it was updated, the data proxy will not be able to locate that item on update and an exception will be raised.  It should also be noted that in this case, it is the responsibility of the inventory data proxy to attempt to update the supplied DTO based on the DTO.``ID`` and DTO.```Version``` values, as is done in [this](https://github.com/peasy/Peasy.DataProxy.InMemory/blob/master/Peasy.DataProxy.InMemory/InMemoryDataProxyBase.cs#L79) example.
 
 We also override the ```GetErrors``` method, and returning a rule specific to the current order item.
 
@@ -107,4 +107,4 @@ Note: For brevity, the ShipOrderItemCommand supports the [synchronous pipeline](
 
 While this example is a bit _busy_, hopefully it provides a better picture of when you'd want to create your own custom command over using the more convenient [ServiceCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand).
 
-As stated previously, Command has a very specific orchestration workflow with hooks that give you opportunities to inject logic and or business rules before actual command logic execution.  However, sometimes you may want to define your own execution workflow that provides more granular orchestration steps.  In this case, you can create a custom command that implements [ICommand](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ICommand.cs) directly.
+As stated previously, Command has a very specific orchestration workflow with hooks that give you opportunities to inject logic and or business rules before actual command logic execution.  However, sometimes you may want to define your own execution workflow that provides more granular orchestration steps.  In this case, you can create a custom command that implements [ICommand](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ICommand.cs) directly.

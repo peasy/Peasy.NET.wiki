@@ -1,4 +1,4 @@
-[IDataProxy](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDataProxy.cs) is the actor within the Peasy Framework that is responsible for data storage and retrieval.  An implementation of the [Repository Pattern](https://msdn.microsoft.com/en-us/library/ff649690.aspx), IDataProxy serves as an abstraction layer for data stores that encompass (but not limited to) the following:
+[IDataProxy](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDataProxy.cs) is the actor within the Peasy Framework that is responsible for data storage and retrieval.  An implementation of the [Repository Pattern](https://msdn.microsoft.com/en-us/library/ff649690.aspx), IDataProxy serves as an abstraction layer for data stores that encompass (but not limited to) the following:
 
 #### Possible implementations
 
@@ -21,49 +21,49 @@ Abstracting the data store layer allows you to _swap_ data proxy implementations
 
 ### Public methods
 
-#### [GetAll](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ISupportCRUD.cs#L17)
+#### [GetAll](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ISupportCRUD.cs#L17)
 
-Synchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDomainObject.cs), and is especially useful for lookup data.
+Synchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDomainObject.cs), and is especially useful for lookup data.
 
-#### [GetAllAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ISupportCRUDAsync.cs#L17)
+#### [GetAllAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ISupportCRUDAsync.cs#L17)
 
-Asynchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDomainObject.cs), and is especially useful for lookup data.
+Asynchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDomainObject.cs), and is especially useful for lookup data.
 
-#### [GetByID](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ISupportCRUD.cs#L22)
+#### [GetByID](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ISupportCRUD.cs#L22)
 
-Accepts the id of the entity that you want to query and synchronously returns a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDomainObject.cs).
+Accepts the id of the entity that you want to query and synchronously returns a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDomainObject.cs).
 
-#### [GetByIDAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ISupportCRUDAsync.cs#L22)
+#### [GetByIDAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ISupportCRUDAsync.cs#L22)
 
-Accepts the id of the entity that you want to query and asynchronously returns a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDomainObject.cs).
+Accepts the id of the entity that you want to query and asynchronously returns a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDomainObject.cs).
 
-#### [Insert](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ISupportCRUD.cs#L27)
+#### [Insert](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ISupportCRUD.cs#L27)
 
-Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDomainObject.cs) and synchronously inserts it into the data store.  This method should return a new DTO instance with updated state.
+Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDomainObject.cs) and synchronously inserts it into the data store.  This method should return a new DTO instance with updated state.
 
-#### [InsertAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ISupportCRUDAsync.cs#L27)
+#### [InsertAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ISupportCRUDAsync.cs#L27)
 
-Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDomainObject.cs) and asynchronously inserts it into the data store.  This method should return a new DTO instance with updated state.
+Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDomainObject.cs) and asynchronously inserts it into the data store.  This method should return a new DTO instance with updated state.
 
-#### [Update](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ISupportCRUD.cs#L32)
+#### [Update](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ISupportCRUD.cs#L32)
 
-Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDomainObject.cs) and synchronously updates it in the data store.  This method should return a new DTO instance with updated state.
+Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDomainObject.cs) and synchronously updates it in the data store.  This method should return a new DTO instance with updated state.
 
-#### [UpdateAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ISupportCRUDAsync.cs#L32)
+#### [UpdateAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ISupportCRUDAsync.cs#L32)
 
-Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDomainObject.cs) and asynchronously updates it in the data store.  This method should return a new DTO instance with updated state.
+Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDomainObject.cs) and asynchronously updates it in the data store.  This method should return a new DTO instance with updated state.
 
-#### [Delete](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ISupportCRUD.cs#L37)
+#### [Delete](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ISupportCRUD.cs#L37)
 
 Accepts the id of the entity that you want deleted and synchronously deletes it from the data store.
 
-#### [DeleteAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ISupportCRUDAsync.cs#L37)
+#### [DeleteAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ISupportCRUDAsync.cs#L37)
 
 Accepts the id of the entity that you want deleted and asynchronously deletes it from the data store.
 
 ### Implementing IDataProxy
 
-[IDataProxy](https://github.com/peasy/Peasy.NET/blob/master/Peasy/IDataProxy.cs) implements [ISupportCRUD](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ISupportCRUD.cs) and [ISupportCRUDAsync](https://github.com/peasy/Peasy.NET/blob/master/Peasy/ISupportCRUDAsync.cs).  When implementing IDataProxy, you must provide all of the [method](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#public-methods) signatures defined by the interface.  However, you can choose to provide an actual implementation for any or all of these methods.  
+[IDataProxy](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDataProxy.cs) implements [ISupportCRUD](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ISupportCRUD.cs) and [ISupportCRUDAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ISupportCRUDAsync.cs).  When implementing IDataProxy, you must provide all of the [method](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#public-methods) signatures defined by the interface.  However, you can choose to provide an actual implementation for any or all of these methods.  
 
 For example, you might only want to expose synchronous functionality that retrieves lookup values, but it may not make sense to provide insert, update, or delete functionality.  Further, you may want to only support synchronous behavior if your data store does not provide the means to communicate with it asynchronously.
 
