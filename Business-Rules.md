@@ -116,9 +116,9 @@ Let's take a look at an example:
 protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
 {
     yield return new SomeRule().IfValidThenValidate
-                                (
-                                    new ExpensiveRule(_someDataProxy)
-                                );
+    (
+        new ExpensiveRule(_someDataProxy)
+    );
 }
 ```
 
@@ -131,10 +131,10 @@ Let's look at another example and introduce another rule that's really expensive
 protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
 {
     yield return new SomeRule().IfValidThenValidate
-                                (
-                                    new ExpensiveRule(_someDataProxy),
-                                    new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)
-                                );
+    (
+        new ExpensiveRule(_someDataProxy),
+        new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)
+    );
 }
 ```
 
@@ -145,12 +145,12 @@ Here's how that would look:
 protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
 {
     yield return new SomeRule().IfValidThenValidate
-                                (
-                                    new ExpensiveRule(_someDataProxy).IfValidThenValidate
-                                    (
-                                        new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)
-                                    )
-                                );
+    (
+        new ExpensiveRule(_someDataProxy).IfValidThenValidate
+        (
+            new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)
+        )
+    );
 }
 ```
 
@@ -159,12 +159,11 @@ Finally, let's look at validating a set of rules based on the successful validat
 ```c#
 protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
 {
-    yield return base.GetBusinessRulesForInsert(entity, context)
-                     .IfAllValidThenValidate
-                     (
-                         new ExpensiveRule(_someDataProxy),
-                         new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)
-                     );
+    yield return base.GetBusinessRulesForInsert(entity, context).IfAllValidThenValidate
+    (
+        new ExpensiveRule(_someDataProxy),
+        new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)
+    );
 }
 ```
 
