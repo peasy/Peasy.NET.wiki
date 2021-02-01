@@ -1,12 +1,12 @@
 Rules within the Peasy framework have been written to allow you to configure rules with maximum flexibility using an expressive syntax.
 
 
-* [Configuring rules in ServiceBase](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#configuring-rules-in-servicebase)
-* [Configuring rules in a Command](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#configuring-rules-in-a-command)
-* [Chaining business rules](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#chaining-business-rules)
-* [Executing code on failed validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#executing-code-on-failed-validation-of-a-business-rule)
-* [Executing code on successful validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#executing-code-on-successful-validation-of-a-business-rule)
-* [Testing rule configurations](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#testing-rules)
+* [Configuring rules in ServiceBase](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-in-servicebase)
+* [Configuring rules in a Command](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-in-a-command)
+* [Chaining business rules](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#chaining-business-rules)
+* [Executing code on failed validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#executing-code-on-failed-validation-of-a-business-rule)
+* [Executing code on successful validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#executing-code-on-successful-validation-of-a-business-rule)
+* [Testing rule configurations](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#testing-rules)
 
 ## Configuring rules in ServiceBase
 
@@ -237,5 +237,5 @@ protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Custome
 }
 ````
 
-### Testing rules
+// ### Testing rules
 
