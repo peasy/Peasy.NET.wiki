@@ -16,6 +16,7 @@ Feeling lazy?  You can download this sample!
 Start by creating a solution with a class library project.  Then install the [peasy nuget package](https://www.nuget.org/packages/Peasy/) or clone the [repo](https://github.com/peasy/Peasy.NET) and set a project reference accordingly.
 
 Next create a [domain object (DTO)](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<T>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDomainObject.cs):
+
 ```c#
 using Peasy;
 
@@ -24,76 +25,61 @@ public class Person : IDomainObject<int>
     public int ID { get; set; }
     public string Name { get; set; }
     public string City { get; set; }
+    public int Age { get; set; }
 }
 ```
+
 Then create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) (aka repository) that implements [```IDataProxy<T, TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDataProxy.cs) (most method implementations left out for brevity):
+
 ```c#
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Peasy;
 
-public class PersonMockDataProxy : IDataProxy<Person, int>
+namespace samples
 {
-    public IEnumerable<Person> GetAll()
+    public class PersonStubDataProxy : IDataProxy<Person, int>
     {
-        return new[]
+        public Task<IEnumerable<Person>> GetAllAsync()
         {
-            new Person() { ID = 1, Name = "Jimi Hendrix" },
-            new Person() { ID = 2, Name = "James Page" },
-            new Person() { ID = 3, Name = "David Gilmour" }
-        };
-    }
+            return Task.FromResult<IEnumerable<Person>>
+            (
+                new []
+                {
+                    new Person() { ID = 1, Name = "Jimi Hendrix" },
+                    new Person() { ID = 2, Name = "James Page" },
+                    new Person() { ID = 3, Name = "David Gilmour" }
+                }
+            );
+        }
 
-    public async Task<IEnumerable<Person>> GetAllAsync()
-    {
-        return GetAll();
-    }
-        
-    public Person Insert(Person entity)
-    {
-        return new Person() { ID = new Random(300).Next(), Name = entity.Name };
-    }
+        public Task<Person> InsertAsync(Person entity)
+        {
+            return Task.FromResult(new Person() { ID = new Random(300).Next(), Name = entity.Name });
+        }
 
-    public async Task<Person> InsertAsync(Person entity)
-    {
-        return Insert(entity);
-    }
-        
-    public void Delete(int id)
-    {
-        throw new NotImplementedException();
-    }
+        public Task DeleteAsync(int id)
+        {
+            throw new NotImplementedException();
+        }
 
-    public Task DeleteAsync(int id)
-    {
-        throw new NotImplementedException();
-    }
-        
-    public Person GetByID(int id)
-    {
-        throw new NotImplementedException();
-    }
+        public Task<Person> GetByIDAsync(int id)
+        {
+            throw new NotImplementedException();
+        }
 
-    public Task<Person> GetByIDAsync(int id)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Person Update(Person entity)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<Person> UpdateAsync(Person entity)
-    {
-        throw new NotImplementedException();
+        public Task<Person> UpdateAsync(Person entity)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
 ```
+
 Finally, create a [service class](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), which exposes CRUD commands responsible for subjecting IDataProxy invocations to business rules before execution:
+
 ```c#
-using System.Collections.Generic;
 using Peasy;
 
 public class PersonService : ServiceBase<Person, int>
@@ -103,49 +89,65 @@ public class PersonService : ServiceBase<Person, int>
     }
 }
 ```
-Now let's consume our PersonService synchronously:
+
+Now let's consume our PersonService:
+
 ```c#
-var service = new PersonService(new PersonMockDataProxy());
-var getResult = service.GetAllCommand().Execute();
+var service = new PersonService(new PersonStubDataProxy());
+var getResult = await service.GetAllCommand().ExecuteAsync();
+
 if (getResult.Success)
 {
     foreach (var person in getResult.Value)
         Debug.WriteLine(person.Name);  // prints each person's name retrieved from PersonMockDataProxy.GetAll
 }
 
-var newPerson = new Person() { Name = "Freed Jones", City = "Madison" };
-var insertResult = service.InsertCommand(newPerson).Execute();
+var newPerson = new Person() { Name = "Freed Jones", City = "Madison", Age = 32 };
+var insertResult = await service.InsertCommand(newPerson).ExecuteAsync();
+
 if (insertResult.Success)
 {
     Debug.WriteLine(insertResult.Value.ID.ToString()); // prints the id value assigned via PersonMockDataProxy.Insert
 }
 ```
-Let's create a [business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) whose execution must be successful before the call to IDataProxy.Insert is invoked
+
+Let's create a [business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) whose execution must be successful before the call to IDataProxy.InsertAsync is invoked
+
 ```c#
+using System.Threading.Tasks;
 using Peasy;
 
-public class PersonNameRule : RuleBase
+public class ValidAgeRule : RuleBase
 {
-    private string _name;
+    private int _age;
 
-    public PersonNameRule(string name)
+    public ValidAgeRule(int age)
     {
-        _name = name;
+        _age = age;
     }
 
-    protected override void OnValidate()
+    protected override Task OnValidateAsync()
     {
-        if (_name == "Fred Jones")
-        {
-            Invalidate("Name cannot be fred jones");
-        }
+        return IfNot(() => _age >= 21)
+            .ThenInvalidateWith("You are not old enough");
+
+        // You can use this syntax too if you prefer:
+        // if (_age < 21)
+        // {
+        //     Invalidate("You are not old enough");
+        // }
+        // return Task.CompletedTask;
     }
 }
-``` 
+```
+
 And wire it up in our PersonService to ensure that it gets fired before inserts:
+
 ```c#
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Peasy;
+using Peasy.Extensions;
 
 public class PersonService : ServiceBase<Person, int>
 {
@@ -153,30 +155,39 @@ public class PersonService : ServiceBase<Person, int>
     {
     }
 
-    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Person entity, ExecutionContext<Person> context)
+    protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Person resource, ExecutionContext<Person> context)
     {
-        yield return new PersonNameRule(entity.Name);
+        return TheseRules(new ValidAgeRule(resource.Age));
+
+        // You can use this syntax too if you prefer:
+        // return Task.FromResult(new ValidAgeRule(resource.Age).ToArray());
     }
 }
 ```
-Testing it out (being sure to add a reference to [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations/4.3.0)...
+
+Testing it out (be sure to add a reference to [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations/4.3.0))
+
 ```c#
-var service = new PersonService(new PersonMockDataProxy());
-var newPerson = new Person() { Name = "Fred Jones", City = "Madison" };
-var insertResult = service.InsertCommand(newPerson).Execute();
+var service = new PersonService(new PersonStubDataProxy());
+var newPerson = new Person() { Name = "Fred Jones", City = "Madison", Age = 18 };
+var insertResult = await service.InsertCommand(newPerson).ExecuteAsync();
+
 if (insertResult.Success)
 {
     Debug.WriteLine(insertResult.Value.ID.ToString());
 }
 else
 {
-    // This line will execute and print 'Name cannot be fred jones' 
-    // Note that insertResult.Value will be NULL as PersonMockDataProxy.Insert did not execute due to failed rule
-    Debug.WriteLine(insertResult.Errors.First()); 
+    // This line will execute and print 'You are not old enough'
+    // Note that insertResult.Value will be NULL as PersonStubDataProxy.Insert did not execute due to failed rule
+    Debug.WriteLine(insertResult.Errors.First());
 }
 ```
+
 Let's create one more [rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules), just for fun:
+
 ```c#
+using System.Threading.Tasks;
 using Peasy;
 
 public class ValidCityRule : RuleBase
@@ -188,18 +199,26 @@ public class ValidCityRule : RuleBase
         _city = city;
     }
 
-    protected override void OnValidate()
+    protected override Task OnValidateAsync()
     {
-        if (_city == "Nowhere")
-        {
-            Invalidate("Nowhere is not a city");
-        }
+        return If(() => _city == "Nowhere")
+            .ThenInvalidateWith("Nowhere is not a city");
+
+        // You can use this syntax too if you prefer:
+        // if (_city == "Nowhere")
+        // {
+        //     Invalidate("Nowhere is not a city");
+        // }
+        // return Task.CompletedTask;
     }
 }
 ```
+
 We'll associate this one with inserts too:
+
 ```c#
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Peasy;
 
 public class PersonService : ServiceBase<Person, int>
@@ -208,38 +227,54 @@ public class PersonService : ServiceBase<Person, int>
     {
     }
 
-    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Person entity, ExecutionContext<Person> context)
+    protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Person resource, ExecutionContext<Person> context)
     {
-        yield return new PersonNameRule(entity.Name);
-        yield return new ValidCityRule(entity.City);
+        return TheseRules
+        (
+            new ValidAgeRule(resource.Age),
+            new ValidCityRule(resource.City)
+        );
+
+        // You can use syntax like this too if you prefer:
+        // return Task.FromResult<IEnumerable<IRule>>(new IRule[]
+        // {
+        //     new ValidAgeRule(resource.Age),
+        //     new ValidCityRule(resource.City)
+        // });
     }
 }
 ```
-And test it out (being sure to add a reference to [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations/4.3.0)...
+
+And test it out (be sure to add a reference to [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations/4.3.0))
+
 ```c#
-var service = new PersonService(new PersonMockDataProxy());
-var newPerson = new Person() { Name = "Fred Jones", City = "Nowhere" };
-var insertResult = service.InsertCommand(newPerson).Execute();
+var service = new PersonService(new PersonStubDataProxy());
+var newPerson = new Person() { Name = "Fred Jones", City = "Nowhere", Age = 18 };
+var insertResult = await service.InsertCommand(newPerson).ExecuteAsync();
+
 if (insertResult.Success)
 {
     Debug.WriteLine(insertResult.Value.ID.ToString());
 }
 else
 {
-    // This line will execute and print 'Name cannot be fred jones' and 'Nowhere is not a city'
-    // Note that insertResult.Value will be NULL as PersonMockDataProxy.Insert did not execute due to failed rule
+    // This line will execute and print 'You are not old enough' and 'Nowhere is not a city'
+    // Note that insertResult.Value will be NULL as PersonStubDataProxy.Insert did not execute due to failed rule
     foreach (var error in insertResult.Errors)
         Debug.WriteLine(error);
 }
 ```
-Finally, let's pass in valid data and watch it be a success
+
+Finally, let's supply valid data and watch it be a success
+
 ```c#
-var service = new PersonService(new PersonMockDataProxy());
-var newPerson = new Person() { Name = "Freida Jones", City = "Madison" };
-var insertResult = service.InsertCommand(newPerson).Execute();
+var service = new PersonService(new PersonStubDataProxy());
+var newPerson = new Person() { Name = "Fred Jones", City = "Madison", Age = 21 };
+var insertResult = await service.InsertCommand(newPerson).ExecuteAsync();
+
 if (insertResult.Success)
 {
-    Debug.WriteLine(insertResult.Value.ID.ToString()); // prints the id value assigned via PersonMockDataProxy.Insert
+    Debug.WriteLine(insertResult.Value.ID.ToString()); // prints the id value assigned via PersonStubDataProxy.Insert
 }
 else
 {
@@ -247,80 +282,12 @@ else
         Debug.WriteLine(error);
 }
 ```
-### Where's the async support??
 
-Async support exists, we just need to wire up a few things to ensure that our code is subjected to the [asynchronous pipeline](https://github.com/peasy/Peasy.NET/wiki/The-Asynchronous-Pipeline).
 
-Drawing from the PersonService example, let's wire up the business rules by overriding  [```GetBusinessRulesForInsertAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L163):
+<!-- Async support exists, we just need to wire up a few things to ensure that our code is subjected to the [asynchronous pipeline](https://github.com/peasy/Peasy.NET/wiki/The-Asynchronous-Pipeline).
 
-```c#
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using Peasy;
-
-public class PersonService : ServiceBase<Person, int>
-{
-    public PersonService(IDataProxy<Person, int> dataProxy) : base(dataProxy)
-    {
-    }
-
-    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Person entity, ExecutionContext<Person> context)
-    {
-        yield return new PersonNameRule(entity.Name);
-        yield return new ValidCityRule(entity.City);
-    }
-
-    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForInsertAsync(Person entity, ExecutionContext<Person> context)
-    {
-        return GetBusinessRulesForInsert(entity, context);
-    }
-}
-```
 Notice that we simply marked the [```GetBusinessRulesForInsertAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L163) override with the ```async``` keyword and marshalled the call to GetBusinessRulesForInsert.  Sometimes you might want to asynchronously [acquire data that can be shared among rules](https://github.com/peasy/Peasy.NET/wiki/servicebase#wiring-up-business-rules-that-consume-data-proxy-data) and it is within the GetBusinessRulesForInsertAsync override where this can be done.
 
-One final step - let's add async support to the PersonNameRule (skipping async support for the city rule for the sake of brevity):
-```c#
-using System.Threading.Tasks;
-using Peasy;
-
-public class PersonNameRule : RuleBase
-{
-    private string _name;
-
-    public PersonNameRule(string name)
-    {
-        _name = name;
-    }
-
-    protected override void OnValidate()
-    {
-        if (_name == "Fred Jones")
-        {
-            Invalidate("Name cannot be fred jones");
-        }
-    }
-
-    protected async override Task OnValidateAsync()
-    {
-        OnValidate();
-    }
-}
-```
 Again, we simply marked [```OnValidateAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/RuleBase.cs#L114) with the ```async``` keyword and marshaled the call to the synchronous ```OnValidate``` method.  At times you will need to [pass a data proxy to a rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#passing-lookup-data-to-a-business-rule) and execute it asynchronously for data validation.
 
-As for our data proxy implementation, we can use our existing mock data proxy implementation as defined earlier in this tutorial.  However, it should be noted that we *cheated* in ```PersonMockDataProxy.GetAllAsync``` by simply marking the method ```async``` and marshalling the call to ```GetAll```.  Normally, you would invoke an asynchronous [Entity Framework](https://msdn.microsoft.com/en-us/data/ef.aspx), [RavenDB](http://ravendb.net), etc. method call (example [here](https://github.com/peasy/Peasy.NET/wiki/data-proxy#sample-implementation-using-entity-framework)) or make an out-of-band async call to an HTTP/SOAP service, etc.
-
-Testing it out ...
-
-```c#
-public async Task SaveDataAsync()
-{
-    var service = new PersonService(new PersonMockDataProxy());
-    var newPerson = new Person() { Name = "Freed Jones", City = "Madison" };
-    var insertResult = await service.InsertCommand(newPerson).ExecuteAsync();
-    if (insertResult.Success)
-    {
-        Debug.WriteLine(insertResult.Value.ID.ToString()); // prints the id value assigned via PersonMockDataProxy.Insert
-    }
-}
-```            
+As for our data proxy implementation, we can use our existing mock data proxy implementation as defined earlier in this tutorial.  However, it should be noted that we *cheated* in ```PersonMockDataProxy.GetAllAsync``` by simply marking the method ```async``` and marshalling the call to ```GetAll```.  Normally, you would invoke an asynchronous [Entity Framework](https://msdn.microsoft.com/en-us/data/ef.aspx), [RavenDB](http://ravendb.net), etc. method call (example [here](https://github.com/peasy/Peasy.NET/wiki/data-proxy#sample-implementation-using-entity-framework)) or make an out-of-band async call to an HTTP/SOAP service, etc. -->
