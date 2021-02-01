@@ -1,6 +1,6 @@
 ![peasy service sync sequence](https://www.dropbox.com/s/yun8d57cz6sr89b/peasyinsertsync.png?dl=0&raw=1)
 
-This sequence diagram models the synchronous [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline) detailing the flow of calls between objects when the [command](https://github.com/peasy/Peasy.NET/wiki/Command) returned from the [ServiceBase.InsertCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand) method is invoked.
+This sequence diagram models the synchronous [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/commandbase#command-execution-pipeline) detailing the flow of calls between objects when the [command](https://github.com/peasy/Peasy.NET/wiki/commandbase) returned from the [ServiceBase.InsertCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand) method is invoked.
 
 ### What's going on here?
 
@@ -8,7 +8,7 @@ This sequence diagram models the synchronous [command execution pipeline](https:
 2. ServiceBase creates an instance of [ExecutionContext](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#executioncontext).
 3. ServiceBase creates an instance of [ServiceCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand). Note that there are many constructor arguments left out for the sake of brevity.  You can learn more [here](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand).
 4. The client is returned an instance of the service command created in step 3.
-5. The client invokes [```ServiceCommand.Execute```](https://github.com/peasy/Peasy.NET/wiki/Command#execute).
+5. The client invokes [```ServiceCommand.Execute```](https://github.com/peasy/Peasy.NET/wiki/commandbase#execute).
 6. ServiceCommand invokes [```ServiceBase.OnInsertCommandInitialization```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L68), passing in the execution context created in step 2.
 7. ServiceCommand invokes [```ServiceBase.GetBusinessRulesForInsert```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L155), passing in the execution context created in step 2.
 8. If any rules are returned from step 7, each one is validated, by invoking [```IRule.Validate```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IRule.cs#L13).

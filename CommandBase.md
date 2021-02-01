@@ -1,10 +1,10 @@
 [Command](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs) is the actor responsible for orchestrating the execution of [initialization logic](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [validation](https://github.com/Peasy/Peasy.NET/wiki/Validation-Rules)/[business](https://github.com/Peasy/Peasy.NET/wiki/Business-Rules) rule execution, and command logic ([data proxy](https://github.com/Peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.), respectively.  Command implements [ICommand](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ICommand.cs), and custom implementations can be consumed directly or exposed via [custom service command methods](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods) of your [service class](https://github.com/Peasy/Peasy.NET/wiki/ServiceBase) implementations.  
 
-A command can be executed [synchronously](https://github.com/Peasy/Peasy.NET/wiki/Command#synchronous-support) or [asynchronously](https://github.com/Peasy/Peasy.NET/wiki/Command#asynchronous-support) and returns an [ExecutionResult](https://github.com/Peasy/Peasy.NET/wiki/ExecutionResult).  The ExecutionResult simply contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.  
+A command can be executed [synchronously](https://github.com/Peasy/Peasy.NET/wiki/commandbase#synchronous-support) or [asynchronously](https://github.com/Peasy/Peasy.NET/wiki/commandbase#asynchronous-support) and returns an [ExecutionResult](https://github.com/Peasy/Peasy.NET/wiki/ExecutionResult).  The ExecutionResult simply contains a success status, a list of potential validation errors, and optionally, a value that is the result from the command execution.  
 
-* [Public methods](https://github.com/Peasy/Peasy.NET/wiki/command#public-methods)
-* [Command execution pipeline](https://github.com/Peasy/Peasy.NET/wiki/command#command-execution-pipeline)
-* [Creating a command derived from Command](https://github.com/Peasy/Peasy.NET/wiki/command#creating-a-command-derived-from-command)
+* [Public methods](https://github.com/Peasy/Peasy.NET/wiki/commandbase#public-methods)
+* [Command execution pipeline](https://github.com/Peasy/Peasy.NET/wiki/commandbase#command-execution-pipeline)
+* [Creating a command derived from Command](https://github.com/Peasy/Peasy.NET/wiki/commandbase#creating-a-command-derived-from-command)
 
 ### Public methods
 
@@ -30,14 +30,14 @@ Inheriting from ```Command``` returns ```void``` on synchronous execution and ``
 
 Inheriting from ```Command<T>``` returns the object specified by ```T``` on synchronous execution and the object wrapped in a ```Task``` on asynchronous execution via [ExecutionResult](https://github.com/peasy/Peasy.NET/wiki/ExecutionResult).
 
-Next decide whether you want to support synchronous behavior, asynchronous behavior, or [both](https://github.com/peasy/Peasy.NET/wiki/Sync-or-Async%3F).  For each [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline), there is 1 contractual and 1 optional obligation that must be made when inheriting from Command:
+Next decide whether you want to support synchronous behavior, asynchronous behavior, or [both](https://github.com/peasy/Peasy.NET/wiki/Sync-or-Async%3F).  For each [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/commandbase#command-execution-pipeline), there is 1 contractual and 1 optional obligation that must be made when inheriting from Command:
 
 #### Synchronous Support:
-1. Override [```OnExecute```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L62) - this method is invoked synchronously via [```Command.Execute```](https://github.com/peasy/Peasy.NET/wiki/Command#execute) and conditionally invoked based on the absence of any errors returned from ```GetErrors```.
+1. Override [```OnExecute```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L62) - this method is invoked synchronously via [```Command.Execute```](https://github.com/peasy/Peasy.NET/wiki/commandbase#execute) and conditionally invoked based on the absence of any errors returned from ```GetErrors```.
 2. Override [```GetErrors```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L81)(optional) - this method can be overridden to execute custom business rules before ```OnExecute``` is invoked.
 
 #### Asynchronous Support:
-1. Override [```OnExecuteAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L67) - this method is invoked asynchronously via [```Command.ExecuteAsync```](https://github.com/peasy/Peasy.NET/wiki/Command#executeasync) and conditionally invoked based on the absence of any errors returned from ```GetErrorsAsync```.
+1. Override [```OnExecuteAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L67) - this method is invoked asynchronously via [```Command.ExecuteAsync```](https://github.com/peasy/Peasy.NET/wiki/commandbase#executeasync) and conditionally invoked based on the absence of any errors returned from ```GetErrorsAsync```.
 2. Override [```GetErrorsAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L86)(optional) - this method can be overridden to execute custom business rules before ```OnExecuteAsync``` is invoked.
 
 Here is a custom command that orchestrates the shipping of an order item:

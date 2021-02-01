@@ -48,7 +48,7 @@ While a DTO can map across multiple data store entities providing children colle
 
 #### Handling parent / child scenarios 
 
-When needing to support an insert, update, or delete scenario involving data from different data store entities, it is a peasy best practice to orchestrate this logic in a custom [command](https://github.com/peasy/Peasy.NET/wiki/command#creating-a-command-derived-from-command) implementation.  Let's describe a scenario for what needs to happen when updating an order.  
+When needing to support an insert, update, or delete scenario involving data from different data store entities, it is a peasy best practice to orchestrate this logic in a custom [command](https://github.com/peasy/Peasy.NET/wiki/commandbase#creating-a-command-derived-from-command) implementation.  Let's describe a scenario for what needs to happen when updating an order.  
 
 When updating an order, it is required that an order amount is set to the sum of the amount of all of its associated order items.  Further, let's assume that after setting the amount that the order and its associated order items need to be updated in a data store, succeeding or failing as a whole (atomically).  How do you orchestrate this within peasy?
 

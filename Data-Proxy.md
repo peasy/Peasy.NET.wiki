@@ -10,7 +10,7 @@
 * File System
 * In-memory data stores for testing
 
-Abstracting the data store layer allows you to _swap_ data proxy implementations within your [service classes](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) to deliver solutions that are scalable and testable, and to support a [multitude of deployment scenarios](https://github.com/peasy/Peasy.NET/wiki/data-proxy#multiple-deployment-scenarios), all while being able to have them subjected to the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline).
+Abstracting the data store layer allows you to _swap_ data proxy implementations within your [service classes](https://github.com/peasy/Peasy.NET/wiki/ServiceBase) to deliver solutions that are scalable and testable, and to support a [multitude of deployment scenarios](https://github.com/peasy/Peasy.NET/wiki/data-proxy#multiple-deployment-scenarios), all while being able to have them subjected to the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/commandbase#command-execution-pipeline).
 
 * [Public methods](https://github.com/peasy/Peasy.NET/wiki/data-proxy#public-methods)
 * [Implementing IDataProxy](https://github.com/peasy/Peasy.NET/wiki/data-proxy#implementing-idataproxy)

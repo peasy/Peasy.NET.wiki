@@ -1,6 +1,6 @@
-[ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs) is one of the main actors within the Peasy Framework.  A concrete implementation becomes what is called a _service class_, and exposes [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) and other [command](https://github.com/peasy/Peasy.NET/wiki/Command) methods (defined by you).
+[ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs) is one of the main actors within the Peasy Framework.  A concrete implementation becomes what is called a _service class_, and exposes [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) and other [command](https://github.com/peasy/Peasy.NET/wiki/commandbase) methods (defined by you).
 
-ServiceBase is responsible for exposing [commands](https://github.com/peasy/Peasy.NET/wiki/Command) that subject [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) operations (and other logic) to [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules) and [business](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rules via the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/command#command-execution-pipeline) before execution.  The commands returned by the methods can be invoked in a [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) manner by [multiple .NET clients](https://github.com/peasy/Peasy.NET/wiki/Multiple-client-support).  You can think of a an implementation of ServiceBase as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.
+ServiceBase is responsible for exposing [commands](https://github.com/peasy/Peasy.NET/wiki/commandbase) that subject [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) operations (and other logic) to [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules) and [business](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rules via the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/commandbase#command-execution-pipeline) before execution.  The commands returned by the methods can be invoked in a [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) manner by [multiple .NET clients](https://github.com/peasy/Peasy.NET/wiki/Multiple-client-support).  You can think of a an implementation of ServiceBase as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.
 
 * [Sample consumption scenario](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#sample-consumption-scenario)
 * [Public methods](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#public-methods)
@@ -75,7 +75,7 @@ The CustomerService class inherits from [ServiceBase](https://github.com/peasy/P
 
 Initialization logic can be helpful when you need to initialize a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) with required values before it is subjected to validations or to perform other cross-cutting concerns, such as logging, instrumentation, etc.
 
-Within the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline), you have the opportunity to inject initialization logic that occurs before [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules) and [business](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rules are executed.
+Within the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/commandbase#command-execution-pipeline), you have the opportunity to inject initialization logic that occurs before [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules) and [business](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rules are executed.
 
 Here's an example that injects initialization behavior into execution pipeline of the command returned by [ServiceBase.InsertCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand) in an OrderItemService.  This initialization logic executes before any validation and business rules that have been wired up.
 
@@ -147,7 +147,7 @@ One final note is that we have wired up business rule methods for the submit com
 
 ### Exposing a service command method that returns a custom ICommand implementation
 
-While you can always return a [```ServiceCommand```](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand) instance from your service methods, sometimes you might want a command class that encapsulates the orchestration of logic that is subjected to [cross-cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern), such as logging, caching, and transactional support.  In this case, you can [create a custom command](https://github.com/peasy/Peasy.NET/wiki/command#creating-a-command-derived-from-command) and return it from your new service command method.
+While you can always return a [```ServiceCommand```](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand) instance from your service methods, sometimes you might want a command class that encapsulates the orchestration of logic that is subjected to [cross-cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern), such as logging, caching, and transactional support.  In this case, you can [create a custom command](https://github.com/peasy/Peasy.NET/wiki/commandbase#creating-a-command-derived-from-command) and return it from your new service command method.
 
 Here’s an example:
 
@@ -163,7 +163,7 @@ In this example, we are simply returning a new instance of `ShipOrderItemCommand
 
 ### ExecutionContext
 
-Often times you will need to obtain data that [rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rely on for validation.  This same data is often needed for service command methods that require it for various reasons.  `ExecutionContext` is an object passed through the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline) for all [default command methods](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#public-methods) and can carry with it data to be shared between function calls.
+Often times you will need to obtain data that [rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rely on for validation.  This same data is often needed for service command methods that require it for various reasons.  `ExecutionContext` is an object passed through the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/commandbase#command-execution-pipeline) for all [default command methods](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#public-methods) and can carry with it data to be shared between function calls.
 
 ```c#
 protected override async Task<IEnumerable<IRule>> OnUpdateCommandGetRulesAsync(OrderItem resource, ExecutionContext<OrderItem> context)

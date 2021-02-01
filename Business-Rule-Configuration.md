@@ -159,9 +159,13 @@ protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Custome
 {
     return TheseRules
     (
-        new SomeRule().IfValidThenValidate(
-            new ExpensiveRule(_someDataProxy).IfValidThenValidate(
-                new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)));
+        new SomeRule().IfValidThenValidate
+        (
+            new ExpensiveRule(_someDataProxy).IfValidThenValidate
+            (
+                new TerriblyExpensiveRule(_anotherDataProxy, _yetAnotherDataProxy)
+            )
+        );
     )
 }
 ```
