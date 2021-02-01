@@ -90,7 +90,6 @@ public class CustomerService : ServiceBase<Customer, int>
 
     protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
     {
-        // Note: TheseRules is a method of convenience, return rules any way you like
         return TheseRules
         (
             new CustomerAgeVerificationRule(resource.BirthDate)
@@ -111,6 +110,8 @@ In the following example, we simply override the `OnInsertCommandGetRulesAsync` 
 
 What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) command [execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
 
+Lastly, it should be noted that the use of `TheseRules()` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
+
 ### Wiring up multiple business rules
 
 There's really not much difference between returning one or multiple business rules.
@@ -126,7 +127,6 @@ public class CustomerService : ServiceBase<Customer, int>
 
     protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
     {
-        // Note: TheseRules is a method of convenience, return rules any way you like
         return TheseRules
         (
             new CustomerAgeVerificationRule(resource.BirthDate),
@@ -144,6 +144,9 @@ public class CustomerService : ServiceBase<Customer, int>
     }
 }
 ```
+
+It should be noted that the use of `TheseRules()` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
+
 ### Wiring up business rules that consume data proxy data
 
 Sometimes business rules require data from data proxies for validation.
@@ -173,18 +176,19 @@ public class CustomerService : ServiceBase<Customer, int>
 
 Initialization logic can be helpful when you need to initialize a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) with required values before it is subjected to validations or to perform other cross-cutting concerns, such as logging, instrumentation, etc.
 
-Within the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline), you have the opportunity to inject initialization logic that occurs before [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules) and [business](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rules are executed.  
+Within the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline), you have the opportunity to inject initialization logic that occurs before [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules) and [business](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rules are executed.
 
-Here's an example that injects initialization behavior into the [synchronous command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-Synchronous-Pipeline) of the command returned by [ServiceBase.InsertCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand) in an OrderItemService.  This initialization logic executes before any validation and business rules that have been wired up.
+Here's an example that injects initialization behavior into execution pipeline of the command returned by [ServiceBase.InsertCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand) in an OrderItemService.  This initialization logic executes before any validation and business rules that have been wired up.
 
 ```c#
-protected override void OnInsertCommandInitialization(OrderItem entity, ExecutionContext<OrderItem> context)
+protected override Task OnInsertCommandInitializationAsync(OrderItem entity, ExecutionContext<OrderItem> context)
 {
     entity.StatusID = STATUS.Pending;
+    return Task.CompletedTask;
 }
 ```
 
-In this example we simply override [```ServiceBase.OnInsertCommandInitialization```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L68) and set the default status to _pending_ to satisfy a required field validation that may not have been set by the consumer of the application.  Note that to subject this logic to the [asynchronous command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-Asynchronous-Pipeline), we would also have to override [```ServiceBase.OnInsertCommandInitializationAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L78) and provide the same logic.
+In this example we simply override ```OnInsertCommandInitializationAsync``` and set the default status to _pending_ to satisfy a required field validation that may not have been set by the consumer of the application.
 
 ### Overriding default command logic
 
@@ -193,30 +197,22 @@ By default, all service command [methods](https://github.com/peasy/Peasy.NET/wik
 Here is an example that allows you to achieve this behavior:
 
 ```c#
-protected override OrderItem Insert(OrderItem entity, ExecutionContext<OrderItem> context)
-{
-    _logger.LogStartTime();
-    var orderItem = base.Insert(entity, context);
-    _logger.LogEndTime();
-    return orderItem;
-}
-
-protected async override Task<OrderItem> InsertAsync(OrderItem entity, ExecutionContext<OrderItem> context)
+protected override async Task<OrderItem> OnInsertCommandValidationSuccessAsync(OrderItem resource, ExecutionContext<OrderItem> context)
 {
     await _logger.LogStartTimeAsync();
-    var orderItem = await base.InsertAsync(entity, context);
+    var orderItem = await base.OnInsertCommandValidationSuccessAsync(resource, context);
     await _logger.LogEndTimeAsync();
     return orderItem;
 }
 ```
 
-In this example we override [```ServiceBase.Insert```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L447) and [```ServiceBase.InsertAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L487) to subject logging functionality to the [synchronous](https://github.com/peasy/Peasy.NET/wiki/The-synchronous-Pipeline) and [asynchronous](https://github.com/peasy/Peasy.NET/wiki/The-Asynchronous-Pipeline) execution pipelines for [ServiceBase.InsertCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand).
+In this example we override ```OnInsertCommandValidationSuccessAsync``` to subject logging functionality to the execution pipeline for [ServiceBase.InsertCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand).
 
 ### Exposing new service command methods
 
-There will be cases when you want to create new command methods in addition to the [default command methods](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#public-methods).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a GetOrdersPlacedOnCommand(DateTime date) method.  
+There will be cases when you want to create new command methods in addition to the [default command methods](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#public-methods).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a `GetOrdersPlacedOnCommand(DateTime date)` or similar method.
 
-There will also be times when you want to disallow updates to certain fields on a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) in [UpdateCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#updatecommand), however, you still need to provide a way to update the field within a different context.  
+There will also be times when you want to disallow updates to certain fields on a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) in [UpdateCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#updatecommand), however, you still need to provide a way to update the field within a different context.
 
 For example, let's suppose your ```OrderItem``` DTO exposes a ```Status``` field that you don't want updated via ```UpdateCommand``` for security or special auditing purposes, but you still need to allow Order Items to progress through states (Pending, Submitted, Shipped, etc.)
 
@@ -230,17 +226,9 @@ public ICommand<OrderItem> SubmitCommand(long orderItemID)
     var proxy = DataProxy as IOrderItemDataProxy;
     return new ServiceCommand<OrderItem>
     (
-        executeMethod: () => proxy.Submit(orderItemID, DateTime.Now),
-        executeAsyncMethod: () => proxy.SubmitAsync(orderItemID, DateTime.Now),
-        getBusinessRulesMethod: () => GetBusinessRulesForSubmit(orderItemID),
-        getBusinessRulesAsyncMethod: () => GetBusinessRulesForSubmitAsync(orderItemID)
+        getBusinessRulesMethod: () => GetBusinessRulesForSubmitAsync(orderItemID),
+        executeMethod: () => proxy.SubmitAsync(orderItemID, DateTime.Now)
     );
-}
-
-private IEnumerable<IRule> GetBusinessRulesForSubmit(long orderItemID)
-{
-    var orderItem = DataProxy.GetByID(orderItemID);
-    yield return new CanSubmitOrderItemRule(orderItem);
 }
 
 private async Task<IEnumerable<IRule>> GetBusinessRulesForSubmitAsync(long orderItemID)
@@ -248,20 +236,19 @@ private async Task<IEnumerable<IRule>> GetBusinessRulesForSubmitAsync(long order
     var orderItem = await DataProxy.GetByIDAsync(orderItemID);
     return new CanSubmitOrderItemRule(orderItem).ToArray();
 }
-
 ```
 
-Here we publicly expose a SubmitCommand method from our OrderItemService.  Within the method implementation, we create an instance of [ServiceCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand), which is a reusable command that accepts functions as parameters.  
+Here we publicly expose a SubmitCommand method from our OrderItemService.  Within the method implementation, we create an instance of [ServiceCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand), which is a reusable command that accepts functions as parameters.
 
-In this scenario, we use a particular ```ServiceCommand``` constructor overload that requires pointers to methods that will execute upon synchronous and asynchronous execution of the returned command.  These methods are ```proxy.Submit``` and ```proxy.SubmitAsync```, respectively.
+In this scenario, we use a particular `ServiceCommand` constructor overload that requires pointers to methods that will execute upon command invocation of the returned command.
 
-For brevity, the proxy.Submit methods have been left out, however you can imagine that the proxy will update the status for the supplied orderItemID in the backing data store. 
+For brevity, the `proxy.SubmitAsync` method has been left out, however you can imagine that the proxy will update the status for the supplied orderItemID in the backing data store.
 
-One final note is that we have wired up business rule methods for the submit command.  This means that the call to ```proxy.Submit``` and ```proxy.SubmitAsync``` will only occur if the validation result for CanSubmitOrderItemRule is successful.
+One final note is that we have wired up business rule methods for the submit command.  This means that the call to `proxy.SubmitAsync` will only occur if the validation result for `CanSubmitOrderItemRule` is successful.
 
 ### Exposing a service command method that returns a custom ICommand implementation
 
-While you can always return a [```ServiceCommand```](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand) instance your service methods, sometimes you might want a command class that encapsulates the orchestration of objects that are subjected to [cross-cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern), such as logging, caching, and transactional support.  In this case, you can [create a custom command](https://github.com/peasy/Peasy.NET/wiki/command#creating-a-command-derived-from-command) and return it from your new service command method.
+While you can always return a [```ServiceCommand```](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand) instance from your service methods, sometimes you might want a command class that encapsulates the orchestration of logic that is subjected to [cross-cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern), such as logging, caching, and transactional support.  In this case, you can [create a custom command](https://github.com/peasy/Peasy.NET/wiki/command#creating-a-command-derived-from-command) and return it from your new service command method.
 
 Here’s an example:
 
@@ -269,31 +256,29 @@ Here’s an example:
 public ICommand<OrderItem> ShipCommand(long orderItemID)
 {
     var proxy = DataProxy as IOrderItemDataProxy;
-    return new ShipOrderItemCommand(orderItemID, proxy, _inventoryService, _transactionContext);
+    return new ShipOrderItemCommand(orderItemID, proxy, _inventoryService);
 }
 ```
 
-In this example, we are simply returning ```ShipOrderItemCommand``` from the method.  A full implementation for this command can be found [here](https://github.com/peasy/Samples/blob/master/Orders.com.BLL/Commands/ShipOrderItemCommand.cs), but it should be understood that ```ShipOrderItemCommand``` implements ```ICommand<OrderItem>```.
+In this example, we are simply returning a new instance of `ShipOrderItemCommand` from the ShipCommand method.  A full implementation for this command can be found [here](https://github.com/peasy/Samples/blob/master/Orders.com.BLL/Commands/ShipOrderItemCommand.cs), but it should be understood that `ShipOrderItemCommand` implements ```ICommand<OrderItem>```.
 
 ### ExecutionContext
 
-Often times you will need to obtain data that [rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rely on for validation.  This same data is often needed for service command methods that require it for various reasons.  [ExecutionContext](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ExecutionContext.cs) is an actor who is passed through the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline) via [ServiceBase](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), and can carry with it data to be shared between functions throughout the command execution workflow.
-
-Here's what this might look like in an OrderItemService:
+Often times you will need to obtain data that [rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rely on for validation.  This same data is often needed for service command methods that require it for various reasons.  `ExecutionContext` is an object passed through the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline) for all [default command methods](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#public-methods) and can carry with it data to be shared between function calls.
 
 ```c#
-protected override IEnumerable<IRule> GetBusinessRulesForUpdate(OrderItem entity, ExecutionContext<OrderItem> context)
+protected override async Task<IEnumerable<IRule>> OnUpdateCommandGetRulesAsync(OrderItem resource, ExecutionContext<OrderItem> context)
 {
-    var item = base.DataProxy.GetByID(entity.ID);
+    var item = await base.DataProxy.GetByIDAsync(resource.ID);
     context.CurrentEntity = item;
-    yield return new ValidOrderItemStatusForUpdateRule(item);
+    return new ValidOrderItemStatusForUpdateRule(item).ToArray();
 }
 
-protected override OrderItem Update(OrderItem entity, ExecutionContext<OrderItem> context)
+protected override async Task<OrderItem> OnUpdateCommandValidationSuccessAsync(OrderItem resource, ExecutionContext<OrderItem> context)
 {
     var current = context.CurrentEntity;
-    entity.RevertNonEditableValues(current);
-    return base.DataProxy.Update(entity);
+    resource.RevertNonEditableValues(current);
+    return await base.DataProxy.UpdateAsync(resource);
 }
 ```
 
