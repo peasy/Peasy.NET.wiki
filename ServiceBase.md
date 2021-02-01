@@ -5,9 +5,7 @@ ServiceBase is responsible for exposing [commands](https://github.com/peasy/Peas
 * [Sample consumption scenario](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#sample-consumption-scenario)
 * [Public methods](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#public-methods)
 * [Creating a service](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#creating-a-business-service)
-* [Wiring up business rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules)
-* [Wiring up multiple business rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-multiple-business-rules)
-* [Wiring up business rules that consume data proxy data](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data)
+* [Configuring business and validation rules](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#Configuring-rules-in-ServiceBase)
 * [Providing initialization logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic)
 * [Overriding default command logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#overriding-default-command-logic)
 * [Exposing new service command methods](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods)
@@ -72,105 +70,6 @@ public class CustomerService : ServiceBase<Customer, int>
 ```
 
 The CustomerService class inherits from [ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs), specifying the ```Customer``` DTO as the ```T ``` argument and an ```int``` for the ```TKey``` argument.  Specifying these values creates strongly typed command method signatures.  In addition, a required constructor argument of ```IDataProxy<Customer, int>``` must be passed to the constructor of ServiceBase.
-
-### Wiring up business rules
-
-[ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs) exposes commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected [data proxies](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).  These operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
-
-For example, we may want to ensure that new customers and existing customers are subjected to an age verification check before successfully persisting it into our data store entity.
-
-Let's consume the [CustomerAgeVerificationRule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#creating-a-business-rule), here's how that looks:
-
-```c#
-public class CustomerService : ServiceBase<Customer, int>
-{
-    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
-    {
-    }
-
-    protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
-    {
-        return TheseRules
-        (
-            new CustomerAgeVerificationRule(resource.BirthDate)
-        );
-    }
-
-    protected override Task<IEnumerable<IRule>> OnUpdateCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
-    {
-        return TheseRules
-        (
-            new CustomerAgeVerificationRule(resource.BirthDate)
-        );
-    }
-}
-```
-
-In the following example, we simply override the `OnInsertCommandGetRulesAsync` and `OnUpdateCommandGetRulesAsync`  methods and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).
-
-What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) command [execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
-
-Lastly, it should be noted that the use of `TheseRules()` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
-
-### Wiring up multiple business rules
-
-There's really not much difference between returning one or multiple business rules.
-
-Here's an example of configuration multiple rules:
-
-```c#
-public class CustomerService : ServiceBase<Customer, int>
-{
-    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
-    {
-    }
-
-    protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
-    {
-        return TheseRules
-        (
-            new CustomerAgeVerificationRule(resource.BirthDate),
-            new CustomerNameRule(resource.Name)
-        );
-    }
-
-    protected override Task<IEnumerable<IRule>> OnUpdateCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
-    {
-        return TheseRules
-        (
-            new CustomerAgeVerificationRule(resource.BirthDate),
-            new CustomerNameRule(resource.Name)
-        );
-    }
-}
-```
-
-It should be noted that the use of `TheseRules()` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
-
-### Wiring up business rules that consume data proxy data
-
-Sometimes business rules require data from data proxies for validation.
-
-Here's how that might look:
-
-```c#
-public class CustomerService : ServiceBase<Customer, int>
-{
-    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
-    {
-    }
-
-    protected override async Task<IEnumerable<IRule>> OnUpdateCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
-    {
-        var existingCustomer = await base.DataProxy.GetByIDAsync(resource.ID);
-        return new IRule[]
-        {
-            new SomeCustomerRule(existingCustomer),
-            new AnotherCustomerRule(existingCustomer)
-        };
-    }
-}
-```
 
 ### Providing initialization logic
 
@@ -244,7 +143,7 @@ In this scenario, we use a particular `ServiceCommand` constructor overload that
 
 For brevity, the `proxy.SubmitAsync` method has been left out, however you can imagine that the proxy will update the status for the supplied orderItemID in the backing data store.
 
-One final note is that we have wired up business rule methods for the submit command.  This means that the call to `proxy.SubmitAsync` will only occur if the validation result for `CanSubmitOrderItemRule` is successful.
+One final note is that we have wired up business rule methods for the submit command.  This means that the call to `proxy.SubmitAsync` will only occur if the validation result for `CanSubmitOrderItemRule` is successful. For more information on rule configuration, see [Configuring business and validation rules](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#Configuring-rules-in-ServiceBase).
 
 ### Exposing a service command method that returns a custom ICommand implementation
 
@@ -304,3 +203,6 @@ protected override async Task<IEnumerable<ValidationResult>> OnInsertCommandPerf
 ```
 
 In this example, we have overridden `OnInsertCommandPerformValidationAsync`, which is the method that executes both validation and business rules when [```ServiceBase.InsertCommand```](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand) is executed.  But instead of always invoking all rules, we first invoke the validation rules, and if any of them fail validation, we simply return them without invoking the potentially expensive business rules.
+
+For more information on rule configuration, see [Configuring business and validation rules](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#Configuring-rules-in-ServiceBase).
+
