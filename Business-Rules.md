@@ -45,6 +45,26 @@ public class CustomerAgeVerificationRule : RuleBase
 
 The CustomerAgeVerificationRule simply checks that the supplied birth date is at least 18 years of age.
 
+Here's an example writing the same rule using an alternate supported syntax:
+
+```c#
+public class CustomerAgeVerificationRule : RuleBase
+{
+    private DateTime _birthDate;
+
+    public CustomerAgeVerificationRule(DateTime birthDate)
+    {
+        _birthDate = birthDate;
+    }
+
+    protected override Task OnValidateAsync()
+    {
+        return If(() => (DateTime.Now.Year - _birthDate.Year) < 18)
+            .ThenInvalidateWith("New users must be at least 18 years of age");
+    }
+}
+```
+
 ### Configuring rules in ServiceBase
 
 Information regarding wiring up business rules in a ServiceBase implementation can be found below:
