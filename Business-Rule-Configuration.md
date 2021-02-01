@@ -8,9 +8,9 @@ Rules within the Peasy framework have been written to allow you to configure rul
 * [Executing code on successful validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#executing-code-on-successful-validation-of-a-business-rule)
 * [Testing rule configurations](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#testing-rules)
 
-### Configuring rules in ServiceBase
+## Configuring rules in ServiceBase
 
-## Configuring a single rule
+### Configuring a single rule
 
 [ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs) exposes commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected [data proxies](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).  These operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
 
@@ -49,7 +49,7 @@ What we've essentially done is inject business rules into the [thread-safe](http
 
 Lastly, it should be noted that the use of `TheseRules()` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
 
-## Configuring multiple rules
+### Configuring multiple rules
 
 There's really not much difference between returning one or multiple business rules.
 
@@ -84,7 +84,7 @@ public class CustomerService : ServiceBase<Customer, int>
 
 It should be noted that the use of `TheseRules()` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
 
-## Configuring rules that consume data proxy data
+### Configuring rules that require data
 
 Sometimes business rules require data from data proxies for validation.
 
@@ -109,39 +109,13 @@ public class CustomerService : ServiceBase<Customer, int>
 }
 ```
 
-<!-- ## Configuring rules that require data ahead of time
-
-Sometimes business rules require data from data proxies for validation.
-
-Here's how that might look:
-
-```c#
-public class CustomerService : ServiceBase<Customer, int>
-{
-    public CustomerService(IDataProxy<Customer, int> customerDataProxy) : base(customerDataProxy)
-    {
-    }
-
-    protected override async Task<IEnumerable<IRule>> OnUpdateCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
-    {
-        var existingCustomer = await base.DataProxy.GetByIDAsync(resource.ID);
-        return new IRule[]
-        {
-            new SomeCustomerRule(existingCustomer),
-            new AnotherCustomerRule(existingCustomer)
-        };
-    }
-}
-``` -->
-
-
-### Configuring rules in a Command
+<!-- ### Configuring rules in a Command
 
 Information regarding wiring up business rules in a ServiceBase implementation can be found below:
 
 * [Configuring a single rule](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules)
 * [Configuring multiple rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-multiple-business-rules)
-* [Configuring rules that require data](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data) -->
+* [Configuring rules that require data](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data) --> -->
 
 ### Chaining business rules
 
@@ -209,7 +183,7 @@ protected override async Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(C
 
 In this scenario, we have overridden `OnInsertCommandGetRulesAsync` and want to ensure that all of the rules defined in the base implementation are executed successfully before validating our newly defined rules.
 
-Finally, let's look at an advanced (some might call crazy) rule configuration;
+<!-- Finally, let's look at an advanced (some might call crazy) rule configuration;
 
 ```c#
 protected override async Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
@@ -227,9 +201,9 @@ TODO:
 
 
 }
-```
+``` -->
 
-In this scenario, we have overridden `OnInsertCommandGetRulesAsync` and want to ensure that all of the rules defined in the base implementation are executed successfully before validating our newly defined rules.
+<!-- In this scenario, we have overridden `OnInsertCommandGetRulesAsync` and want to ensure that all of the rules defined in the base implementation are executed successfully before validating our newly defined rules. -->
 
 ### Executing code on failed validation of a business rule
 
