@@ -159,7 +159,7 @@ public ICommand<OrderItem> ShipCommand(long orderItemID)
 }
 ```
 
-In this example, we are simply returning a new instance of `ShipOrderItemCommand` from the ShipCommand method.  A full implementation for this command can be found [here](https://github.com/peasy/Samples/blob/master/Orders.com.BLL/Commands/ShipOrderItemCommandBase.cs), but it should be understood that `ShipOrderItemCommand` implements ```ICommand<OrderItem>```.
+In this example, we are simply returning a new instance of `ShipOrderItemCommand` from the ShipCommand method.  A full implementation for this command can be found [here](https://github.com/peasy/Peasy.NET/wiki/commandbase#shiporderitemcommand), but it should be understood that `ShipOrderItemCommand` implements ```ICommand<OrderItem>```.
 
 ### ExecutionContext
 

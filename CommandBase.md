@@ -29,6 +29,7 @@ The easiest way to create a custom command is to inherit from [```CommandBase```
 
 Here is a custom command that orchestrates the shipping of an order item:
 
+#### ShipOrderItemCommand
 ```c#
 public class ShipOrderItemCommand : CommandBase<OrderItem>
 {
