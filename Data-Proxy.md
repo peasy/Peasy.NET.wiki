@@ -50,10 +50,10 @@ Also not that this example uses [Automapper](https://github.com/AutoMapper/AutoM
 ```c#
 public class CustomerRepository : IDataProxy<Customer, int>
 {
-    private readonly TransactionsDbContext _context;
+    private readonly MyDbContext _context;
     private readonly IMapper _mapper;
 
-    public CustomerRepository(TransactionsDbContext context, IMapper mapper)
+    public CustomerRepository(MyDbContext context, IMapper mapper)
     {
         _context = context;
         _mapper = mapper;
