@@ -282,11 +282,7 @@ protected override async Task<OrderItem> OnUpdateCommandValidationSuccessAsync(O
 }
 ```
 
-In this example, we have overridden [```ServiceBase.GetBusinessRulesForUpdate```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L171) to subject a rule to our [synchronous command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-synchronous-pipeline).  We can see that the rule requires the current state of the requested order item.  We also have overridden  [```ServiceBase.Update```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L455) (invoked by [```ServiceBase.UpdateCommand```](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#updatecommand) to supply additional functionality that occurs on update).  
-
-There are two things to notice here.  First we retrieve an order item from our data proxy and assign to [```ExecutionContext.CurrentEntity```] (https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ExecutionContext.cs#L7) in our overridden ```GetBusinessRulesForUpdate``` method.  In addition, we retrieve the order item from the execution context in our overridden ```ServiceBase.Update``` method.  In this example, the execution context allowed us to minimize our hits to the data store by sharing state between methods in the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline).
-
-In addition to ```ExecutionContext.CurrentEntity```, the execution context exposes a [```Data```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ExecutionContext.cs#L8) property of type ```IDictionary<string, object>``` which allows the sharing of any kind of data between methods in the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/Command#command-execution-pipeline).
+In this example, we have overridden `OnUpdateCommandGetRulesAsync` to subject a rule to our [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline).  We can see that the rule requires the current state of the requested order item.  We also have overridden `OnUpdateCommandValidationSuccessAsync` to provide additional functionality and were able to share data between calls.
 
 ### Manipulating validation and business rule execution
 
@@ -295,16 +291,16 @@ In addition to ```ExecutionContext.CurrentEntity```, the execution context expos
 Here's how you might do that in a CustomersService:
 
 ```c#
-protected override IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> GetAllErrorsForInsert(Customer entity, ExecutionContext<Customer> context)
+protected override async Task<IEnumerable<ValidationResult>> OnInsertCommandPerformValidationAsync(Customer resource, ExecutionContext<Customer> context)
 {
-    var validationErrors = GetValidationResultsForInsert(entity, context);
+    var validationErrors = OnInsertCommandValidateObject(resource, context);
     if (!validationErrors.Any())
     {
-        var businessRuleErrors = GetBusinessRulesForInsert(entity, context).GetValidationResults();
-        validationErrors.Concat(businessRuleErrors);
+        var businessRules = await OnInsertCommandGetRulesAsync(resource, context);
+        return validationErrors.Concat(await businessRules.ValidateAllAsync());
     }
     return validationErrors;
 }
 ```
 
-In this example, we have overridden [```ServiceBase.GetAllErrorsForInsert```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L288), which is the method that executes both validation and business rules when [```ServiceBase.InsertCommand```](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand) is executed.  But instead of always invoking all rules, we first invoke the validation rules, and if any of them fail validation, we simply return them without invoking the potentially expensive business rules.
+In this example, we have overridden `OnInsertCommandPerformValidationAsync`, which is the method that executes both validation and business rules when [```ServiceBase.InsertCommand```](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand) is executed.  But instead of always invoking all rules, we first invoke the validation rules, and if any of them fail validation, we simply return them without invoking the potentially expensive business rules.
