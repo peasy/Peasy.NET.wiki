@@ -96,7 +96,11 @@ public class CanDeleteOrderItemRule : RuleBase
 Here is how we can easily test the [CustomerAgeVerificationRule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule):
 
 ```c#
-var rule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-17));
-rule.Validate().IsValid.ShouldBe(false);
-rule.Validate().ErrorMessage.ShouldBe("New users must be at least 18 years of age");
+var invalidRule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-17));
+invalidRule.Validate().IsValid.ShouldBe(false);
+invalidRule.Validate().ErrorMessage.ShouldBe("New users must be at least 18 years of age");
+
+var validRule = new CustomerAgeVerificationRule(DateTime.Now.AddYears(-30));
+validRule.Validate().IsValid.ShouldBe(true);
+validRule.Validate().ErrorMessage.ShouldBeNull();
 ```
