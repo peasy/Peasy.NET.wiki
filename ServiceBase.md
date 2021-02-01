@@ -8,9 +8,9 @@ ServiceBase is responsible for exposing [commands](https://github.com/peasy/Peas
 * [Configuring business and validation rules](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#Configuring-rules-in-ServiceBase)
 * [Providing initialization logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic)
 * [Overriding default command logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#overriding-default-command-logic)
-* [Exposing new service command methods](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods)
-* [Exposing a service command method that returns a ServiceCommand instance](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#exposing-a-service-command-method-that-returns-a-servicecommand-instance)
-* [Exposing a service command method that returns a custom ICommand implementation](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#exposing-a-service-command-method-that-returns-a-custom-icommand-implementation)
+* [Exposing new command methods](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#exposing-new-command-methods)
+* [Exposing a command method that returns a ServiceCommand instance](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#exposing-a-command-method-that-returns-a-servicecommand-instance)
+* [Exposing a command method that returns a custom ICommand implementation](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#exposing-a-command-method-that-returns-a-custom-icommand-implementation)
 * [ExecutionContext](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#executioncontext)
 * [Manipulating validation and business rule execution](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#manipulating-validation-and-business-rule-execution)
 
@@ -107,7 +107,7 @@ protected override async Task<OrderItem> OnInsertCommandValidationSuccessAsync(O
 
 In this example we override ```OnInsertCommandValidationSuccessAsync``` to subject logging functionality to the execution pipeline for [ServiceBase.InsertCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand).
 
-### Exposing new service command methods
+### Exposing new command methods
 
 There will be cases when you want to create new command methods in addition to the [default command methods](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#public-methods).  For example, you might want your Orders Service to return all orders placed on a specific date.  In this case, you could provide a `GetOrdersPlacedOnCommand(DateTime date)` or similar method.
 
@@ -117,7 +117,7 @@ For example, let's suppose your ```OrderItem``` DTO exposes a ```Status``` field
 
 Below is how you might expose a new service command method to expose this functionality:
 
-### Exposing a service command method that returns a ServiceCommand instance
+### Exposing a command method that returns a ServiceCommand instance
 
 ```c#
 public ICommand<OrderItem> SubmitCommand(long orderItemID)
@@ -145,7 +145,7 @@ For brevity, the `proxy.SubmitAsync` method has been left out, however you can i
 
 One final note is that we have wired up business rule methods for the submit command.  This means that the call to `proxy.SubmitAsync` will only occur if the validation result for `CanSubmitOrderItemRule` is successful. For more information on rule configuration, see [Configuring business and validation rules](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#Configuring-rules-in-ServiceBase).
 
-### Exposing a service command method that returns a custom ICommand implementation
+### Exposing a command method that returns a custom ICommand implementation
 
 While you can always return a [```ServiceCommand```](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand) instance from your service methods, sometimes you might want a command class that encapsulates the orchestration of logic that is subjected to [cross-cutting concerns](https://en.wikipedia.org/wiki/Cross-cutting_concern), such as logging, caching, and transactional support.  In this case, you can [create a custom command](https://github.com/peasy/Peasy.NET/wiki/commandbase#creating-a-command-derived-from-command) and return it from your new service command method.
 
