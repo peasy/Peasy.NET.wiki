@@ -1,12 +1,12 @@
 Rules within the Peasy framework have been written to allow you to configure rules with maximum flexibility using an expressive syntax.
 
 
-* [Configuring rules in ServiceBase](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#configuring-rules-in-servicebase)
-* [Configuring rules in a Command](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#configuring-rules-in-a-command)
-* [Chaining business rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#chaining-business-rules)
-* [Executing code on failed validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#executing-code-on-failed-validation-of-a-business-rule)
-* [Executing code on successful validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#executing-code-on-successful-validation-of-a-business-rule)
-* [Testing rule configurations](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#testing-rules)
+* [Configuring rules in ServiceBase](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#configuring-rules-in-servicebase)
+* [Configuring rules in a Command](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#configuring-rules-in-a-command)
+* [Chaining business rules](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#chaining-business-rules)
+* [Executing code on failed validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#executing-code-on-failed-validation-of-a-business-rule)
+* [Executing code on successful validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#executing-code-on-successful-validation-of-a-business-rule)
+* [Testing rule configurations](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#testing-rules)
 
 ## Configuring rules in ServiceBase
 
@@ -16,7 +16,7 @@ Rules within the Peasy framework have been written to allow you to configure rul
 
 For example, we may want to ensure that new customers and existing customers are subjected to an age verification check before successfully persisting it into our data store entity.
 
-Let's consume the [CustomerAgeVerificationRule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#creating-a-business-rule), here's how that looks:
+Let's consume the [CustomerAgeVerificationRule](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#creating-a-business-rule), here's how that looks:
 
 ```c#
 public class CustomerService : ServiceBase<Customer, int>
