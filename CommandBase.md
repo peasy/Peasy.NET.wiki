@@ -23,9 +23,9 @@ The [command execution pipeline diagram](https://github.com/peasy/Peasy.NET/wiki
 
 The easiest way to create a custom command is to inherit from [```CommandBase```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L11) or [```CommandBase<T>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L95).
 
-1. Override `OnExecuteAsync` - this method is invoked asynchronously via [```CommandBase.ExecuteAsync```](https://github.com/peasy/Peasy.NET/wiki/commandbase#executeasync) and conditionally invoked based on the success of any configured business rule invocations.
-2. Override [```OnGetRulesAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L86)(optional) - this method can be overridden to configure business rules whose execution must pass validation in order for `OnExecuteAsync` to be invoked.
-3. Override [```OnInitializationAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/Command.cs#L86)(optional) - this method can be overridden to provide initialization logic before the remainder of the command is executed.
+1. Override `OnExecuteAsync` - this method is invoked asynchronously via [```CommandBase.ExecuteAsync```](https://github.com/peasy/Peasy.NET/wiki/commandbase#executeasync) and conditionally run based on the success of any configured business rule invocations.
+2. Override `OnGetRulesAsync` (_optional_) - this method can be overridden to configure business rules whose execution must pass validation in order for `OnExecuteAsync` to be invoked.
+3. Override `OnInitializationAsync` (_optional_) - this method can be overridden to provide initialization logic before the remainder of the command is executed.
 
 Here is a custom command that orchestrates the shipping of an order item:
 
