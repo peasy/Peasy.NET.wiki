@@ -8,12 +8,12 @@ The Peasy Business Rules Engine is at the heart of the Peasy framework, and offe
 
 * [Creating a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule)
 * [Configuring rules in ServiceBase](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#configuring-rules-in-servicebase)
-* [Configuring rules in a Command](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#configuring-rules-in-a-command)
 * [Retrieving data from a rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#retrieving-data-from-a-rule)
 * [Chaining business rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#chaining-business-rules)
 * [Executing code on failed validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#executing-code-on-failed-validation-of-a-business-rule)
 * [Executing code on successful validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#executing-code-on-successful-validation-of-a-business-rule)
 * [Testing rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#testing-rules)
+<!-- * [Configuring rules in a Command](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#configuring-rules-in-a-command) -->
 
 ### Creating a business rule
 
@@ -73,13 +73,13 @@ Information regarding wiring up business rules in a ServiceBase implementation c
 * [Configuring multiple rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-multiple-business-rules)
 * [Configuring rules that require data](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data)
 
-### Configuring rules in a Command
+<!-- ### Configuring rules in a Command
 
 Information regarding wiring up business rules in a ServiceBase implementation can be found below:
 
 * [Configuring a single rule](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules)
 * [Configuring multiple rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-multiple-business-rules)
-* [Configuring rules that require data](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data)
+* [Configuring rules that require data](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data) -->
 
 ### Retrieving data from a rule
 
