@@ -33,19 +33,19 @@ else
 
 ### Public methods
 
-#### [GetByIDCommand](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L345)
+#### __GetByIDCommand__
 Accepts the id of a resource that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to [IDataProxy.GetByIDAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#getbyidasync).  GetByIDCommand invokes `OnGetByIDCommandGetRulesAsync` for business rule retrieval.
 
-#### [GetAllCommand](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L362)
+#### __GetAllCommand__
 Returns a command that delivers all values from a data source and is especially useful for lookup data. The command executes business rules (if any) before marshaling the call to [IDataProxy.GetAllAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#getallasync).  GetAllCommand invokes `OnGetAllCommandGetRulesAsync` for business rule retrieval.
 
-#### [InsertCommand](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L379)
+#### __InsertCommand__
 Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that you want inserted into a data store and returns a constructed command.  The command subjects the DTO to validation and business rules (if any) before marshaling the call to [IDataProxy.InsertAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#insertasync).  InsertCommand invokes `OnInsertCommandGetRulesAsync` for business rule retrieval.
 
-#### [UpdateCommand](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L397)
+#### __UpdateCommand__
 Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that you want updated in a data store and returns a constructed command.  The command subjects the DTO to validation and business rules (if any) before marshaling the call to [IDataProxy.UpdateAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#updateasync).  UpdateCommand invokes `OnUpdateCommandGetRulesAsync` for business rule retrieval.
 
-#### [DeleteCommand](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L414)
+#### __DeleteCommand__
 Accepts the id a resource that you want to delete from the data store and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to [IDataProxy.DeleteAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#deleteasync).  DeleteCommand invokes `OnDeleteCommandGetRulesAsync` for business rule retrieval.
 
 ### Creating a service
@@ -159,7 +159,7 @@ public ICommand<OrderItem> ShipCommand(long orderItemID)
 }
 ```
 
-In this example, we are simply returning a new instance of `ShipOrderItemCommand` from the ShipCommand method.  A full implementation for this command can be found [here](https://github.com/peasy/Samples/blob/master/Orders.com.BLL/Commands/ShipOrderItemCommand.cs), but it should be understood that `ShipOrderItemCommand` implements ```ICommand<OrderItem>```.
+In this example, we are simply returning a new instance of `ShipOrderItemCommand` from the ShipCommand method.  A full implementation for this command can be found [here](https://github.com/peasy/Samples/blob/master/Orders.com.BLL/Commands/ShipOrderItemCommandBase.cs), but it should be understood that `ShipOrderItemCommand` implements ```ICommand<OrderItem>```.
 
 ### ExecutionContext
 
