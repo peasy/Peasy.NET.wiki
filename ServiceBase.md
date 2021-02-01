@@ -1,10 +1,10 @@
-[ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs) is the main actor within the Peasy Framework.  A concrete implementation becomes what is called a _service class_, and exposes [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) and other [command](https://github.com/peasy/Peasy.NET/wiki/Command) methods (defined by you).
+[ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs) is one of the main actors within the Peasy Framework.  A concrete implementation becomes what is called a _service class_, and exposes [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) and other [command](https://github.com/peasy/Peasy.NET/wiki/Command) methods (defined by you).
 
-ServiceBase is responsible for exposing [commands](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand) that subject [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) operations (and other logic) to [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules) and [business](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rules via the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/command#command-execution-pipeline) before execution.  The commands returned by the methods can be consumed synchronously or asynchronously in a [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) manner by [multiple .NET clients](https://github.com/peasy/Peasy.NET/wiki/Multiple-client-support).  You can think of a an implementation of ServiceBase as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.  
+ServiceBase is responsible for exposing [commands](https://github.com/peasy/Peasy.NET/wiki/Command) that subject [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) operations (and other logic) to [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules) and [business](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) rules via the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/command#command-execution-pipeline) before execution.  The commands returned by the methods can be invoked in a [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) manner by [multiple .NET clients](https://github.com/peasy/Peasy.NET/wiki/Multiple-client-support).  You can think of a an implementation of ServiceBase as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.
 
 * [Sample consumption scenario](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#sample-consumption-scenario)
 * [Public methods](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#public-methods)
-* [Creating a business service](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#creating-a-business-service)
+* [Creating a service](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#creating-a-business-service)
 * [Wiring up business rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules)
 * [Wiring up multiple business rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-multiple-business-rules)
 * [Wiring up business rules that consume data proxy data](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data)
@@ -22,12 +22,6 @@ ServiceBase is responsible for exposing [commands](https://github.com/peasy/Peas
 var service = new CustomerService(new CustomerEFDataProxy());
 var customer = new Customer() { Name = "Frank Zappa" };
 
-// Synchronous Execution
-var executionResult = service.InsertCommand(customer).Execute();
-
-// OR
-
-// Asynchronous Execution
 var executionResult = await service.InsertCommand(customer).ExecuteAsync();
 
 if (executionResult.Success)
@@ -42,29 +36,32 @@ else
 ### Public methods
 
 #### [GetByIDCommand](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L345)
-Accepts the id of the entity that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to [IDataProxy.GetByID](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#getbyid) or [IDataProxy.GetByIDAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#getbyidasync).  ```GetByIDCommand``` invokes [GetBusinessRulesForGetByID](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L139) or [GetBusinessRulesForGetByIDAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L147) for business rule retrieval.
+Accepts the id of a resource that you want to query and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to [IDataProxy.GetByIDAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#getbyidasync).  GetByIDCommand invokes `OnGetByIDCommandGetRulesAsync` for business rule retrieval.
 
 #### [GetAllCommand](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L362)
-Returns a command that delivers all values from a data source and is especially useful for lookup data. The command executes business rules (if any) before marshaling the call to [IDataProxy.GetAll](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#getall) or [IDataProxy.GetAllAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#getallasync).  ```GetAllCommand``` invokes [GetBusinessRulesForGetAll](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L123) or [GetBusinessRulesForGetAllAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L131) for business rule retrieval. 
+Returns a command that delivers all values from a data source and is especially useful for lookup data. The command executes business rules (if any) before marshaling the call to [IDataProxy.GetAllAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#getallasync).  GetAllCommand invokes `OnGetAllCommandGetRulesAsync` for business rule retrieval.
 
 #### [InsertCommand](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L379)
-Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that you want inserted into a data store and returns a constructed command.  The command subjects the DTO to validation and business rules (if any) before marshaling the call to [IDataProxy.Insert](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#insert) or [IDataProxy.InsertAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#insertasync).  ```InsertCommand``` invokes [GetBusinessRulesForInsert](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L155) or [GetBusinessRulesForInsertAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L163) for business rule retrieval.
+Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that you want inserted into a data store and returns a constructed command.  The command subjects the DTO to validation and business rules (if any) before marshaling the call to [IDataProxy.InsertAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#insertasync).  InsertCommand invokes `OnInsertCommandGetRulesAsync` for business rule retrieval.
 
 #### [UpdateCommand](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L397)
-Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that you want updated in a data store and returns a constructed command.  The command subjects the DTO to validation and business rules (if any) before marshaling the call to [IDataProxy.Update](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#update) or [IDataProxy.UpdateAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#updateasync).  ```UpdateCommand``` invokes [GetBusinessRulesForUpdate](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L171) or [GetBusinessRulesForUpdateAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L179) for business rule retrieval.
+Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that you want updated in a data store and returns a constructed command.  The command subjects the DTO to validation and business rules (if any) before marshaling the call to [IDataProxy.UpdateAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#updateasync).  UpdateCommand invokes `OnUpdateCommandGetRulesAsync` for business rule retrieval.
 
 #### [DeleteCommand](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L414)
-Accepts the id of the entity that you want to delete from the data store and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to [IDataProxy.Delete](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#delete) or [IDataProxy.DeleteAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#deleteasync).  ```DeleteCommand``` invokes [GetBusinessRulesForDelete](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L187) or [GetBusinessRulesForDeleteAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L195) for business rule retrieval.
+Accepts the id a resource that you want to delete from the data store and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to [IDataProxy.DeleteAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#deleteasync).  DeleteCommand invokes `OnDeleteCommandGetRulesAsync` for business rule retrieval.
 
-### Creating a business service
+### Creating a service
 
-To create a business service, you must inherit from the abstract classes [ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs) or [BusinessServiceBase](https://github.com/peasy/Peasy.NET/wiki/BusinessServiceBase).  There are 3 contractual obligations to fulfill when inheriting from one of these classes:
+To create a service, you must inherit from the abstract classes [ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs).  There are 3 contractual obligations to fulfill when inheriting from one of these classes:
 
 1. Create a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) - your DTO will define an ID property which will need to be specified as the ```TKey``` generic parameter.
-2. Create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) that implements [```IDataProxy<T, TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDataProxy.cs) or by creating a data proxy that inherits from one of [these](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#available-concrete-implementations) classes.
+2. Create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).
 3. Create a class that inherits ServiceBase, specify the DTO (```T```) and ID (```TKey```) as the generic type arguments, respectively, and require the data proxy as a constructor argument, passing it to the base class constructor.
 
+<!-- 2. Create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) that implements [```IDataProxy<T, TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDataProxy.cs) or by creating a data proxy that inherits from one of [these](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#available-concrete-implementations) classes. -->
+
 Here's an example:
+
 ```c#
 public class CustomerService : ServiceBase<Customer, int>
 {
@@ -73,15 +70,17 @@ public class CustomerService : ServiceBase<Customer, int>
     }
 }
 ```
+
 The CustomerService class inherits from [ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs), specifying the ```Customer``` DTO as the ```T ``` argument and an ```int``` for the ```TKey``` argument.  Specifying these values creates strongly typed command method signatures.  In addition, a required constructor argument of ```IDataProxy<Customer, int>``` must be passed to the constructor of ServiceBase.
 
 ### Wiring up business rules
 
-[ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs) and [BusinessServiceBase](https://github.com/peasy/Peasy.NET/wiki/BusinessServiceBase) expose commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected [data proxies](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).  These operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
+[ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs) exposes commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected [data proxies](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).  These operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
 
-For example, we may want to ensure that new customers and existing customers are subjected to an age verification check before successfully persisting it into our data store entity.  
+For example, we may want to ensure that new customers and existing customers are subjected to an age verification check before successfully persisting it into our data store entity.
 
 Let's consume the [CustomerAgeVerificationRule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#creating-a-business-rule), here's how that looks:
+
 ```c#
 public class CustomerService : ServiceBase<Customer, int>
 {
@@ -89,43 +88,34 @@ public class CustomerService : ServiceBase<Customer, int>
     {
     }
 
-    // Synchronous support
-    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+    protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
     {
-        yield return new CustomerAgeVerificationRule(entity.BirthDate);
+        // Note: TheseRules is a method of convenience, return rules any way you like
+        return TheseRules
+        (
+            new CustomerAgeVerificationRule(resource.BirthDate)
+        );
     }
 
-    // Synchronous support
-    protected override IEnumerable<IRule> GetBusinessRulesForUpdate(Customer entity, ExecutionContext<Customer> context)
+    protected override Task<IEnumerable<IRule>> OnUpdateCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
     {
-        yield return new CustomerAgeVerificationRule(entity.BirthDate);
-    }
-
-    // Asynchronous support
-    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForInsertAsync(Customer entity, ExecutionContext<Customer> context)
-    {
-        return new CustomerAgeVerificationRule(entity.BirthDate).ToArray();
-    }
-
-    // Asynchronous support
-    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForUpdateAsync(Customer entity, ExecutionContext<Customer> context)
-    {
-        return new CustomerAgeVerificationRule(entity.BirthDate).ToArray();
+        return TheseRules
+        (
+            new CustomerAgeVerificationRule(resource.BirthDate)
+        );
     }
 }
 ```
 
-In the following example, we simply override the [```GetBusinessRulesForInsert```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L155) and [```GetBusinessRulesForUpdate```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L171) methods and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).  
+In the following example, we simply override the `OnInsertCommandGetRulesAsync` and `OnUpdateCommandGetRulesAsync`  methods and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).
 
-What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) [service command] (https://github.com/peasy/Peasy.NET/wiki/ServiceCommand) [synchronous execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-synchronous-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
-
-Also note that we have overridden [```GetBusinessRulesForInsertAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L163) and [```GetBusinessRulesForUpdateAsync```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs#L179).  In this example, these async methods don't acquire any data asynchronously to pass to the rules as they do [here](https://github.com/peasy/Peasy.NET/wiki/servicebase#wiring-up-business-rules-that-consume-data-proxy-data), however, it is important that these be wired up when you want your rules to be subjected to the [asynchronous pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline).
+What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) command [execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
 
 ### Wiring up multiple business rules
 
-There's really not much difference between returning one or multiple business rules.  Because the GetBusinessRulesForCRUD methods return ```IEnumerable<IRule>```, simply return rules sequentially via ```yield return```, or construct an enumerable source of [```IRule```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IRule.cs) (note that [```RuleBase```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/RuleBase.cs) implements ```IRule```) and return them all at once.
+There's really not much difference between returning one or multiple business rules.
 
-Here's how that looks:
+Here's an example of configuration multiple rules:
 
 ```c#
 public class CustomerService : ServiceBase<Customer, int>
@@ -134,21 +124,23 @@ public class CustomerService : ServiceBase<Customer, int>
     {
     }
 
-    // Synchronous support
-    protected override IEnumerable<IRule> GetBusinessRulesForInsert(Customer entity, ExecutionContext<Customer> context)
+    protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
     {
-        yield return new CustomerAgeVerificationRule(entity.BirthDate);
-        yield return new CustomerNameRule(entity.Name);
+        // Note: TheseRules is a method of convenience, return rules any way you like
+        return TheseRules
+        (
+            new CustomerAgeVerificationRule(resource.BirthDate),
+            new CustomerNameRule(resource.Name)
+        );
     }
 
-    // Asynchronous support
-    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForInsertAsync(Customer entity, ExecutionContext<Customer> context)
+    protected override Task<IEnumerable<IRule>> OnUpdateCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
     {
-        return new []
-        {
-            new CustomerAgeVerificationRule(entity.BirthDate),
-            new CustomerNameRule(entity.Name)
-        };
+        return TheseRules
+        (
+            new CustomerAgeVerificationRule(resource.BirthDate),
+            new CustomerNameRule(resource.Name)
+        );
     }
 }
 ```
@@ -165,19 +157,10 @@ public class CustomerService : ServiceBase<Customer, int>
     {
     }
 
-    // Synchronous Support
-    protected override IEnumerable<IRule> GetBusinessRulesForUpdate(Customer entity, ExecutionContext<Customer> context)
+    protected override async Task<IEnumerable<IRule>> OnUpdateCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
     {
-        var existingCustomer = base.DataProxy.GetByID(entity.ID);
-        yield return new SomeCustomerRule(existingCustomer);
-        yield return new AnotherCustomerRule(existingCustomer);
-    }
-
-    // Asynchronous Support
-    protected override async Task<IEnumerable<IRule>> GetBusinessRulesForUpdateAsync(Customer entity, ExecutionContext<Customer> context)
-    {
-        var existingCustomer = await base.DataProxy.GetByIDAsync(entity.ID);
-        return new []
+        var existingCustomer = await base.DataProxy.GetByIDAsync(resource.ID);
+        return new IRule[]
         {
             new SomeCustomerRule(existingCustomer),
             new AnotherCustomerRule(existingCustomer)
