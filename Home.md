@@ -29,7 +29,7 @@ public class Person : IDomainObject<int>
 }
 ```
 
-Then create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) (aka repository) that implements [```IDataProxy<T, TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDataProxy.cs) (most method implementations left out for brevity):
+Then create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) (aka repository) that implements [```IDataProxy<T, TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/IDataProxy.cs) (most methods not implemented for brevity):
 
 ```c#
 using System;
