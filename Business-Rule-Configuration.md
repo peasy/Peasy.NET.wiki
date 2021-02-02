@@ -118,7 +118,7 @@ In the following example, we simply override the `OnUpdateCommandGetRulesAsync` 
 
 ## Configuring rules in CommandBase
 
-### Configuring a single rule
+### Configuring a single rule (CommandBase)
 
 [CommandBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/CommandBase.cs) provides the `OnGetRulesAsync` method where you can configure your rules.
 
@@ -159,7 +159,7 @@ What we've essentially done is inject business rules into the [thread-safe](http
 
 Lastly, it should be noted that the use of `TheseRules` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
 
-### Configuring multiple rules (ServiceBase)
+### Configuring multiple rules (CommandBase)
 
 There's really not much difference between returning one or multiple business rules.
 
