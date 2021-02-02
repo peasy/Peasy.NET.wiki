@@ -6,7 +6,7 @@ Rules within the Peasy framework have been written to allow you to configure rul
     * [Configuring rules that require data (ServiceBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-that-require-data-servicebase)
 * [Configuring rules in CommandBase](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-in-commandbase)
     * [Configuring a single rule (CommandBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-a-single-rule-commandbase)
-    * [Configuring multiple rules (CommandBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-multiples-rules-commandbase)
+    * [Configuring multiple rules (CommandBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-multiple-rules-commandbase)
     * [Configuring rules that require data (CommandBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-that-require-data-commandbase)
 * [Chaining business rules](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#chaining-business-rules)
 * [Executing code on failed validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#executing-code-on-failed-validation-of-a-business-rule)
