@@ -356,7 +356,7 @@ protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Custome
         new SomeRule().IfValidThenInvoke(async (rule) => await _logger.LogSuccessAsync("Your success details))
     );
 }
-````
+```
 
-// ### Testing rules
+### Testing rule configurations
 
