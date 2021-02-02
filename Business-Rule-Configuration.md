@@ -1,7 +1,5 @@
 Rules within the Peasy framework have been written to allow you to configure rules with maximum flexibility using an expressive syntax.
 
-
-https://github.com/peasy/Peasy.NET/wiki/
 * [Configuring rules in ServiceBase](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-in-servicebase)
     * [Configuring a single rule (ServiceBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-a-single-rule-servicebase)
     * [Configuring multiple rules (ServiceBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-multiple-rules-servicebase)
