@@ -1,14 +1,15 @@
 Rules within the Peasy framework have been written to allow you to configure rules with maximum flexibility using an expressive syntax.
 
 
+https://github.com/peasy/Peasy.NET/wiki/
 * [Configuring rules in ServiceBase](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-in-servicebase)
-    * [Configuring a single rule (ServiceBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#chaining-business-rules)
-    * [Configuring multiple rules (ServiceBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#chaining-business-rules)
-    * [Configuring rules that require data (ServiceBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#chaining-business-rules)
+    * [Configuring a single rule (ServiceBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-a-single-rule-servicebase)
+    * [Configuring multiple rules (ServiceBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-multiple-rule-servicebase)
+    * [Configuring rules that require data (ServiceBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-that-require-data-servicebase)
 * [Configuring rules in a Command](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-in-a-command)
-    * [Configuring a single rule (CommandBase)]()
-    * [Configuring a single rule (CommandBase)]()
-    * [Configuring a single rule (CommandBase)]()
+    * [Configuring a single rule (CommandBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-a-single-rule-commandbase)
+    * [Configuring multiple rules (CommandBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-multiple-rule-commandbase)
+    * [Configuring rules that require data (CommandBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-that-require-data-commandbase)
 * [Chaining business rules](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#chaining-business-rules)
 * [Executing code on failed validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#executing-code-on-failed-validation-of-a-business-rule)
 * [Executing code on successful validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#executing-code-on-successful-validation-of-a-business-rule)
