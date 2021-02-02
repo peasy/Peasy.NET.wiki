@@ -4,7 +4,7 @@ Rules within the Peasy framework have been written to allow you to configure rul
     * [Configuring a single rule (ServiceBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-a-single-rule-servicebase)
     * [Configuring multiple rules (ServiceBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-multiple-rules-servicebase)
     * [Configuring rules that require data (ServiceBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-that-require-data-servicebase)
-* [Configuring rules in a Command](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-in-a-command)
+* [Configuring rules in CommandBase](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-in-commandbase)
     * [Configuring a single rule (CommandBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-a-single-rule-commandbase)
     * [Configuring multiple rules (CommandBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-multiples-rule-commandbase)
     * [Configuring rules that require data (CommandBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-that-require-data-commandbase)
