@@ -10,7 +10,7 @@ Rules within the Peasy framework have been written to allow you to configure rul
 
 ## Configuring rules in ServiceBase
 
-### Configuring a single rule
+### Configuring a single rule (ServiceBase)
 
 [ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs) exposes commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected [data proxies](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).  These operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
 
@@ -49,7 +49,7 @@ What we've essentially done is inject business rules into the [thread-safe](http
 
 Lastly, it should be noted that the use of `TheseRules` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
 
-### Configuring multiple rules
+### Configuring multiple rules (ServiceBase)
 
 There's really not much difference between returning one or multiple business rules.
 
@@ -82,9 +82,9 @@ public class CustomerService : ServiceBase<Customer, int>
 }
 ```
 
-It should be noted that the use of `TheseRules()` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
+It should be noted that the use of `TheseRules` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
 
-### Configuring rules that require data
+### Configuring rules that require data (ServiceBase)
 
 Sometimes business rules require data from data proxies for validation.
 
@@ -100,7 +100,7 @@ public class CustomerService : ServiceBase<Customer, int>
     protected override async Task<IEnumerable<IRule>> OnUpdateCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
     {
         var existingCustomer = await base.DataProxy.GetByIDAsync(resource.ID);
-        return new IRule[]
+        return new IRule[] // standard syntax, you can also use `return await TheseRules(...)
         {
             new SomeCustomerRule(existingCustomer),
             new AnotherCustomerRule(existingCustomer)
@@ -111,13 +111,123 @@ public class CustomerService : ServiceBase<Customer, int>
 
 In the following example, we simply override the `OnUpdateCommandGetRulesAsync` and await data from the data proxy.  The results are then supplied to the rules that need them.
 
-<!-- ### Configuring rules in a Command
+## Configuring rules in CommandBase
 
-Information regarding wiring up business rules in a ServiceBase implementation can be found below:
+### Configuring a single rule
 
-* [Configuring a single rule](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules)
-* [Configuring multiple rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-multiple-business-rules)
-* [Configuring rules that require data](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules-that-consume-data-proxy-data) --> -->
+[CommandBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/CommandBase.cs) provides the `OnGetRulesAsync` method where you can configure your rules.
+
+Let's consume the [CustomerAgeVerificationRule](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#creating-a-business-rule) in a command that is responsible for creating new customers.
+
+Here's how that might look:
+
+```c#
+public class CreateCustomerCommand : CommandBase<Customer>
+{
+    private IDataProxy<Customer, int> _customerDataProxy;
+    private Customer _newCustomer;
+
+    public CreateCustomerCommand(Customer newCustomer, IDataProxy<Customer, int> customerDataProxy)
+    {
+        _customerDataProxy = customerDataProxy;
+        _newCustomer = newCustomer;
+    }
+
+    protected override Task<IEnumerable<IRule>> OnGetRulesAsync()
+    {
+        return TheseRules
+        (
+            new CustomerAgeVerificationRule(_newCustomer.BirthDate)
+        );
+    }
+
+    protected override Task<Customer> OnExecuteAsync()
+    {
+        return _customerDataProxy.InsertAsync(_newCustomer);
+    }
+}
+```
+
+In the following example, we simply override `OnGetRulesAsync` and provide a rule that we want to pass validation before allowing the code in `OnExecuteAsync` to execute.
+
+What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) command [execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline), providing clarity as to what business rules are executed before the command performs any actual work.
+
+Lastly, it should be noted that the use of `TheseRules` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
+
+### Configuring multiple rules (ServiceBase)
+
+There's really not much difference between returning one or multiple business rules.
+
+Here's an example of configuration multiple rules:
+
+```c#
+public class CreateCustomerCommand : CommandBase<Customer>
+{
+    private IDataProxy<Customer, int> _customerDataProxy;
+    private Customer _newCustomer;
+
+    public CreateCustomerCommand(Customer newCustomer, IDataProxy<Customer, int> customerDataProxy)
+    {
+        _customerDataProxy = customerDataProxy;
+        _newCustomer = newCustomer;
+    }
+
+    protected override Task<IEnumerable<IRule>> OnGetRulesAsync()
+    {
+        return TheseRules
+        (
+            new CustomerAgeVerificationRule(_newCustomer.BirthDate),
+            new CustomerNameRule(resource.Name)
+        );
+    }
+
+    protected override Task<Customer> OnExecuteAsync()
+    {
+        return _customerDataProxy.InsertAsync(_newCustomer);
+    }
+}
+```
+
+It should be noted that the use of `TheseRules` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
+
+### Configuring rules that require data (CommandBase)
+
+Sometimes business rules require data from data proxies for validation.
+
+Here's how that might look:
+
+```c#
+public class UpdateCustomerCommand : CommandBase<Customer>
+{
+    private IDataProxy<Customer, int> _customerDataProxy;
+    private int _customerId;
+
+    public UpdateCustomerCommand(int customerId, IDataProxy<Customer, int> customerDataProxy)
+    {
+        _customerDataProxy = customerDataProxy;
+        _customerId = customerId;
+    }
+
+    protected override async Task<IEnumerable<IRule>> OnGetRulesAsync()
+    {
+        var existingCustomer = await _customerDataProxy.GetByIDAsync(_customerId);
+        return new IRule[] // standard syntax, you can also use `return await TheseRules(...)
+        {
+            new SomeCustomerRule(existingCustomer),
+            new AnotherCustomerRule(existingCustomer)
+        };
+    }
+
+    protected override Task<Customer> OnExecuteAsync()
+    {
+        return _customerDataProxy.UpdateAsync(_newCustomer);
+    }
+}
+```
+
+In the following example, we simply override the `OnGetRulesAsync` and await data from the data proxy.  The results are then supplied to the rules that need them.
+
+It should be noted that we also could have could have overridden `OnInitializationAsync` and load the existing customer there.  Doing so can lead to cleaner/more explicit code.  However, we left that out for the sake of brevity.  There is no _right_ way to do this.  As always, consistency is key.
 
 ### Chaining business rules
 
