@@ -9,8 +9,8 @@ Rules within the Peasy framework have been written to allow you to configure rul
     * [Configuring multiple rules (CommandBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-multiple-rules-commandbase)
     * [Configuring rules that require data (CommandBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-that-require-data-commandbase)
 * [Chaining business rules](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#chaining-business-rules)
-* [Executing code on failed validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#executing-code-on-failed-validation-of-a-business-rule)
-* [Executing code on successful validation of a business rule](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#executing-code-on-successful-validation-of-a-business-rule)
+* [Executing code on failed validation of a rule](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#executing-code-on-failed-validation-of-a-rule)
+* [Executing code on successful validation of a rule](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#executing-code-on-successful-validation-of-a-rule)
 * [Testing rule configurations](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#testing-rules)
 
 ## Configuring rules in ServiceBase
@@ -326,7 +326,7 @@ TODO:
 
 <!-- In this scenario, we have overridden `OnInsertCommandGetRulesAsync` and want to ensure that all of the rules defined in the base implementation are executed successfully before validating our newly defined rules. -->
 
-### Executing code on failed validation of a business rule
+### Executing code on failed validation of a rule
 
 Sometimes you might want to execute some logic based on the failed validation of a business rule.
 
@@ -342,7 +342,7 @@ protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Custome
 }
 ```
 
-### Executing code on successful validation of a business rule
+### Executing code on successful validation of a rule
 
 Sometimes you might want to execute some logic based on the successful validation of a business rule.
 
@@ -353,7 +353,7 @@ protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Custome
 {
     return TheseRules
     (
-        new SomeRule().IfValidThenInvoke(async (rule) => await _logger.LogSuccessAsync("Your success details))
+        new SomeRule().IfValidThenInvoke(async (rule) => await _logger.LogSuccessAsync("Your success details"))
     );
 }
 ```
