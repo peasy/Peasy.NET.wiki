@@ -50,7 +50,7 @@ public class CustomerService : ServiceBase<Customer, int>
 
 In the following example, we simply override the `OnInsertCommandGetRulesAsync` and `OnUpdateCommandGetRulesAsync`  methods and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).
 
-What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) command [execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
+What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) command [execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-command-execution-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
 
 Lastly, it should be noted that the use of `TheseRules` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
 
@@ -155,7 +155,7 @@ public class CreateCustomerCommand : CommandBase<Customer>
 
 In the following example, we simply override `OnGetRulesAsync` and provide a rule that we want to pass validation before allowing the code in `OnExecuteAsync` to execute.
 
-What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) command [execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline), providing clarity as to what business rules are executed before the command performs any actual work.
+What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) command [execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-command-execution-pipeline), providing clarity as to what business rules are executed before the command performs any actual work.
 
 Lastly, it should be noted that the use of `TheseRules` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
 

@@ -17,7 +17,7 @@ Asynchronously executes [initialization logic](https://github.com/peasy/Peasy.NE
 
 During command execution, initialization logic, validation and business rules, and command logic ([data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) invocations, workflow logic, etc.) is executed in a specific order (or sometimes not at all).  Through protected members of [ServiceBase](https://github.com/peasy/Peasy.NET/wiki/ServiceBase), you have the opportunity to manipulate the execution pipeline by adding [initialization logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#providing-initialization-logic), [wiring up business rules](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#wiring-up-business-rules), and [overriding default command logic](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#overriding-default-command-logic).
 
-The [command execution pipeline diagram](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline) can help to visualize all of this.
+The [command execution pipeline diagram](https://github.com/peasy/Peasy.NET/wiki/The-command-execution-pipeline) can help to visualize all of this.
 
 ### Creating a command derived from CommandBase
 

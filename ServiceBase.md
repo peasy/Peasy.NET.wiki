@@ -213,7 +213,7 @@ protected override async Task<OrderItem> OnUpdateCommandValidationSuccessAsync(O
 }
 ```
 
-In this example, we have overridden `OnUpdateCommandGetRulesAsync` to subject a rule to our [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-asynchronous-pipeline).  We can see that the rule requires the current state of the requested order item.  We also have overridden `OnUpdateCommandValidationSuccessAsync` to provide additional functionality and were able to share data between calls.
+In this example, we have overridden `OnUpdateCommandGetRulesAsync` to subject a rule to our [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-command-execution-pipeline).  We can see that the rule requires the current state of the requested order item.  We also have overridden `OnUpdateCommandValidationSuccessAsync` to provide additional functionality and were able to share data between calls.
 
 ### Manipulating validation and business rule execution
 
