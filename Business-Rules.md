@@ -6,11 +6,17 @@ You may also want authorization rules to allow or prohibit access to particular 
 
 The Peasy Business Rules Engine is at the heart of the Peasy framework, and offers an easy way to create rules that are flexible, thread-safe, and easy to consume, reuse, maintain, and test.
 
+* [Public methods](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#public-methods)
 * [Creating a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule)
 * [Retrieving data from a rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#retrieving-data-from-a-rule)
 * [Configuring rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rule-configuration)
 * [Testing rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#testing-rules)
 <!-- * [Configuring rules in a Command](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#configuring-rules-in-a-command) -->
+
+### Public methods
+
+#### __ExecuteAsync__
+Asynchronously executes the rule and sets the `IsValid` status based on success or failure of the rule execution.  If `IsValid` is `false`, the `ErrorMessage` property will contain the error that caused the validation to fail.
 
 ### Creating a business rule
 

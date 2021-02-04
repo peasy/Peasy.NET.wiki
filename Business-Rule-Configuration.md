@@ -250,7 +250,7 @@ protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Custome
 }
 ```
 
-In this example, we configure the parent rule `SomeRule` and specify that upon successful validation, it should validate ```ExpensiveRule```, who requires a data proxy and will most likely perform a method invocation to retrieve data for validation.  It's important to note that the error message of a parent rule will be set to it's child rule should it's child fail validation.
+In this example, we [configure a service](https://github.com/peasy/Peasy.NET/wiki/Business-Rule-Configuration#configuring-rules-in-servicebase) with the parent rule `SomeRule` and specify that upon successful validation, it should validate ```ExpensiveRule```, who requires a data proxy and will most likely perform a method invocation to retrieve data for validation.  It's important to note that the error message of a parent rule will be set to it's child rule should it's child fail validation.
 
 Let's look at another example and introduce another rule that's really expensive to validate, as it requires getting data from two data proxies.
 
@@ -304,28 +304,6 @@ protected override async Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(C
 
 In this scenario, we have overridden `OnInsertCommandGetRulesAsync` and want to ensure that all of the rules defined in the base implementation are executed successfully before validating our newly defined rules.
 
-<!-- Finally, let's look at an advanced (some might call crazy) rule configuration;
-
-```c#
-protected override async Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Customer resource, ExecutionContext<Customer> context)
-{
-
-
-
-
-
-TODO:
-
-
-
-
-
-
-}
-``` -->
-
-<!-- In this scenario, we have overridden `OnInsertCommandGetRulesAsync` and want to ensure that all of the rules defined in the base implementation are executed successfully before validating our newly defined rules. -->
-
 ### Executing code on failed validation of a rule
 
 Sometimes you might want to execute some logic based on the failed validation of a business rule.
@@ -360,3 +338,67 @@ protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Custome
 
 ### Testing rule configurations
 
+Rules should be individually tested as standalone, reusable units.  However, you will also want to test that a sequence of rules have been configured properly and that successive rules execute based on previous rules' execution statuses.
+
+Here is a sample of what rule configuration test coverage might look like for a more complicated configuration:
+
+First lLet's consider the following command:
+
+```c#
+public class MyCommand : CommandBase
+{
+    protected override Task<IEnumerable<IRule>> OnGetRulesAsync()
+    {
+        return TheseRules
+        (
+            new TrueRule()
+                .IfValidThenValidate(new TrueRule(), new TrueRule())
+                .IfValidThenValidate
+                (
+                    new TrueRule().IfValidThenValidate(new FalseRule1()),
+                    new FalseRule3()
+                )
+        );
+    }
+}
+```
+
+In the above code, we [configure a command](https://github.com/peasy/Peasy.NET/wiki/Business-Rule-Configuration#configuring-rules-in-commandbase) with a single rule `TrueRule` that is configured to execute a list of successors based on the success of it's execution.  In this example, `TrueRule` always successfully validates, while all `FalseRules` fail validation.
+
+Now let's add some test coverage around the rule configuration for the command:
+
+```c#
+[Fact]
+public void MyCommand_Rule_Is_Properly_Configured()
+{
+    var rulesContainer = new FooCommand() as IRulesContainer;
+    var rules = await rulesContainer.GetRulesAsync();
+
+    rules.Count().ShouldBe(1);
+    var firstRule = rules.First();
+
+    firstRule.GetSuccessors().Count().ShouldBe(2);
+
+    var firstSuccessor = firstRule.GetSuccessors().First();
+    firstSuccessor.Rules.Count().ShouldBe(2);
+    firstSuccessor.Rules.First().ShouldBeOfType<TrueRule>();
+    firstSuccessor.Rules.Second().ShouldBeOfType<FalseRule2>();
+
+    var secondSuccessor = firstRule.GetSuccessors().Second();
+    secondSuccessor.Rules.Count().ShouldBe(2);
+    secondSuccessor.Rules.First().ShouldBeOfType<TrueRule>();
+    secondSuccessor.Rules.First().GetSuccessors().Count().ShouldBe(1);
+    secondSuccessor.Rules.First().GetSuccessors().First().Rules.First().ShouldBeOfType<FalseRule1>();
+    secondSuccessor.Rules.Second().ShouldBeOfType<FalseRule3>();
+}
+```
+
+In the above test, we ensure that one rule has been configured as the root rule.  Based on successful validation, it has been configured to execute two lists of rules, also known as `successors`.  Each successor is then tested to ensure that it has been configured with the appropriate rule types and in the correct order.
+
+[CommandBase]() implements the `IRulesContainer` interface, which allows access to all configured rules via the `GetRulesAsync` method.  Through this interface, you can gain access to your configured rules and test that are configured correctly.
+
+Within the context of peasy, rules are generally configured in services or commands.  Out of the box, [ServiceBase]() returns command instances that inherit from [CommandBase]().  Additionally, [ServiceCommand]() inherits `CommandBase`.
+
+`Second` and `GetSuccessors` are extension methods that can be copied from the Peasy unit tests [project]();
+
+To reiterate, each individual test should be [tested individually]() and then configuration tests independently as in the above configuration.  Because the configuration orchestrations have been thoroughly tested, you can trust that simply how the rules have been configured will be all you need to test rule configurations.
