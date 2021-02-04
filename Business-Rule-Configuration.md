@@ -1,4 +1,4 @@
-Rules within the Peasy framework have been written to allow you to configure rules with maximum flexibility using an expressive syntax.
+[Rules](https://github.com/peasy/Peasy.NET/wiki/ruleBase) within the Peasy framework have been designed to allow you to configure them with maximum flexibility using an expressive syntax.
 
 * [Configuring rules in ServiceBase](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-rules-in-servicebase)
     * [Configuring a single rule (ServiceBase)](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#configuring-a-single-rule-servicebase)
@@ -19,9 +19,9 @@ Rules within the Peasy framework have been written to allow you to configure rul
 
 [ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/ServiceBase.cs) exposes commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected [data proxies](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).  These operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
 
-For example, we may want to ensure that new customers and existing customers are subjected to an age verification check before successfully persisting it into our data store entity.
+For example, we may want to ensure that new and existing customers are subjected to an age verification check before successfully persisting it into our data store.
 
-Let's consume the [CustomerAgeVerificationRule](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#creating-a-business-rule), here's how that looks:
+Let's consume the [CustomerAgeVerificationRule](https://github.com/peasy/Peasy.NET/wiki/rulebase/#creating-a-business-rule), here's how that looks:
 
 ```c#
 public class CustomerService : ServiceBase<Customer, int>
@@ -122,7 +122,7 @@ In the following example, we simply override the `OnUpdateCommandGetRulesAsync` 
 
 [CommandBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/CommandBase.cs) provides the `OnGetRulesAsync` method where you can configure your rules.
 
-Let's consume the [CustomerAgeVerificationRule](https://github.com/peasy/Peasy.NET/wiki/business-rules-configuration#creating-a-business-rule) in a command that is responsible for creating new customers.
+Let's consume the [CustomerAgeVerificationRule](https://github.com/peasy/Peasy.NET/wiki/ruleBase-configuration#creating-a-business-rule) in a command that is responsible for creating new customers.
 
 Here's how that might look:
 

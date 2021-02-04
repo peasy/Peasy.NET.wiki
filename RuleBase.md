@@ -6,12 +6,12 @@ You may also want authorization rules to allow or prohibit access to particular 
 
 The Peasy Business Rules Engine is at the heart of the Peasy framework, and offers an easy way to create rules that are flexible, thread-safe, and easy to consume, reuse, maintain, and test.
 
-* [Public methods](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#public-methods)
-* [Creating a business rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule)
-* [Retrieving data from a rule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#retrieving-data-from-a-rule)
+* [Public methods](https://github.com/peasy/Peasy.NET/wiki/ruleBase#public-methods)
+* [Creating a business rule](https://github.com/peasy/Peasy.NET/wiki/ruleBase/#creating-a-business-rule)
+* [Retrieving data from a rule](https://github.com/peasy/Peasy.NET/wiki/ruleBase#retrieving-data-from-a-rule)
 * [Configuring rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rule-configuration)
-* [Testing rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#testing-rules)
-<!-- * [Configuring rules in a Command](https://github.com/peasy/Peasy.NET/wiki/Business-Rules#configuring-rules-in-a-command) -->
+* [Testing rules](https://github.com/peasy/Peasy.NET/wiki/ruleBase#testing-rules)
+<!-- * [Configuring rules in a Command](https://github.com/peasy/Peasy.NET/wiki/ruleBase#configuring-rules-in-a-command) -->
 
 ### Public methods
 
@@ -99,7 +99,7 @@ public class CanDeleteOrderItemRule : RuleBase
 
 ### Testing rules
 
-Here is how we can easily test the [CustomerAgeVerificationRule](https://github.com/peasy/Peasy.NET/wiki/Business-Rules/#creating-a-business-rule):
+Here is how we can easily test the [CustomerAgeVerificationRule](https://github.com/peasy/Peasy.NET/wiki/ruleBase/#creating-a-business-rule):
 
 ```c#
 var invalidRule = await new CustomerAgeVerificationRule(DateTime.Now.AddYears(-17)).ExecuteAsync();

@@ -4,7 +4,7 @@ Peasy supports easy validation integrity checks by applying your DTO properties 
 
 More information on creating custom validation attributes can be found [here](https://msdn.microsoft.com/en-us/library/cc668224(v=vs.110).aspx).
 
-Also, be sure to check out [business rules](https://github.com/peasy/Peasy.NET/wiki/Business-Rules) if you aren't into data annotations.
+Also, be sure to check out [business rules](https://github.com/peasy/Peasy.NET/wiki/ruleBase) if you aren't into data annotations.
 
 Here's a sample DTO with validation attributes applied:
 ```c#
