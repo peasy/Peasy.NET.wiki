@@ -11,7 +11,7 @@ Rules within the Peasy framework have been written to allow you to configure rul
 * [Chaining business rules](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#chaining-business-rules)
 * [Executing code on failed validation of a rule](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#executing-code-on-failed-validation-of-a-rule)
 * [Executing code on successful validation of a rule](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#executing-code-on-successful-validation-of-a-rule)
-* [Testing rule configurations](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#testing-rules)
+<!-- * [Testing rule configurations](https://github.com/peasy/Peasy.NET/wiki/business-rule-configuration#testing-rules) -->
 
 ## Configuring rules in ServiceBase
 
@@ -336,7 +336,7 @@ protected override Task<IEnumerable<IRule>> OnInsertCommandGetRulesAsync(Custome
 }
 ```
 
-### Testing rule configurations
+<!-- ### Testing rule configurations
 
 Rules should be individually tested as standalone, reusable units.  However, you will also want to test that a sequence of rules have been configured properly and that successive rules execute based on previous rules' execution statuses.
 
@@ -401,4 +401,4 @@ Within the context of peasy, rules are generally configured in services or comma
 
 `Second` and `GetSuccessors` are extension methods that can be copied from the Peasy unit tests [project]();
 
-To reiterate, each individual test should be [tested individually]() and then configuration tests independently as in the above configuration.  Because the configuration orchestrations have been thoroughly tested, you can trust that simply how the rules have been configured will be all you need to test rule configurations.
+To reiterate, each individual test should be [tested individually]() and then configuration tests independently as in the above configuration.  Because the configuration orchestrations have been thoroughly tested, you can trust that simply how the rules have been configured will be all you need to test rule configurations. -->
