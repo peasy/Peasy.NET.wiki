@@ -21,9 +21,9 @@ Asynchronously executes the rule and sets the `IsValid` status based on success 
 ### Creating a business rule
 
 To create a business rule, simply:
-* Create a class that inherits from [RuleBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/RuleBase.cs)
-* Override `OnValidateAsync`
-* Invoke `Invalidate` if the rule does not pass and provide an error message.  Doing so will set the `IsValid` property to `false` and set the `ErrorMessage` property of the rule.
+* Create a class that inherits from [RuleBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/RuleBase.cs).
+* Override `OnValidateAsync`.
+* Invoke `Invalidate` if the rule fails validation.
 
 ```c#
 public class CustomerAgeVerificationRule : RuleBase
