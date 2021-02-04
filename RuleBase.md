@@ -16,14 +16,14 @@ The Peasy Business Rules Engine is at the heart of the Peasy framework, and offe
 ### Public methods
 
 #### __ExecuteAsync__
-Asynchronously executes the rule and sets the `IsValid` status based on success or failure of the rule execution.  If `IsValid` is `false`, the `ErrorMessage` property will contain the error that caused the validation to fail.
+Asynchronously executes the rule and sets the `IsValid` status based on success or failure of the rule execution.  If `IsValid` is `false`, the `ErrorMessage` property will contain the error that describes how the validation failed.
 
 ### Creating a business rule
 
 To create a business rule, simply:
 * Create a class that inherits from [RuleBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Peasy/RuleBase.cs)
 * Override `OnValidateAsync`
-* Invoke `Invalidate` if the rule does not pass
+* Invoke `Invalidate` if the rule does not pass and provide an error message.  Doing so will set the `IsValid` property to `false` and set the `ErrorMessage` property of the rule.
 
 ```c#
 public class CustomerAgeVerificationRule : RuleBase

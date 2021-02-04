@@ -48,7 +48,7 @@ public class CustomerService : ServiceBase<Customer, int>
 }
 ```
 
-In the following example, we simply override the `OnInsertCommandGetRulesAsync` and `OnUpdateCommandGetRulesAsync`  methods and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).
+In the following example, we simply override the [`OnInsertCommandGetRulesAsync`](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand) and [`OnUpdateCommandGetRulesAsync`](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#updatecommand) methods and provide the rule(s) that we want to pass validation before marshaling the call to the [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).
 
 What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) command [execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-command-execution-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
 
