@@ -353,7 +353,11 @@ public class MyCommand : CommandBase
         return TheseRules
         (
             new RuleNumberOne(_customer)
-                .IfValidThenValidate(new RuleNumberTwo(_customer), new RuleNumberThree(_customer))
+                .IfValidThenValidate
+                (
+                    new RuleNumberTwo(_customer),
+                    new RuleNumberThree(_customer)
+                )
                 .IfValidThenValidate
                 (
                     new ExpensiveRule(_customer).IfValidThenValidate(new SuperExpensiveRule(_customer)),
