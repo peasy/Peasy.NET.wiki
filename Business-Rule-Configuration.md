@@ -52,7 +52,7 @@ In the following example, we simply override the [`OnInsertCommandGetRulesAsync`
 
 What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) command [execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-command-execution-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
 
-Lastly, it should be noted that the use of `TheseRules` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
+Lastly, it should be noted that the use of `TheseRules` is for convenience and readiblity only.  You can return rules in any fashion you prefer.
 
 ### Configuring multiple rules (ServiceBase)
 
@@ -87,7 +87,7 @@ public class CustomerService : ServiceBase<Customer, int>
 }
 ```
 
-It should be noted that the use of `TheseRules` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
+It should be noted that the use of `TheseRules` is for convenience and readiblity only.  You can return rules in any fashion you prefer.
 
 ### Configuring rules that require data (ServiceBase)
 
@@ -157,7 +157,7 @@ In the following example, we simply override `OnGetRulesAsync` and provide a rul
 
 What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) command [execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-command-execution-pipeline), providing clarity as to what business rules are executed before the command performs any actual work.
 
-Lastly, it should be noted that the use of `TheseRules` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
+Lastly, it should be noted that the use of `TheseRules` is for convenience and readiblity only.  You can return rules in any fashion you prefer.
 
 ### Configuring multiple rules (CommandBase)
 
@@ -193,7 +193,7 @@ public class CreateCustomerCommand : CommandBase<Customer>
 }
 ```
 
-It should be noted that the use of `TheseRules` is a method for convenience and readiblity only.  You can return rules in any fashion you prefer.
+It should be noted that the use of `TheseRules` is for convenience and readiblity only.  You can return rules in any fashion you prefer.
 
 ### Configuring rules that require data (CommandBase)
 
