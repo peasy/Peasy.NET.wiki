@@ -2,7 +2,7 @@ Peasy was designed to free ourselves from complications we often face with [doma
 
 What do we mean by _linear_ approach?  Basically we mean keeping 1-1 mappings between DTOs and data store entities (database tables, documents, etc.) because doing so greatly simplifies insert, update, and delete logic within the peasy framework by keeping your intentions clear.  This can be attributed to the fact that during one of these operations, you don't have to inspect a DTO for the existence of children (the case for inserts and deletes) or the existence of dirty children (the case for updates).
 
-To illustrate this, suppose your database contains tables to represent customers, orders, and order items.  Assume that we have DTOs to represent these tables and their relations to each other by defining a Customer DTO that exposes a list of Order DTOs, and each Order DTO exposing a list of OrderItem DTOs.  
+To illustrate this, suppose your database contains tables to represent customers, orders, and order items.  Assume that we have DTOs to represent these tables and their relations to each other by defining a Customer DTO that exposes a list of Order DTOs, and each Order DTO exposing a list of OrderItem DTOs.
 
 Here's a code sample:
 
@@ -114,4 +114,4 @@ The UpdateOrderCommand orchestrates the updating of the order amount field, and 
 
 By creating the UpdateOrderCommand, the intention of what must occur when an order is updated becomes clear.  The command reads: _when an order is updated, its amount should be set to the sum of the amounts of all associated order items.  Further, it is required that it's associated order items are updated along with it, and in the event that any update fails, all of the updates are rolled back_.  This type of explicitness was one of the major design goals of peasy.
 
-Now that the UpdateOrderCommand is defined, we can [expose it via a custom service class method](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#exposing-new-service-command-methods), or use it directly by creating an instance of it.
+Now that the UpdateOrderCommand is defined, we can [expose it via a custom service class method](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#exposing-new-command-methods), or use it directly by creating an instance of it.
