@@ -10,11 +10,11 @@ This sequence diagram models the _asynchronous_ [command execution pipeline](htt
 3. ServiceBase creates an instance of [ServiceCommand](https://github.com/peasy/Peasy.NET/wiki/ServiceCommand). Note that there are many constructor arguments left out for the sake of brevity.
 4. The client is returned an instance of the service command created in step 3.
 5. The client invokes [```ServiceCommand.ExecuteAsync```](https://github.com/peasy/Peasy.NET/wiki/commandbase#executeasync).
-6. ServiceCommand invokes [```ServiceBase.OnInsertCommandInitializationAsync```](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#OnInsertCommandInitializationAsync), passing in the execution context created in step 2 and the DTO from step 1.
-7. ServiceCommand invokes [```ServiceBase.OnInsertCommandGetRulesAsync```](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#OnInsertCommandGetRulesAsync), passing in the execution context created in step 2 and the DTO from step 1.
+6. ServiceCommand invokes [```ServiceBase.OnInsertCommandInitializationAsync```](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand), passing in the execution context created in step 2 and the DTO from step 1.
+7. ServiceCommand invokes [```ServiceBase.OnInsertCommandGetRulesAsync```](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand), passing in the execution context created in step 2 and the DTO from step 1.
 8. If any rules are returned from step 7, each one is validated, by invoking [```IRule.ExecuteAsync```](https://github.com/peasy/Peasy.NET/wiki/businessrules#executeasync).
 9. If all rules are validated successfully:
-   1. ServiceCommand invokes [```ServiceBase.OnInsertCommandValidationSuccessAsync```](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#OnInsertCommandValidationSuccessAsync), passing in the execution context create in step 2 and the DTO from step 1.
+   1. ServiceCommand invokes [```ServiceBase.OnInsertCommandValidationSuccessAsync```](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#insertcommand), passing in the execution context create in step 2 and the DTO from step 1.
    2. ServiceBase invokes [```IDataProxy.InsertAsync```](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#insertasync), passing in the DTO received from step 1.
    3. ServiceBase receives a new DTO instance created by ```IDataProxy.InsertAsync```.
    4. ServiceBase returns the new instance of the DTO to ServiceCommand.
