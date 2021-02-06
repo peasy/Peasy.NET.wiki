@@ -21,23 +21,23 @@ Abstracting the data store layer allows you to _swap_ data proxy implementations
 
 ### Public methods
 
-#### [GetAllAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/ISupportCRUDAsync.cs#L17)
+#### __GetAllAsync__
 
 Asynchronously returns all values from a data source in the form of an enumerable list ```IEnumerable<T>```, where ```T``` is a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/IDomainObject.cs), and is especially useful for lookup data.
 
-#### [GetByIDAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/ISupportCRUDAsync.cs#L22)
+#### __GetByIDAsync__
 
 Accepts the id of a resource that you want to query and asynchronously returns a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/IDomainObject.cs).
 
-#### [InsertAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/ISupportCRUDAsync.cs#L27)
+#### __InsertAsync__
 
 Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/IDomainObject.cs) and asynchronously inserts it into the data store.  This method should return a new DTO instance with updated state.
 
-#### [UpdateAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/ISupportCRUDAsync.cs#L32)
+#### __UpdateAsync__
 
 Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/IDomainObject.cs) and asynchronously updates it in the data store.  This method should return a new DTO instance with updated state.
 
-#### [DeleteAsync](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/ISupportCRUDAsync.cs#L37)
+#### __DeleteAsync__
 
 Accepts the id of a resource that you want deleted and asynchronously deletes it from the data store.
 
