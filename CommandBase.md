@@ -21,7 +21,7 @@ The [command execution pipeline diagram](https://github.com/peasy/Peasy.NET/wiki
 
 ### Creating a command derived from CommandBase
 
-The easiest way to create a custom command is to inherit from [```CommandBase```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Command.cs) or [```CommandBase<T>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/Command.cs).
+The easiest way to create a custom command is to inherit from [```CommandBase```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/CommandBase.cs) or [```CommandBase<T>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/CommandBase.cs).
 
 1. Override `OnExecuteAsync` - this method is invoked asynchronously via [```CommandBase.ExecuteAsync```](https://github.com/peasy/Peasy.NET/wiki/commandbase#executeasync) and conditionally run based on the success of any configured business rule invocations.
 2. Override `OnGetRulesAsync` (_optional_) - this method can be overridden to configure business rules whose execution must pass validation in order for `OnExecuteAsync` to be invoked.
