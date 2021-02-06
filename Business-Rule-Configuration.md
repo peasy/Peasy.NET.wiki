@@ -17,7 +17,7 @@
 
 ### Configuring a single rule (ServiceBase)
 
-[ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/peasy/ServiceBase.cs) exposes commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected [data proxies](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).  These operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
+[ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/ServiceBase.cs) exposes commands for invoking create, retrieve, update, and delete (CRUD) operations against the injected [data proxies](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).  These operations ensure that all validation and business rules are valid before marshaling the call to their respective data proxy CRUD operations.
 
 For example, we may want to ensure that new and existing customers are subjected to an age verification check before successfully persisting it into our data store.
 
@@ -118,7 +118,7 @@ In the following example, we simply override the [`OnUpdateCommandGetRulesAsync`
 
 ### Configuring a single rule (CommandBase)
 
-[CommandBase](https://github.com/peasy/Peasy.NET/blob/master/src/peasy/CommandBase.cs) provides the `OnGetRulesAsync` _hook_ where you can configure your rules.
+[CommandBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/CommandBase.cs) provides the `OnGetRulesAsync` _hook_ where you can configure your rules.
 
 Let's consume the [CustomerAgeVerificationRule](https://github.com/peasy/Peasy.NET/wiki/ruleBase-configuration#creating-a-business-rule) in a command that is responsible for creating new customers.
 

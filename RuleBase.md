@@ -21,7 +21,7 @@ Asynchronously executes the rule and sets the `IsValid` status based on success 
 ### Creating a business rule
 
 To create a business rule, simply:
-* Create a class that inherits from [RuleBase](https://github.com/peasy/Peasy.NET/blob/master/src/peasy/RuleBase.cs).
+* Create a class that inherits from [RuleBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/RuleBase.cs).
 * Override `OnValidateAsync`.
 * Invoke `Invalidate` if the rule fails validation.
 

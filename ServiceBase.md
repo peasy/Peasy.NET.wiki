@@ -1,4 +1,4 @@
-[ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/peasy/ServiceBase.cs) is one of the main actors within the Peasy Framework.  A concrete implementation becomes what is called a _service class_, and exposes [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) and other [command](https://github.com/peasy/Peasy.NET/wiki/commandbase) methods (defined by you).
+[ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/ServiceBase.cs) is one of the main actors within the Peasy Framework.  A concrete implementation becomes what is called a _service class_, and exposes [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) and other [command](https://github.com/peasy/Peasy.NET/wiki/commandbase) methods (defined by you).
 
 ServiceBase is responsible for exposing [commands](https://github.com/peasy/Peasy.NET/wiki/commandbase) that subject [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) operations (and other logic) to [validation](https://github.com/peasy/Peasy.NET/wiki/Validation-Rules) and [business](https://github.com/peasy/Peasy.NET/wiki/ruleBase) rules via the [command execution pipeline](https://github.com/peasy/Peasy.NET/wiki/commandbase#command-execution-pipeline) before execution.  The commands returned by the methods can be invoked in a [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) manner by [multiple .NET clients](https://github.com/peasy/Peasy.NET/wiki/Multiple-client-support).  You can think of a an implementation of ServiceBase as a [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) command factory.
 
@@ -82,13 +82,13 @@ The execution of the command returned by `DeleteCommand` invokes the following _
 
 ### Creating a service
 
-To create a service, you must inherit from the abstract classes [ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/peasy/ServiceBase.cs).  There are 3 contractual obligations to fulfill when inheriting from one of these classes:
+To create a service, you must inherit from the abstract classes [ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/ServiceBase.cs).  There are 3 contractual obligations to fulfill when inheriting from one of these classes:
 
 1. Create a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) - your DTO will define an ID property which will need to be specified as the ```TKey``` generic parameter.
 2. Create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy).
 3. Create a class that inherits ServiceBase, specify the DTO (```T```) and ID (```TKey```) as the generic type arguments, respectively, and require the data proxy as a constructor argument, passing it to the base class constructor.
 
-<!-- 2. Create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) that implements [```IDataProxy<T, TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/peasy/IDataProxy.cs) or by creating a data proxy that inherits from one of [these](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#available-concrete-implementations) classes. -->
+<!-- 2. Create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) that implements [```IDataProxy<T, TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/IDataProxy.cs) or by creating a data proxy that inherits from one of [these](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#available-concrete-implementations) classes. -->
 
 Here's an example:
 
@@ -101,7 +101,7 @@ public class CustomerService : ServiceBase<Customer, int>
 }
 ```
 
-The CustomerService class inherits from [ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/peasy/ServiceBase.cs), specifying the ```Customer``` DTO as the ```T ``` argument and an ```int``` for the ```TKey``` argument.  Specifying these values creates strongly typed command method signatures.  In addition, a required constructor argument of ```IDataProxy<Customer, int>``` must be passed to the constructor of ServiceBase.
+The CustomerService class inherits from [ServiceBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/ServiceBase.cs), specifying the ```Customer``` DTO as the ```T ``` argument and an ```int``` for the ```TKey``` argument.  Specifying these values creates strongly typed command method signatures.  In addition, a required constructor argument of ```IDataProxy<Customer, int>``` must be passed to the constructor of ServiceBase.
 
 ### Providing initialization logic
 

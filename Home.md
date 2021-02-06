@@ -15,7 +15,7 @@ Once downloaded, open Orders.com.sln with Visual Studio, set the WPF or ASP.NET 
 
 Start by creating a new project of your chosing.  Then install the [peasy nuget package](https://www.nuget.org/packages/Peasy/) or clone the [repo](https://github.com/peasy/Peasy.NET) and set a project reference accordingly.  Note: Peasy relies on [System.ComponentModel.Annotations](https://www.nuget.org/packages/System.ComponentModel.Annotations/4.3.0) as a dependency.  If you install Peasy via nuget, it will install it for you.  However, if you add the Peasy codebase as a project reference, you will need to install the annotations library via nuget.
 
-Next create a [domain object (DTO)](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<T>```](https://github.com/peasy/Peasy.NET/blob/master/src/peasy/IDomainObject.cs):
+Next create a [domain object (DTO)](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<T>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/IDomainObject.cs):
 
 ```c#
 using Peasy;
@@ -29,7 +29,7 @@ public class Person : IDomainObject<int>
 }
 ```
 
-Then create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) (aka repository) that implements [```IDataProxy<T, TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/peasy/IDataProxy.cs) (most methods not implemented for brevity):
+Then create a [data proxy](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy) (aka repository) that implements [```IDataProxy<T, TKey>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/IDataProxy.cs) (most methods not implemented for brevity):
 
 ```c#
 using System;
