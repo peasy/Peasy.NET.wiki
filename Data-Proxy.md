@@ -1,4 +1,4 @@
-[IDataProxy](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/IDataProxy.cs) is the actor within the Peasy Framework that is responsible for data storage and retrieval.  An implementation of the [Repository Pattern](https://msdn.microsoft.com/en-us/library/ff649690.aspx), IDataProxy serves as an abstraction layer for data stores that encompass (but not limited to) the following:
+[IDataProxy](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/IDataProxy.cs) is the actor within the Peasy Framework that is responsible for data storage and retrieval.  IDataProxy serves as an abstraction layer for data stores that encompass (but not limited to) the following:
 
 #### Possible implementations
 
