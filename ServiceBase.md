@@ -38,9 +38,9 @@ Accepts the id of a resource that you want to query and returns a constructed co
 
 The execution of the command returned by `GetByIDCommand` invokes the following _hooks_, respectively:
 
-1. _OnGetByIDCommandInitializationAsync_ - the first method invoked within the command execution pipeline.  Override this method to perform initialization logic before rule validations occur.
-2. _OnGetByIDCommandGetRulesAsync_ - the second method invoked within the command execution pipeline.  Override this method to configure rules whose successful validation will determine whether or not to proceed with command pipeline execution.
-3. _OnGetByIDCommandValidationSuccessAsync_ - the final method invoked within the command execution pipeline.  Override this method to invoke custom business logic and data proxy interaction. This method is only invoked based on the successful validation of all configured validation and business rules.
+1. __OnGetByIDCommandInitializationAsync__ - the first method invoked within the command execution pipeline.  Override this method to perform initialization logic before rule validations occur.
+2. __OnGetByIDCommandGetRulesAsync__ - the second method invoked within the command execution pipeline.  Override this method to configure rules whose successful validation will determine whether or not to proceed with command pipeline execution.
+3. __OnGetByIDCommandValidationSuccessAsync__ - the final method invoked within the command execution pipeline.  Override this method to invoke custom business logic and data proxy interaction. This method is only invoked based on the successful validation of all configured validation and business rules.
 
 #### __GetAllCommand__
 Returns a command that delivers all values from a data source and is especially useful for lookup data. The command executes business rules (if any) before marshaling the call to [IDataProxy.GetAllAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#getallasync).
