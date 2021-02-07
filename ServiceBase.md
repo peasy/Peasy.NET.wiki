@@ -39,7 +39,9 @@ Accepts the id of a resource that you want to query and returns a constructed co
 The execution of the command returned by `GetByIDCommand` invokes the following _hooks_, respectively:
 
 1. __OnGetByIDCommandInitializationAsync__ - the first method invoked within the command execution pipeline.  Override this method to perform initialization logic before rule validations occur.
+
 2. __OnGetByIDCommandGetRulesAsync__ - the second method invoked within the command execution pipeline.  Override this method to configure rules whose successful validation will determine whether or not to proceed with command pipeline execution.
+
 3. __OnGetByIDCommandValidationSuccessAsync__ - the final method invoked within the command execution pipeline.  Override this method to invoke custom business logic and data proxy interaction. This method is only invoked based on the successful validation of all configured validation and business rules.
 
 #### __GetAllCommand__
@@ -59,7 +61,9 @@ Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DT
 The execution of the command returned by `InsertCommand` invokes the following _hooks_, respectively:
 
 1. __OnInsertCommandInitializationAsync__ - the first method invoked within the command execution pipeline.  Override this method to perform initialization logic before rule validations occur.
+
 2. __OnInsertCommandGetRulesAsync__ - the second method invoked within the command execution pipeline.  Override this method to configure rules whose successful validation will determine whether or not to proceed with command pipeline execution.
+
 3. __OnInsertCommandValidationSuccessAsync__ - the final method invoked within the command execution pipeline.  Override this method to invoke custom business logic and data proxy interaction. This method is only invoked based on the successful validation of all configured validation and business rules.
 
 #### __UpdateCommand__
@@ -68,7 +72,9 @@ Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DT
 The execution of the command returned by `UpdateCommand` invokes the following _hooks_, respectively:
 
 1. __OnUpdateCommandInitializationAsync__ - the first method invoked within the command execution pipeline.  Override this method to perform initialization logic before rule validations occur.
+
 2. __OnUpdateCommandGetRulesAsync__ - the second method invoked within the command execution pipeline.  Override this method to configure rules whose successful validation will determine whether or not to proceed with command pipeline execution.
+
 3. __OnUpdateCommandValidationSuccessAsync__ - the final method invoked within the command execution pipeline.  Override this method to invoke custom business logic and data proxy interaction. This method is only invoked based on the successful validation of all configured validation and business rules.
 
 #### __DeleteCommand__
@@ -77,7 +83,9 @@ Accepts the id a resource that you want to delete from the data store and return
 The execution of the command returned by `DeleteCommand` invokes the following _hooks_, respectively:
 
 1. __OnDeleteCommandInitializationAsync__ - the first method invoked within the command execution pipeline.  Override this method to perform initialization logic before rule validations occur.
+
 2. __OnDeleteCommandGetRulesAsync__ - the second method invoked within the command execution pipeline.  Override this method to configure rules whose successful validation will determine whether or not to proceed with command pipeline execution.
+
 3. __OnDeleteCommandValidationSuccessAsync__ - the final method invoked within the command execution pipeline.  Override this method to invoke custom business logic and data proxy interaction. This method is only invoked based on the successful validation of all configured validation and business rules.
 
 ### Creating a service
