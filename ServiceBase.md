@@ -47,38 +47,38 @@ Returns a command that delivers all values from a data source and is especially 
 
 The execution of the command returned by `GetAllCommand` invokes the following _hooks_, respectively:
 
-1. _OnGetAllCommandInitializationAsync_ - the first method invoked within the command execution pipeline.  Override this method to perform initialization logic before rule validations occur.
+1. __OnGetAllCommandInitializationAsync__ - the first method invoked within the command execution pipeline.  Override this method to perform initialization logic before rule validations occur.
 
-2. _OnGetAllCommandGetRulesAsync_ - the second method invoked within the command execution pipeline.  Override this method to configure rules whose successful validation will determine whether or not to proceed with command pipeline execution.
+2. __OnGetAllCommandGetRulesAsync__ - the second method invoked within the command execution pipeline.  Override this method to configure rules whose successful validation will determine whether or not to proceed with command pipeline execution.
 
-3. _OnGetAllCommandValidationSuccessAsync_ - the final method invoked within the command execution pipeline.  Override this method to invoke custom business logic and data proxy interaction. This method is only invoked based on the successful validation of all configured validation and business rules.
+3. __OnGetAllCommandValidationSuccessAsync__ - the final method invoked within the command execution pipeline.  Override this method to invoke custom business logic and data proxy interaction. This method is only invoked based on the successful validation of all configured validation and business rules.
 
 #### __InsertCommand__
 Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that you want inserted into a data store and returns a constructed command.  The command subjects the DTO to validation and business rules (if any) before marshaling the call to [IDataProxy.InsertAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#insertasync).
 
 The execution of the command returned by `InsertCommand` invokes the following _hooks_, respectively:
 
-1. _OnInsertCommandInitializationAsync_ - the first method invoked within the command execution pipeline.  Override this method to perform initialization logic before rule validations occur.
-2. _OnInsertCommandGetRulesAsync_ - the second method invoked within the command execution pipeline.  Override this method to configure rules whose successful validation will determine whether or not to proceed with command pipeline execution.
-3. _OnInsertCommandValidationSuccessAsync_ - the final method invoked within the command execution pipeline.  Override this method to invoke custom business logic and data proxy interaction. This method is only invoked based on the successful validation of all configured validation and business rules.
+1. __OnInsertCommandInitializationAsync__ - the first method invoked within the command execution pipeline.  Override this method to perform initialization logic before rule validations occur.
+2. __OnInsertCommandGetRulesAsync__ - the second method invoked within the command execution pipeline.  Override this method to configure rules whose successful validation will determine whether or not to proceed with command pipeline execution.
+3. __OnInsertCommandValidationSuccessAsync__ - the final method invoked within the command execution pipeline.  Override this method to invoke custom business logic and data proxy interaction. This method is only invoked based on the successful validation of all configured validation and business rules.
 
 #### __UpdateCommand__
 Accepts a [DTO](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that you want updated in a data store and returns a constructed command.  The command subjects the DTO to validation and business rules (if any) before marshaling the call to [IDataProxy.UpdateAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#updateasync).
 
 The execution of the command returned by `UpdateCommand` invokes the following _hooks_, respectively:
 
-1. _OnUpdateCommandInitializationAsync_ - the first method invoked within the command execution pipeline.  Override this method to perform initialization logic before rule validations occur.
-2. _OnUpdateCommandGetRulesAsync_ - the second method invoked within the command execution pipeline.  Override this method to configure rules whose successful validation will determine whether or not to proceed with command pipeline execution.
-3. _OnUpdateCommandValidationSuccessAsync_ - the final method invoked within the command execution pipeline.  Override this method to invoke custom business logic and data proxy interaction. This method is only invoked based on the successful validation of all configured validation and business rules.
+1. __OnUpdateCommandInitializationAsync__ - the first method invoked within the command execution pipeline.  Override this method to perform initialization logic before rule validations occur.
+2. __OnUpdateCommandGetRulesAsync__ - the second method invoked within the command execution pipeline.  Override this method to configure rules whose successful validation will determine whether or not to proceed with command pipeline execution.
+3. __OnUpdateCommandValidationSuccessAsync__ - the final method invoked within the command execution pipeline.  Override this method to invoke custom business logic and data proxy interaction. This method is only invoked based on the successful validation of all configured validation and business rules.
 
 #### __DeleteCommand__
 Accepts the id a resource that you want to delete from the data store and returns a constructed command.  The command subjects the id to validation and business rules (if any) before marshaling the call to [IDataProxy.DeleteAsync](https://github.com/peasy/Peasy.NET/wiki/Data-Proxy#deleteasync).
 
 The execution of the command returned by `DeleteCommand` invokes the following _hooks_, respectively:
 
-1. _OnDeleteCommandInitializationAsync_ - the first method invoked within the command execution pipeline.  Override this method to perform initialization logic before rule validations occur.
-2. _OnDeleteCommandGetRulesAsync_ - the second method invoked within the command execution pipeline.  Override this method to configure rules whose successful validation will determine whether or not to proceed with command pipeline execution.
-3. _OnDeleteCommandValidationSuccessAsync_ - the final method invoked within the command execution pipeline.  Override this method to invoke custom business logic and data proxy interaction. This method is only invoked based on the successful validation of all configured validation and business rules.
+1. __OnDeleteCommandInitializationAsync__ - the first method invoked within the command execution pipeline.  Override this method to perform initialization logic before rule validations occur.
+2. __OnDeleteCommandGetRulesAsync__ - the second method invoked within the command execution pipeline.  Override this method to configure rules whose successful validation will determine whether or not to proceed with command pipeline execution.
+3. __OnDeleteCommandValidationSuccessAsync__ - the final method invoked within the command execution pipeline.  Override this method to invoke custom business logic and data proxy interaction. This method is only invoked based on the successful validation of all configured validation and business rules.
 
 ### Creating a service
 
