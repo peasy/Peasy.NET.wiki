@@ -77,41 +77,42 @@ public class OrderItem : IDomainObject<int>
 Here is a custom command that orchestrates updating the order amount and saving changes to the order and associated order items:
 
 ```c#
-public class UpdateOrderCommand : Command
+public class UpdateOrderCommand : CommandBase
 {
     private OrderItemService _itemsService;
     private Order _order;
     private IEnumerable<OrderItem> _orderItems;
     private OrderService _orderService;
-    private ITransactionContext _transactionContext;
 
-    public UpdateOrderCommand(Order order, 
+    public UpdateOrderCommand(Order order,
                               IEnumerable<OrderItem> orderItems,
                               OrderService orderService,
-                              OrderItemService itemsService,
-                              ITransactionContext transactionContext)
+                              OrderItemService itemsService)
     {
         _order = order;
         _orderItems = orderItems;
         _orderService = orderService;
         _itemsService = itemsService;
-        _transactionContext = transactionContext;
     }
 
-    protected override void OnExecute()
+    protected override async Task OnExecuteAsync()
     {
-        _transactionContext.Execute(() =>
+        using (var scope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
         {
             _order.Amount = _orderItems.Sum(i => i.Amount);
-            _orderService.UpdateCommand(_order).Execute();
-            _orderItems.ForEach(i => _itemsService.UpdateCommand(i).Execute());
-        });
+            await _orderService.UpdateCommand(_order).ExecuteAsync();
+            foreach (var orderItem in _orderItems)
+            {
+                await _itemsService.UpdateCommand(orderItem).ExecuteAsync();
+            }
+            scope.Complete();
+        }
     }
 }
 ```
 
-The UpdateOrderCommand orchestrates the updating of the order amount field, and saving changes to the order as well as its associated order items.  To ensure that the orchestration occurs atomically, we execute the logic within a [transaction context](https://github.com/peasy/Peasy.NET/wiki/ITransactionContext).
+The UpdateOrderCommand orchestrates the updating of the order amount field, and saving changes to the order as well as its associated order items.  To ensure that the orchestration occurs atomically, we execute the logic within a [transaction scope](https://docs.microsoft.com/en-us/dotnet/api/system.transactions.transactionscope?view=net-5.0).
 
-By creating the UpdateOrderCommand, the intention of what must occur when an order is updated becomes clear.  The command reads: _when an order is updated, its amount should be set to the sum of the amounts of all associated order items.  Further, it is required that it's associated order items are updated along with it, and in the event that any update fails, all of the updates are rolled back_.  This type of explicitness was one of the major design goals of peasy.
+By creating the UpdateOrderCommand, the intention of what must occur when an order is updated becomes clear.  The command reads: _when an order is updated, it's amount should be set to the sum of the amounts of all associated order items.  Further, it is required that it's associated order items are updated along with it, and in the event that any update fails, all of the updates are rolled back_.  This type of explicitness was one of the major design goals of peasy.
 
-Now that the UpdateOrderCommand is defined, we can [expose it via a custom service class method](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#exposing-new-command-methods), or use it directly by creating an instance of it.
+Now that the UpdateOrderCommand is defined, we can [expose it via a custom service class method](https://github.com/peasy/Peasy.NET/wiki/ServiceBase#exposing-new-command-methods), or consume it directly via dependency injection or creating an instance of it.
