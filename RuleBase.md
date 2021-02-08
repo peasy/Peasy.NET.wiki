@@ -4,7 +4,7 @@ Business rules cover a wide array of use cases.  For example, you may want a bus
 
 You may also want authorization rules to allow or prohibit access to particular service [commands](https://github.com/peasy/Peasy.NET/wiki/commandbase).  For example, administrators might be the only users that can insert or update product information.
 
-At the heart of the Peasy framework is the Peasy Business Rules Engine, which exposes [RuleBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/RuleBase.cs), providing an easy way to create rules that are flexible, easy to consume, configure, reuse, maintain, and test.
+The business rules engine is at the heart of the Peasy framework, and offers an easy way to create rules that are flexible, easy to consume, configure, reuse, maintain, and test, all through the usage of [RuleBase](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/RuleBase.cs).
 
 * [Public methods](https://github.com/peasy/Peasy.NET/wiki/ruleBase#public-methods)
 * [Creating a business rule](https://github.com/peasy/Peasy.NET/wiki/ruleBase/#creating-a-business-rule)
