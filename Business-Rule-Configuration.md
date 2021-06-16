@@ -52,7 +52,7 @@ In the following example, we simply override the [`OnInsertCommandGetRulesAsync`
 
 What we've essentially done is inject business rules into the [thread-safe](https://github.com/peasy/Peasy.NET/wiki/Thread-Safety) command [execution pipeline](https://github.com/peasy/Peasy.NET/wiki/The-command-execution-pipeline), providing clarity as to what business rules are executed for each type of CRUD operation.
 
-Lastly, it should be noted that the use of `TheseRules` is for convenience and readiblity only.  You can return rules in any fashion you prefer.
+Lastly, it should be noted that the use of `TheseRules` is for convenience and readability only.  You can return rules in any fashion you prefer.
 
 ### Configuring multiple rules (ServiceBase)
 
@@ -153,7 +153,7 @@ public class CreateCustomerCommand : CommandBase<Customer>
 
 In the following example, we simply override `OnGetRulesAsync` and provide a rule that we want to pass validation before allowing the code in `OnExecuteAsync` to run.
 
-It should be noted that the use of `TheseRules` is for convenience and readiblity only.  You can return rules in any fashion you prefer.
+It should be noted that the use of `TheseRules` is for convenience and readability only.  You can return rules in any fashion you prefer.
 
 ### Configuring multiple rules (CommandBase)
 
