@@ -15,6 +15,8 @@ Once downloaded, open Orders.com.sln with Visual Studio, set the WPF or ASP.NET 
 
 Start by creating a new project of your chosing and install the [peasy nuget package](https://www.nuget.org/packages/Peasy/).
 
+Next create a [domain object (DTO)](https://github.com/peasy/Peasy.NET/wiki/Data-Transfer-Object-(DTO)) that implements [```IDomainObject<T>```](https://github.com/peasy/Peasy.NET/blob/master/src/Peasy/IDomainObject.cs):
+
 ```c#
 using Peasy;
 
